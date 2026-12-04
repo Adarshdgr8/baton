@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.coverage
+coverage.xml
+build/
+dist/
+review_queue.json
+filings/
+*.pdf

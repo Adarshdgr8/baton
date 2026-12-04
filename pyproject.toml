@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "baton"
+version = "1.0.0.dev0"
+description = "Secondary-data diagnostic of founder-to-professional transition in listed Indian promoter-led firms"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["pydantic>=2.5", "PyYAML>=6", "pdfplumber>=0.10"]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.30"]
+dev = ["pytest>=7", "pytest-cov>=4"]
+
+[project.scripts]
+baton = "baton.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["baton*"]
+
+[tool.setuptools.package-data]
+baton = ["codebook/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
