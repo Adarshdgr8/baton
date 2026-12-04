@@ -100,41 +100,49 @@ dimensions:
 # --------------------------------------------------------------------------
 hypotheses:
   H1:
+    label: Late stage plus central control means a delegation crisis
     statement: Once a firm reaches the formalisation stage, high promoter centralisation combined with thin professional depth makes a delegation crisis likely.
     links: [F1, F2]
     theory: Daft (crisis of autonomy and delegation)
     rules: [M1, FIT]
   H2:
+    label: Hires without decision rights churn out
     statement: Professional managers appointed without decision rights leave early, so professional depth plus retained centralisation produces executive churn.
     links: [F2, F3]
     theory: Lewin (moving without unfreezing); Kotter (no guiding coalition)
     rules: [M2]
   H3:
+    label: Out-of-role founder voice contests authority
     statement: When founders leave executive office but keep a public voice or intervene from outside the role, authority becomes contested and change friction rises.
     links: [F2, K, F3]
     theory: Schein (founder culture persists); Lewin (refreeze fails)
     rules: [M3]
   H4:
+    label: Central control without succession leaves a vacuum
     statement: At the formalisation stage or later, centralised control without a disclosed succession process leaves the firm exposed to a leadership vacuum.
     links: [F1, F2, F3]
     theory: Daft; Kotter (anchoring change in succession)
     rules: [M4, FIT]
   H5:
+    label: Promoter-entity dependence weakens oversight
     statement: Heavy dependence on promoter entities through related-party flows or pledged shares weakens board independence in practice.
     links: [F2]
     theory: Pfeffer and Salancik (resource dependence)
     rules: [M5]
   H6:
+    label: Gatekeeper exits signal contested control
     statement: Early exits of independent directors or auditors are leading signals of contested control where control or dependence is high.
     links: [F2, F3]
     theory: Agency and resource dependence; Lewin (resistance)
     rules: [M6]
   H7:
+    label: Change never refrozen gets reversed
     statement: Reversals of a handover (founder returns, short-tenure professional CEO exits) occur when the change was never refrozen through a staged succession process.
     links: [F3]
     theory: Lewin (refreeze); Kotter (anchoring)
     rules: [M7, FIT]
   H8:
+    label: Claims outrun enacted change
     statement: A firm that claims professionalisation while its public voice stays founder-centric and Reg 30 events contradict its claims shows ritual rather than enacted change.
     links: [K, F2]
     theory: Schein (espoused versus enacted values); Meyer and Rowan (ceremonial conformity)

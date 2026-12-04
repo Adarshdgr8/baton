@@ -3,7 +3,7 @@
   "firm": "Synthetic ST5",
   "cutoff": "2024-03-31",
   "config_version": "1.0-draft",
-  "config_hash": "e98c245260bc",
+  "config_hash": "72e8c4f8c89f",
   "stage": "Elaboration",
   "indicators": {
     "L1": {

@@ -25,6 +25,12 @@ def build_site(out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
     (out / "reports").mkdir(exist_ok=True)
     (out / ".nojekyll").write_text("")
+    fig = ROOT / "report" / "framework.png"
+    figure_html = ""
+    if fig.exists():
+        (out / "framework.png").write_bytes(fig.read_bytes())
+        figure_html = ("<img src='framework.png' alt='Constructs feed hypotheses H1 to H8, which feed rules M1 to M8 and FIT' "
+                       "style='width:100%;height:auto;background:#fff;border-radius:6px'>")
 
     links = []
     cases = [make()[0] for make in ALL]
@@ -79,6 +85,7 @@ from the repository; it runs no model and holds no keys.</p>
 <h2>Backtest</h2>
 <p>{passed} of {len(bt['stress'])} stress tests pass. Synthetic cases are labelled as such.</p>
 <div class="wrap"><table><tr><th>Case</th><th>Firm</th><th>Split</th><th>Cutoff</th><th>Coverage</th><th>Flagged</th></tr>{''.join(links)}</table></div>
+<h2>Integrated framework</h2>{figure_html}
 <h2>Hypotheses</h2><div class="wrap"><table><tr><th>ID</th><th>Hypothesis</th><th>Links</th><th>Theory</th><th>Rules</th></tr>{hyp}</table></div>
 <h2>Rules</h2><div class="wrap"><table><tr><th>ID</th><th>Pattern</th><th>Hypothesis</th><th>Condition</th><th>Meaning</th></tr>{rules}</table></div>
 <h2>Codebook</h2>{inds}
