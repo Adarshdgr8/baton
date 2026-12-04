@@ -88,7 +88,7 @@ constructs:
 
 dimensions:
   STAGE: {construct: F1, name: Life-cycle stage, indicators: [L1, L2]}
-  C: {construct: F2, name: Centralisation of promoter control, high_means: control concentrated in the promoter group, indicators: [S1, S2, S3, S4]}
+  C: {construct: F2, name: Centralisation of promoter control, high_means: control concentrated in the promoter group, indicators: [S1, S2, S3, S4, S9]}
   P: {construct: F2, name: Professional depth and formalisation, high_means: deep non-promoter management and formal systems, indicators: [S5, S6]}
   D: {construct: F2, name: Promoter-entity dependence, high_means: firm resources tied to promoter entities, indicators: [S7, S8]}
   R: {construct: F3, name: Change friction, high_means: exits, governance flight and reversals, indicators: [T1, T2, T4]}
@@ -103,49 +103,49 @@ hypotheses:
     label: Late stage plus central control means a delegation crisis
     statement: Once a firm reaches the formalisation stage, high promoter centralisation combined with thin professional depth makes a delegation crisis likely.
     links: [F1, F2]
-    theory: Daft (crisis of autonomy and delegation)
+    theory: Daft (crisis of autonomy, need for delegation)
     rules: [M1, FIT]
   H2:
     label: Hires without decision rights churn out
-    statement: Professional managers appointed without decision rights leave early, so professional depth plus retained centralisation produces executive churn.
+    statement: Professional managers appointed while decision rights stay with the promoter leave early, so professional appointments plus retained centralisation produce executive churn.
     links: [F2, F3]
     theory: Lewin (moving without unfreezing); Kotter (no guiding coalition)
     rules: [M2]
   H3:
-    label: Out-of-role founder voice contests authority
-    statement: When founders leave executive office but keep a public voice or intervene from outside the role, authority becomes contested and change friction rises.
+    label: Founder authority outside the formal role
+    statement: When founders hold no executive office but still intervene in public or have recently returned to office, authority is contested and the handover has not been refrozen.
     links: [F2, K, F3]
-    theory: Schein (founder culture persists); Lewin (refreeze fails)
+    theory: Schein (founder culture persists); Lewin (refreeze)
     rules: [M3]
   H4:
-    label: Central control without succession leaves a vacuum
-    statement: At the formalisation stage or later, centralised control without a disclosed succession process leaves the firm exposed to a leadership vacuum.
+    label: Thin controls plus gatekeeper exits mean a control vacuum
+    statement: As founder oversight recedes, formal controls must replace it; where formalisation is thin and auditors or independent directors leave early, control is missing.
     links: [F1, F2, F3]
-    theory: Daft; Kotter (anchoring change in succession)
-    rules: [M4, FIT]
+    theory: Daft (crisis of control); agency view of gatekeepers
+    rules: [M4]
   H5:
-    label: Promoter-entity dependence weakens oversight
-    statement: Heavy dependence on promoter entities through related-party flows or pledged shares weakens board independence in practice.
-    links: [F2]
-    theory: Pfeffer and Salancik (resource dependence)
+    label: Formal layers over central control mean red tape
+    statement: At the formalisation stage or later, adding formal systems while decisions stay centralised in the promoter produces red tape rather than delegation.
+    links: [F1, F2]
+    theory: Daft (red-tape crisis); Mintzberg (formalisation and centralisation)
     rules: [M5]
   H6:
-    label: Gatekeeper exits signal contested control
-    statement: Early exits of independent directors or auditors are leading signals of contested control where control or dependence is high.
-    links: [F2, F3]
-    theory: Agency and resource dependence; Lewin (resistance)
+    label: New structure, old culture
+    statement: Where professional structures are in place but the founder still speaks for the firm and its claims outrun events, the structure has changed and the culture has not.
+    links: [F2, K]
+    theory: Schein (espoused versus enacted values); Meyer and Rowan (ceremonial conformity)
     rules: [M6]
   H7:
-    label: Change never refrozen gets reversed
-    statement: Reversals of a handover (founder returns, short-tenure professional CEO exits) occur when the change was never refrozen through a staged succession process.
-    links: [F3]
-    theory: Lewin (refreeze); Kotter (anchoring)
+    label: Central control without staged succession is a cliff
+    statement: At the formalisation stage or later, centralised control without a disclosed, staged succession process exposes the firm to a succession cliff.
+    links: [F1, F2, F3]
+    theory: Daft; Kotter (anchoring change); Lewin (refreeze)
     rules: [M7, FIT]
   H8:
-    label: Claims outrun enacted change
-    statement: A firm that claims professionalisation while its public voice stays founder-centric and Reg 30 events contradict its claims shows ritual rather than enacted change.
-    links: [K, F2]
-    theory: Schein (espoused versus enacted values); Meyer and Rowan (ceremonial conformity)
+    label: Promoter-entity dependence locks in control
+    statement: Heavy dependence on promoter entities through related-party flows or pledged shares locks in promoter control and weakens independent oversight.
+    links: [F2]
+    theory: Pfeffer and Salancik (resource dependence)
     rules: [M8]
 
 # --------------------------------------------------------------------------
@@ -158,7 +158,7 @@ indicators:
   L1:
     name: Firm age
     dimension: STAGE
-    hypotheses: [H1, H4]
+    hypotheses: [H1, H5, H7]
     source: Annual report corporate information or MCA master data (date of incorporation)
     unit: years from incorporation to cutoff
     window: as at cutoff
@@ -178,7 +178,7 @@ indicators:
   L2:
     name: Workforce size
     dimension: STAGE
-    hypotheses: [H1, H4]
+    hypotheses: [H1, H5, H7]
     source: BRSR Section A, Q18 (employees and workers, total); before FY2022 the annual report or BRR employee count
     unit: total employees (permanent plus other), consolidated if disclosed
     window: latest financial year ending before cutoff
@@ -198,7 +198,7 @@ indicators:
   S1:
     name: Promoter executive concentration
     dimension: C
-    hypotheses: [H1, H3, H4]
+    hypotheses: [H1, H3, H5, H7]
     source: Corporate Governance Report (Schedule V Part C, composition of board) and KMP list in the Board's Report
     unit: promoter-group persons holding executive office (MD, CEO, whole-time director, executive chair, KMP)
     window: as at the latest CG report before cutoff, updated for Reg 30 appointment or cessation filings before cutoff
@@ -218,7 +218,7 @@ indicators:
   S2:
     name: Board independence (reverse-scored)
     dimension: C
-    hypotheses: [H1, H5]
+    hypotheses: [H1, H8]
     source: Corporate Governance Report, composition of the board table
     unit: independent directors divided by total directors
     window: as at the latest CG report, updated for Reg 30 changes before cutoff
@@ -238,7 +238,7 @@ indicators:
   S3:
     name: Chair and CEO structure
     dimension: C
-    hypotheses: [H1, H4]
+    hypotheses: [H1, H5, H7]
     source: Corporate Governance Report; Reg 30 filings for changes
     unit: role structure
     window: as at cutoff
@@ -258,7 +258,7 @@ indicators:
   S4:
     name: Nomination and remuneration committee control
     dimension: C
-    hypotheses: [H1, H5]
+    hypotheses: [H1, H8]
     source: Corporate Governance Report, NRC composition and meetings
     unit: NRC chair status and promoter membership
     window: latest CG report before cutoff
@@ -298,7 +298,7 @@ indicators:
   S6:
     name: Formalisation beyond the statutory minimum
     dimension: P
-    hypotheses: [H1, H8]
+    hypotheses: [H1, H4, H5, H6]
     source: Annual report (Board's Report, CG report), BRSR Section B, company governance web page
     unit: count of six checklist items present
     window: latest annual report before cutoff
@@ -322,7 +322,7 @@ indicators:
   S7:
     name: Related-party dependence on promoter entities
     dimension: D
-    hypotheses: [H5, H6]
+    hypotheses: [H4, H8]
     source: Related-party note to consolidated financial statements (Ind AS 24) and Reg 23 half-yearly RPT disclosures
     unit: total transactions with promoter-group entities divided by consolidated revenue from operations
     window: latest financial year before cutoff
@@ -342,7 +342,7 @@ indicators:
   S8:
     name: Promoter pledge
     dimension: D
-    hypotheses: [H5, H6]
+    hypotheses: [H4, H8]
     source: Shareholding pattern (Reg 31), encumbered shares column; Reg 31 encumbrance disclosures under SAST
     unit: promoter shares encumbered divided by promoter shares held
     window: latest quarterly shareholding pattern before cutoff
@@ -358,6 +358,26 @@ indicators:
     missing: Unscored.
     tie_break: Use the last quarter-end before cutoff.
     example: Infosys September 2016 shareholding pattern shows no promoter encumbrance, level 1 (to be verified in the evidence pack).
+
+  S9:
+    name: Board meeting intensity (reverse-scored)
+    dimension: C
+    hypotheses: [H1, H4]
+    source: Corporate Governance Report, number of board meetings held and their dates (Schedule V Part C 2(d))
+    unit: board meetings held in the financial year
+    window: latest financial year ending before cutoff
+    extraction: The count of board meetings held in the year and the list of dates, as stated in the CG report.
+    counting: count
+    kind: numeric
+    bands:
+      - {level: 1, min: 8, max: null, rule: eight or more meetings}
+      - {level: 2, min: 6, max: 8, rule: six or seven}
+      - {level: 3, min: 5, max: 6, rule: five}
+      - {level: 4, min: 4, max: 5, rule: four (the LODR minimum)}
+      - {level: 5, min: 0, max: 4, rule: fewer than four (below the LODR minimum)}
+    missing: Unscored.
+    tie_break: Count meetings held, not meetings scheduled; adjourned meetings count once.
+    example: To be coded from the CG report during the evidence-pack rebuild.
 
   T1:
     name: Senior executive churn
@@ -382,7 +402,7 @@ indicators:
   T2:
     name: Governance exits
     dimension: R
-    hypotheses: [H6]
+    hypotheses: [H4]
     source: Reg 30 filings, including independent director resignation letters with detailed reasons (Schedule III Part A para 7A, 7B) and auditor resignations (para 7A)
     unit: count of early independent-director exits and mid-term auditor resignations, plus one for each that cites disagreement or governance concern
     window: 24 months before cutoff
@@ -402,7 +422,7 @@ indicators:
   T3:
     name: Succession disclosure
     dimension: S
-    hypotheses: [H4, H7]
+    hypotheses: [H3, H7]
     source: Board's Report and CG report (Reg 17(4) succession planning), NRC terms, Reg 30 appointment filings
     unit: categorical depth of disclosure
     window: latest annual report and filings before cutoff
@@ -422,7 +442,7 @@ indicators:
   T4:
     name: Reversals
     dimension: R
-    hypotheses: [H3, H7]
+    hypotheses: [H3]
     source: Reg 30 appointment and cessation filings, stock-exchange announcements, dated press coverage
     unit: count of reversal events
     window: 60 months before cutoff
@@ -444,7 +464,7 @@ indicators:
   T5:
     name: Handover design
     dimension: S
-    hypotheses: [H3, H4, H7]
+    hypotheses: [H3, H7]
     source: Reg 30 filings and annual reports around the most recent CEO or MD transition within 10 years
     unit: categorical
     window: most recent transition within 10 years before cutoff
@@ -464,7 +484,7 @@ indicators:
   K1:
     name: Earnings call voice share
     dimension: V
-    hypotheses: [H3, H8]
+    hypotheses: [H3, H6]
     source: Earnings call transcripts filed under Reg 30 (mandatory from 2022) or on the company IR site
     unit: promoter-group speakers' words divided by all management words
     window: last four calls before cutoff
@@ -484,7 +504,7 @@ indicators:
   K2:
     name: Shareholder letter signatory
     dimension: V
-    hypotheses: [H8]
+    hypotheses: [H6]
     source: Annual report letters to shareholders
     unit: categorical
     window: latest annual report before cutoff
@@ -504,7 +524,7 @@ indicators:
   K3:
     name: Press release attribution
     dimension: V
-    hypotheses: [H8]
+    hypotheses: [H6]
     source: Press releases filed with exchanges under Reg 30 and on the company newsroom
     unit: releases quoting a promoter-group person divided by releases quoting any executive
     window: 12 months before cutoff
@@ -524,7 +544,7 @@ indicators:
   K4:
     name: Stated versus enacted gap
     dimension: V
-    hypotheses: [H8]
+    hypotheses: [H6]
     source: Annual report claims on independence, professionalisation or succession; Reg 30 events in the following 12 months
     unit: count of claims contradicted by a dated event
     window: claims in the latest annual report, events up to 12 months later but before cutoff
@@ -562,54 +582,55 @@ indicators:
     example: To be coded during the evidence-pack rebuild.
 
 # --------------------------------------------------------------------------
-# Rules (patterns). Conditions use dimension means or single indicators.
-# Logic is three-valued (true, false, unknown) with strength (strong, weak).
+# --------------------------------------------------------------------------
+# Rules (patterns). IDs and names follow Table 3 of the midterm report.
+# Conditions use dimension means or single indicators. Three-valued logic.
 # --------------------------------------------------------------------------
 rules:
   M1:
-    name: Founder bottleneck
+    name: Unresolved delegation crisis
     hypothesis: H1
     when: {all: [{dim: STAGE, op: ">=", value: 3}, {dim: C, op: ">=", value: 4}, {dim: P, op: "<=", value: 2.5}]}
     meaning: The firm has outgrown a founder-run structure but decisions still route through the promoter.
   M2:
-    name: Revolving door
+    name: Hollow delegation
     hypothesis: H2
-    when: {all: [{dim: P, op: ">=", value: 3}, {dim: C, op: ">=", value: 3.5}, {dim: R, op: ">=", value: 3}]}
-    meaning: Professionals are hired but do not stay because authority stays with the promoter.
+    when: {all: [{ind: S5, op: ">=", value: 3}, {dim: C, op: ">=", value: 3.5}, {ind: T1, op: ">=", value: 3}]}
+    meaning: Professionals are hired but leave early because authority stays with the promoter.
   M3:
     name: Shadow authority
     hypothesis: H3
-    when: {all: [{ind: S1, op: "<=", value: 2}, {any: [{ind: K5, op: ">=", value: 3}, {ind: T4, op: ">=", value: 3}]}, {dim: R, op: ">=", value: 2.5}]}
-    meaning: Founders are out of executive office but still exercise authority from outside it.
+    when: {all: [{ind: S1, op: "<=", value: 2}, {any: [{ind: K5, op: ">=", value: 3}, {ind: T4, op: ">=", value: 3}]}]}
+    meaning: Founders are out of executive office but still exercise authority from outside it, or have recently taken it back.
   M4:
-    name: Succession vacuum
+    name: Control vacuum
     hypothesis: H4
+    when: {all: [{dim: STAGE, op: ">=", value: 3}, {ind: S6, op: "<=", value: 2}, {ind: T2, op: ">=", value: 3}]}
+    meaning: Founder oversight has receded without formal controls in its place, and gatekeepers are leaving.
+  M5:
+    name: Red-tape layering
+    hypothesis: H5
+    when: {all: [{dim: STAGE, op: ">=", value: 3}, {ind: S6, op: ">=", value: 4}, {dim: C, op: ">=", value: 4}]}
+    meaning: Formal systems are layered on top of centralised promoter control.
+  M6:
+    name: New structure, old culture
+    hypothesis: H6
+    when: {all: [{dim: P, op: ">=", value: 3}, {dim: V, op: ">=", value: 3.5}]}
+    meaning: Professional structures exist while the founder still speaks for the firm and its claims outrun events.
+  M7:
+    name: Succession cliff
+    hypothesis: H7
     when: {all: [{dim: STAGE, op: ">=", value: 3}, {dim: C, op: ">=", value: 4}, {dim: S, op: "<=", value: 2}]}
     meaning: Control is concentrated and no staged handover is in sight.
-  M5:
-    name: Promoter-entity capture
-    hypothesis: H5
-    when: {all: [{dim: D, op: ">=", value: 3.5}, {ind: S4, op: ">=", value: 3}]}
-    meaning: Resource flows to promoter entities with weak independent oversight of appointments and pay.
-  M6:
-    name: Governance flight
-    hypothesis: H6
-    when: {all: [{ind: T2, op: ">=", value: 3}, {any: [{dim: C, op: ">=", value: 3.5}, {dim: D, op: ">=", value: 3}]}]}
-    meaning: Gatekeepers are leaving a firm with concentrated control or dependence.
-  M7:
-    name: Refreeze failure
-    hypothesis: H7
-    when: {all: [{ind: T4, op: ">=", value: 3}, {dim: S, op: "<=", value: 3}]}
-    meaning: A handover was reversed and no staged process exists to hold the next one.
   M8:
-    name: Ritual professionalisation
+    name: Dependence lock-in
     hypothesis: H8
-    when: {all: [{ind: K4, op: ">=", value: 2}, {dim: P, op: ">=", value: 3}, {dim: V, op: ">=", value: 3}]}
-    meaning: Professional forms exist on paper while the founder still speaks for the firm and events contradict the claims.
+    when: {all: [{dim: D, op: ">=", value: 4}, {dim: C, op: ">=", value: 3.5}]}
+    meaning: Resource flows to promoter entities sustain concentrated promoter control.
   FIT:
     name: Managed handover
-    hypothesis: [H1, H4, H7]
-    when: {all: [{dim: STAGE, op: ">=", value: 3}, {dim: C, op: "<=", value: 2}, {dim: P, op: ">=", value: 4}, {dim: S, op: ">=", value: 4}, {dim: R, op: "<=", value: 2}, {dim: V, op: "<=", value: 2.5}]}
+    hypothesis: [H1, H7]
+    when: {all: [{dim: STAGE, op: ">=", value: 3}, {dim: C, op: "<=", value: 3}, {dim: P, op: ">=", value: 4}, {dim: S, op: ">=", value: 4}, {dim: R, op: "<=", value: 2}, {dim: V, op: "<=", value: 2.5}]}
     meaning: The firm fits its stage and the handover is staged and holding.
 
 statuses:
@@ -619,14 +640,32 @@ statuses:
   Unlikely (weak evidence): A condition fails, but only on weak inputs.
   Cannot assess: No condition fails and at least one is unknown.
 
-# Options are described through CVF only (not scored). Listed per pattern for the report.
+# Options carry the benefit, risk and assumption from Table 8 of the midterm. CVF is used only to
+# describe the trade-off each option implies (cvf: from -> towards). Options are never scored.
 options:
-  M1: [Delegate operating decisions through a written delegation of authority, Build a second line with ring-fenced decision rights, Move the founder to a strategy or chair role with a dated plan]
-  M2: [Give hired executives board-approved decision rights, Tie executive tenure to an NRC-owned review rather than promoter approval]
-  M3: [Define the founder's post-exit role in writing, Route founder concerns through the board chair, Disclose a protocol for founder communication]
-  M4: [Adopt and disclose a staged succession plan with a successor pool, Appoint a non-promoter COO or deputy as a bridge]
-  M5: [Reduce promoter-entity related-party flows, Add independent members to the NRC and audit committee]
-  M6: [Commission an independent review of resignation reasons, Strengthen audit committee independence]
-  M7: [Set a refreeze period with board-held milestones before the founder's role changes again]
-  M8: [Align public claims with enacted structure, Let professional executives front investor communication]
-  FIT: [Maintain the current design and keep disclosure discipline]
+  M1:
+    - {option: Delegation matrix with approval limits, benefit: Relieves the bottleneck quickly, risk: Informal overrides; more internal-process control, assumption: Promoter accepts being bound, cvf: control -> collaborate}
+    - {option: Divisions led by professionals with P&L, benefit: Capacity grows with the firm, risk: Duplication cost, assumption: Senior talent can be hired, cvf: control -> compete}
+  M2:
+    - {option: Decision-rights charter for promoter, CEO and board, benefit: Ends the ambiguity behind exits, risk: Promoter feels loss of control, assumption: Board enforces it, cvf: collaborate -> control}
+    - {option: Promoter as non-executive chair with reserved matters, benefit: Strategy and operations separated, risk: Slower strategic calls, assumption: Promoter can become a steward, cvf: control -> compete}
+  M3:
+    - {option: Protocol for founder-shareholders to raise concerns with the board, benefit: Concerns reach the board before the press, risk: Legitimises a channel outside formal roles, assumption: Founders use it, cvf: collaborate -> control}
+    - {option: Founder-nominated independent director, benefit: Founder views heard inside the board, risk: Board splits along loyalties, assumption: Nominee acts independently, cvf: control -> collaborate}
+  M4:
+    - {option: Audit, budgeting and MIS before more delegation, benefit: Visibility over authority, risk: Slower growth, assumption: Leaders accept slower growth, cvf: create -> control}
+    - {option: Independent review of auditor and director exit reasons, benefit: Surfaces the control gap early, risk: Public signal of trouble, assumption: Audit committee is independent, cvf: collaborate -> control}
+  M5:
+    - {option: Prune approval layers and set decision deadlines, benefit: Speed returns, risk: Less documentation, assumption: Promoter delegates the pruned decisions, cvf: control -> create}
+    - {option: Cross-unit teams with their own budgets, benefit: Coordination without central sign-off, risk: Duplication, assumption: Unit heads can own P&L, cvf: control -> collaborate}
+  M6:
+    - {option: Let professional executives front investor and press communication, benefit: Public voice matches structure, risk: Founder brand weakens, assumption: Founder accepts a quieter role, cvf: collaborate -> compete}
+    - {option: Align annual-report claims with enacted structure, benefit: Credibility with investors, risk: Admits the gap, assumption: Board reviews claims before publication, cvf: create -> control}
+  M7:
+    - {option: Succession process run by the nomination committee, benefit: Removes single-person risk, risk: Surfaces family conflict, assumption: Board has standing, cvf: collaborate -> control}
+    - {option: Non-promoter COO or deputy as a bridge, benefit: Builds a successor in role, risk: Two power centres, assumption: Promoter backs the deputy in public, cvf: control -> collaborate}
+  M8:
+    - {option: Cap and phase down promoter-entity related-party flows, benefit: Board independence in practice, risk: Supply or cost disruption, assumption: Alternative suppliers exist, cvf: collaborate -> control}
+    - {option: Independent majority on the audit and nomination committees, benefit: Independent check on related-party approvals, risk: Slower approvals, assumption: Independent directors are truly independent, cvf: collaborate -> control}
+  FIT:
+    - {option: Keep the current design and disclosure discipline, benefit: Preserves a working handover, risk: Complacency, assumption: Board keeps reviewing succession, cvf: none}

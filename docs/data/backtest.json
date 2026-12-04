@@ -1,0 +1,220 @@
+{
+ "config_version": "1.0-draft",
+ "config_hash": "c250b0e78a30",
+ "stress": [
+  {
+   "id": "ST0",
+   "pass": true,
+   "description": "Baseline: strong evidence for a founder bottleneck.",
+   "statuses": {
+    "M1": "Confirmed",
+    "M2": "Ruled out",
+    "M3": "Ruled out",
+    "M4": "Cannot assess",
+    "M5": "Ruled out",
+    "M6": "Ruled out",
+    "M7": "Cannot assess",
+    "M8": "Cannot assess",
+    "FIT": "Ruled out"
+   }
+  },
+  {
+   "id": "ST1",
+   "pass": true,
+   "description": "Weak negative. P fails the M1 threshold only on Low-confidence evidence: Unlikely, never Ruled out.",
+   "statuses": {
+    "M1": "Unlikely (weak evidence)",
+    "M2": "Cannot assess",
+    "M3": "Ruled out",
+    "M4": "Unlikely (weak evidence)",
+    "M5": "Possible",
+    "M6": "Cannot assess",
+    "M7": "Cannot assess",
+    "M8": "Cannot assess",
+    "FIT": "Ruled out"
+   }
+  },
+  {
+   "id": "ST2",
+   "pass": true,
+   "description": "Employee voice alone gives Low confidence, so M1 can be at most Possible.",
+   "statuses": {
+    "M1": "Possible",
+    "M2": "Unlikely (weak evidence)",
+    "M3": "Ruled out",
+    "M4": "Cannot assess",
+    "M5": "Unlikely (weak evidence)",
+    "M6": "Unlikely (weak evidence)",
+    "M7": "Cannot assess",
+    "M8": "Cannot assess",
+    "FIT": "Ruled out"
+   }
+  },
+  {
+   "id": "ST3",
+   "pass": true,
+   "description": "A contest caps confidence at Medium and makes the input weak, so M1 is Possible.",
+   "statuses": {
+    "M1": "Possible",
+    "M2": "Ruled out",
+    "M3": "Ruled out",
+    "M4": "Cannot assess",
+    "M5": "Ruled out",
+    "M6": "Ruled out",
+    "M7": "Cannot assess",
+    "M8": "Cannot assess",
+    "FIT": "Ruled out"
+   }
+  },
+  {
+   "id": "ST4",
+   "pass": true,
+   "description": "Recency. 3-5 year old evidence drops one confidence level; over 5 years is context only.",
+   "statuses": {
+    "M1": "Confirmed",
+    "M2": "Ruled out",
+    "M3": "Ruled out",
+    "M4": "Cannot assess",
+    "M5": "Ruled out",
+    "M6": "Ruled out",
+    "M7": "Cannot assess",
+    "M8": "Cannot assess",
+    "FIT": "Ruled out"
+   }
+  },
+  {
+   "id": "ST5",
+   "pass": true,
+   "description": "Evidence published after the cutoff is excluded even when it is a fact.",
+   "statuses": {
+    "M1": "Cannot assess",
+    "M2": "Cannot assess",
+    "M3": "Ruled out",
+    "M4": "Cannot assess",
+    "M5": "Cannot assess",
+    "M6": "Cannot assess",
+    "M7": "Cannot assess",
+    "M8": "Cannot assess",
+    "FIT": "Ruled out"
+   }
+  },
+  {
+   "id": "ST6",
+   "pass": true,
+   "description": "A dimension with fewer than half of its indicators scored is Indeterminate.",
+   "statuses": {
+    "M1": "Cannot assess",
+    "M2": "Ruled out",
+    "M3": "Cannot assess",
+    "M4": "Cannot assess",
+    "M5": "Ruled out",
+    "M6": "Ruled out",
+    "M7": "Cannot assess",
+    "M8": "Cannot assess",
+    "FIT": "Ruled out"
+   }
+  },
+  {
+   "id": "ST7",
+   "pass": true,
+   "description": "Inference carries zero weight and never scores an indicator.",
+   "statuses": {
+    "M1": "Confirmed",
+    "M2": "Ruled out",
+    "M3": "Ruled out",
+    "M4": "Cannot assess",
+    "M5": "Ruled out",
+    "M6": "Ruled out",
+    "M7": "Cannot assess",
+    "M8": "Cannot assess",
+    "FIT": "Ruled out"
+   }
+  },
+  {
+   "id": "ST8",
+   "pass": true,
+   "description": "A strong false beats an unknown (Kleene AND): M7 is Ruled out even though S is unscored.",
+   "statuses": {
+    "M1": "Ruled out",
+    "M2": "Ruled out",
+    "M3": "Cannot assess",
+    "M4": "Cannot assess",
+    "M5": "Ruled out",
+    "M6": "Ruled out",
+    "M7": "Ruled out",
+    "M8": "Ruled out",
+    "FIT": "Ruled out"
+   }
+  },
+  {
+   "id": "ST9",
+   "pass": true,
+   "description": "Unverified quotes are dropped before scoring.",
+   "statuses": {
+    "M1": "Confirmed",
+    "M2": "Ruled out",
+    "M3": "Ruled out",
+    "M4": "Cannot assess",
+    "M5": "Ruled out",
+    "M6": "Ruled out",
+    "M7": "Cannot assess",
+    "M8": "Cannot assess",
+    "FIT": "Ruled out"
+   }
+  },
+  {
+   "id": "ST10",
+   "pass": true,
+   "description": "Shadow authority: founders out of office with repeated out-of-role interventions.",
+   "statuses": {
+    "M1": "Ruled out",
+    "M2": "Ruled out",
+    "M3": "Confirmed",
+    "M4": "Cannot assess",
+    "M5": "Ruled out",
+    "M6": "Cannot assess",
+    "M7": "Ruled out",
+    "M8": "Ruled out",
+    "FIT": "Ruled out"
+   }
+  }
+ ],
+ "cases": [
+  {
+   "id": "INFY-2016",
+   "firm": "Infosys Ltd",
+   "split": "development",
+   "cutoff": "2016-11-30",
+   "coverage": 0.4762,
+   "statuses": {
+    "M1": "Ruled out",
+    "M2": "Ruled out",
+    "M3": "Cannot assess",
+    "M4": "Cannot assess",
+    "M5": "Ruled out",
+    "M6": "Cannot assess",
+    "M7": "Ruled out",
+    "M8": "Ruled out",
+    "FIT": "Ruled out"
+   }
+  },
+  {
+   "id": "MARICO-2016",
+   "firm": "Marico Ltd",
+   "split": "development",
+   "cutoff": "2016-06-30",
+   "coverage": 0.2857,
+   "statuses": {
+    "M1": "Ruled out",
+    "M2": "Ruled out",
+    "M3": "Cannot assess",
+    "M4": "Cannot assess",
+    "M5": "Ruled out",
+    "M6": "Cannot assess",
+    "M7": "Ruled out",
+    "M8": "Ruled out",
+    "FIT": "Cannot assess"
+   }
+  }
+ ]
+}

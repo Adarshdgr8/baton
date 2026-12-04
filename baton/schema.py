@@ -95,7 +95,7 @@ class RuleResult(BaseModel):
     status: Status
     trace: list[ConditionTrace] = []
     meaning: str = ""
-    options: list[str] = []
+    options: list[dict] = []
 
 
 class Report(BaseModel):

@@ -1,0 +1,1524 @@
+{
+ "meta": {
+  "name": "Baton",
+  "version": "1.0-draft",
+  "status": "draft",
+  "scope": "Listed Indian promoter- or founder-led firms with an identifiable promoter group, past the entrepreneurial stage, with dated public filings before the cutoff.\n",
+  "orientation_note": "Every indicator is scored 1 to 5 in the direction of its dimension. For C, D, R and V a high score means more founder-centric or more friction. For P and S a high score means more institutional capacity. STAGE is ordinal (1 young and small, 5 old and large).\n"
+ },
+ "evidence": {
+  "weights": {
+   "fact": 1.0,
+   "third_party": 0.6,
+   "third_party_anon": 0.3,
+   "company_claim": 0.4,
+   "employee_voice": 0.2,
+   "inference": 0.0
+  },
+  "rank": [
+   "fact",
+   "third_party",
+   "third_party_anon",
+   "company_claim",
+   "employee_voice"
+  ],
+  "definitions": {
+   "fact": "Statutory filing or audited statement (CG report, BRSR, Reg 30 filing, shareholding pattern, financial statements, notes).",
+   "third_party": "Named journalist, analyst, proxy adviser or regulator order, with date.",
+   "third_party_anon": "Media report citing unnamed sources.",
+   "company_claim": "Company narrative that is not a statutory disclosure (press release prose, chairman's letter claims, investor deck).",
+   "employee_voice": "Aggregate themes from public employee-review platforms. Never individual reviews.",
+   "inference": "Analyst reasoning. Recorded for audit, never scored."
+  },
+  "recency": {
+   "full_weight_years": 3,
+   "context_only_years": 5,
+   "stale_drop_levels": 1,
+   "post_cutoff": "exclude"
+  },
+  "contest": {
+   "definition": "Two or more scorable items for one indicator that map to different levels.",
+   "resolution": "The level backed by the highest-ranked evidence type wins. If items of that top type disagree, the most recent wins; if still tied, the evidence-weighted mean of their levels, rounded half up.\n",
+   "confidence_cap": "Medium"
+  }
+ },
+ "confidence": {
+  "rules": {
+   "High": "Two or more independent source groups, at least one fact, and no contest.",
+   "Medium": "One fact, or two or more agreeing non-fact items from independent source groups.",
+   "Low": "Anything else. Employee voice alone is always Low."
+  },
+  "weights": {
+   "High": 1.0,
+   "Medium": 0.7,
+   "Low": 0.4
+  }
+ },
+ "aggregation": {
+  "dimension": "Confidence-weighted mean of scored indicator levels. A dimension needs at least half of its indicators scored (rounded up), otherwise it is Indeterminate.\n",
+  "weak_input": "An input is weak if its confidence is Low or any contributing indicator is contested.",
+  "stage_bands": [
+   {
+    "max": 2.0,
+    "label": "Entrepreneurial"
+   },
+   {
+    "max": 3.0,
+    "label": "Collectivity"
+   },
+   {
+    "max": 4.0,
+    "label": "Formalization"
+   },
+   {
+    "max": 5.0,
+    "label": "Elaboration"
+   }
+  ]
+ },
+ "constructs": {
+  "F1": {
+   "name": "Life-cycle stage",
+   "theory": "Daft (organisational life cycle; crises of leadership, autonomy, control, red tape)",
+   "role": "Sets the design the firm needs. Moderates every hypothesis.",
+   "dimensions": [
+    "STAGE"
+   ]
+  },
+  "F2": {
+   "name": "Structure and control",
+   "theory": "Mintzberg/Daft on centralisation and formalisation; Pfeffer and Salancik on resource dependence (folded in as promoter-entity dependence)",
+   "dimensions": [
+    "C",
+    "P",
+    "D"
+   ]
+  },
+  "F3": {
+   "name": "Change process",
+   "theory": "Lewin unfreeze-move-refreeze as the single change construct; Kotter folded in (guiding coalition, anchoring)",
+   "dimensions": [
+    "R",
+    "S"
+   ]
+  },
+  "K": {
+   "name": "Founder-centrality of voice (culture)",
+   "theory": "Schein (founder embedding of culture), measured through who speaks for the firm in public, countable channels",
+   "dimensions": [
+    "V"
+   ]
+  }
+ },
+ "dimensions": {
+  "STAGE": {
+   "construct": "F1",
+   "name": "Life-cycle stage",
+   "indicators": [
+    "L1",
+    "L2"
+   ]
+  },
+  "C": {
+   "construct": "F2",
+   "name": "Centralisation of promoter control",
+   "high_means": "control concentrated in the promoter group",
+   "indicators": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S9"
+   ]
+  },
+  "P": {
+   "construct": "F2",
+   "name": "Professional depth and formalisation",
+   "high_means": "deep non-promoter management and formal systems",
+   "indicators": [
+    "S5",
+    "S6"
+   ]
+  },
+  "D": {
+   "construct": "F2",
+   "name": "Promoter-entity dependence",
+   "high_means": "firm resources tied to promoter entities",
+   "indicators": [
+    "S7",
+    "S8"
+   ]
+  },
+  "R": {
+   "construct": "F3",
+   "name": "Change friction",
+   "high_means": "exits",
+   "governance flight and reversals": null,
+   "indicators": [
+    "T1",
+    "T2",
+    "T4"
+   ]
+  },
+  "S": {
+   "construct": "F3",
+   "name": "Succession process",
+   "high_means": "a disclosed",
+   "staged handover": null,
+   "indicators": [
+    "T3",
+    "T5"
+   ]
+  },
+  "V": {
+   "construct": "K",
+   "name": "Founder-centrality of voice",
+   "high_means": "the founder still speaks for the firm",
+   "indicators": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5"
+   ]
+  }
+ },
+ "hypotheses": {
+  "H1": {
+   "label": "Late stage plus central control means a delegation crisis",
+   "statement": "Once a firm reaches the formalisation stage, high promoter centralisation combined with thin professional depth makes a delegation crisis likely.",
+   "links": [
+    "F1",
+    "F2"
+   ],
+   "theory": "Daft (crisis of autonomy, need for delegation)",
+   "rules": [
+    "M1",
+    "FIT"
+   ]
+  },
+  "H2": {
+   "label": "Hires without decision rights churn out",
+   "statement": "Professional managers appointed while decision rights stay with the promoter leave early, so professional appointments plus retained centralisation produce executive churn.",
+   "links": [
+    "F2",
+    "F3"
+   ],
+   "theory": "Lewin (moving without unfreezing); Kotter (no guiding coalition)",
+   "rules": [
+    "M2"
+   ]
+  },
+  "H3": {
+   "label": "Founder authority outside the formal role",
+   "statement": "When founders hold no executive office but still intervene in public or have recently returned to office, authority is contested and the handover has not been refrozen.",
+   "links": [
+    "F2",
+    "K",
+    "F3"
+   ],
+   "theory": "Schein (founder culture persists); Lewin (refreeze)",
+   "rules": [
+    "M3"
+   ]
+  },
+  "H4": {
+   "label": "Thin controls plus gatekeeper exits mean a control vacuum",
+   "statement": "As founder oversight recedes, formal controls must replace it; where formalisation is thin and auditors or independent directors leave early, control is missing.",
+   "links": [
+    "F1",
+    "F2",
+    "F3"
+   ],
+   "theory": "Daft (crisis of control); agency view of gatekeepers",
+   "rules": [
+    "M4"
+   ]
+  },
+  "H5": {
+   "label": "Formal layers over central control mean red tape",
+   "statement": "At the formalisation stage or later, adding formal systems while decisions stay centralised in the promoter produces red tape rather than delegation.",
+   "links": [
+    "F1",
+    "F2"
+   ],
+   "theory": "Daft (red-tape crisis); Mintzberg (formalisation and centralisation)",
+   "rules": [
+    "M5"
+   ]
+  },
+  "H6": {
+   "label": "New structure, old culture",
+   "statement": "Where professional structures are in place but the founder still speaks for the firm and its claims outrun events, the structure has changed and the culture has not.",
+   "links": [
+    "F2",
+    "K"
+   ],
+   "theory": "Schein (espoused versus enacted values); Meyer and Rowan (ceremonial conformity)",
+   "rules": [
+    "M6"
+   ]
+  },
+  "H7": {
+   "label": "Central control without staged succession is a cliff",
+   "statement": "At the formalisation stage or later, centralised control without a disclosed, staged succession process exposes the firm to a succession cliff.",
+   "links": [
+    "F1",
+    "F2",
+    "F3"
+   ],
+   "theory": "Daft; Kotter (anchoring change); Lewin (refreeze)",
+   "rules": [
+    "M7",
+    "FIT"
+   ]
+  },
+  "H8": {
+   "label": "Promoter-entity dependence locks in control",
+   "statement": "Heavy dependence on promoter entities through related-party flows or pledged shares locks in promoter control and weakens independent oversight.",
+   "links": [
+    "F2"
+   ],
+   "theory": "Pfeffer and Salancik (resource dependence)",
+   "rules": [
+    "M8"
+   ]
+  }
+ },
+ "indicators": {
+  "L1": {
+   "name": "Firm age",
+   "dimension": "STAGE",
+   "hypotheses": [
+    "H1",
+    "H5",
+    "H7"
+   ],
+   "source": "Annual report corporate information or MCA master data (date of incorporation)",
+   "unit": "years from incorporation to cutoff",
+   "window": "as at cutoff",
+   "extraction": "Date of incorporation of the listed entity. Ignore predecessor firms unless the listed entity is a continuation by scheme of arrangement disclosed in the annual report.",
+   "counting": "ratio (years, one decimal)",
+   "kind": "numeric",
+   "bands": [
+    {
+     "level": 1,
+     "min": 0,
+     "max": 5,
+     "rule": "under 5 years"
+    },
+    {
+     "level": 2,
+     "min": 5,
+     "max": 10,
+     "rule": "5 to under 10 years"
+    },
+    {
+     "level": 3,
+     "min": 10,
+     "max": 20,
+     "rule": "10 to under 20 years"
+    },
+    {
+     "level": 4,
+     "min": 20,
+     "max": 35,
+     "rule": "20 to under 35 years"
+    },
+    {
+     "level": 5,
+     "min": 35,
+     "max": null,
+     "rule": "35 years or more"
+    }
+   ],
+   "missing": "Unscored. Do not estimate.",
+   "tie_break": "Use the date on the certificate of incorporation as reported in the annual report.",
+   "example": "Infosys Ltd, incorporated 2 July 1981; at cutoff 30 Nov 2016 age is 35.4 years, level 5 (to be verified)."
+  },
+  "L2": {
+   "name": "Workforce size",
+   "dimension": "STAGE",
+   "hypotheses": [
+    "H1",
+    "H5",
+    "H7"
+   ],
+   "source": "BRSR Section A, Q18 (employees and workers, total); before FY2022 the annual report or BRR employee count",
+   "unit": "total employees (permanent plus other), consolidated if disclosed",
+   "window": "latest financial year ending before cutoff",
+   "extraction": "The total headcount figure. If only standalone is given, use standalone and record that.",
+   "counting": "count",
+   "kind": "numeric",
+   "bands": [
+    {
+     "level": 1,
+     "min": 0,
+     "max": 250,
+     "rule": "under 250"
+    },
+    {
+     "level": 2,
+     "min": 250,
+     "max": 1000,
+     "rule": "250 to 999"
+    },
+    {
+     "level": 3,
+     "min": 1000,
+     "max": 5000,
+     "rule": "1,000 to 4,999"
+    },
+    {
+     "level": 4,
+     "min": 5000,
+     "max": 25000,
+     "rule": "5,000 to 24,999"
+    },
+    {
+     "level": 5,
+     "min": 25000,
+     "max": null,
+     "rule": "25,000 or more"
+    }
+   ],
+   "missing": "Unscored.",
+   "tie_break": "Prefer the consolidated figure over standalone; prefer BRSR over narrative sections.",
+   "example": "Infosys FY2016 annual report reports 194,044 employees (consolidated) as at 31 March 2016, level 5 (to be verified)."
+  },
+  "S1": {
+   "name": "Promoter executive concentration",
+   "dimension": "C",
+   "hypotheses": [
+    "H1",
+    "H3",
+    "H5",
+    "H7"
+   ],
+   "source": "Corporate Governance Report (Schedule V Part C, composition of board) and KMP list in the Board's Report",
+   "unit": "promoter-group persons holding executive office (MD, CEO, whole-time director, executive chair, KMP)",
+   "window": "as at the latest CG report before cutoff, updated for Reg 30 appointment or cessation filings before cutoff",
+   "extraction": "For each director and KMP, record name, role, executive or non-executive, and whether the person is in the promoter or promoter group as per the shareholding pattern.",
+   "counting": "categorical",
+   "kind": "categorical",
+   "levels": {
+    "1": "No promoter-group person holds any executive office.",
+    "2": "One promoter-group person holds an executive office other than MD, CEO or executive chair (for example a whole-time director).",
+    "3": "One promoter-group person is MD, CEO or executive chair, and no other promoter-group executive.",
+    "4": "Two promoter-group persons hold executive offices, one of them MD, CEO or executive chair.",
+    "5": "Three or more promoter-group executives, or one promoter-group person is both chair and MD or CEO."
+   },
+   "missing": "Unscored if the CG report is unavailable.",
+   "tie_break": "If a Reg 30 cessation is filed before cutoff, apply it even if the CG report predates it.",
+   "example": "Infosys at 30 Nov 2016, CEO Vishal Sikka (non-promoter), no founder on the board, level 1 (to be verified)."
+  },
+  "S2": {
+   "name": "Board independence (reverse-scored)",
+   "dimension": "C",
+   "hypotheses": [
+    "H1",
+    "H8"
+   ],
+   "source": "Corporate Governance Report, composition of the board table",
+   "unit": "independent directors divided by total directors",
+   "window": "as at the latest CG report, updated for Reg 30 changes before cutoff",
+   "extraction": "Count directors classified as independent and total directors on the board.",
+   "counting": "ratio",
+   "kind": "numeric",
+   "bands": [
+    {
+     "level": 1,
+     "min": 0.6,
+     "max": null,
+     "rule": "60 percent or more independent"
+    },
+    {
+     "level": 2,
+     "min": 0.5,
+     "max": 0.6,
+     "rule": "50 to under 60 percent"
+    },
+    {
+     "level": 3,
+     "min": 0.4,
+     "max": 0.5,
+     "rule": "40 to under 50 percent"
+    },
+    {
+     "level": 4,
+     "min": 0.3333,
+     "max": 0.4,
+     "rule": "one third to under 40 percent"
+    },
+    {
+     "level": 5,
+     "min": 0,
+     "max": 0.3333,
+     "rule": "under one third (below the LODR floor)"
+    }
+   ],
+   "missing": "Unscored.",
+   "tie_break": "Count a director appointed by Reg 30 filing before cutoff even if not yet in the CG report.",
+   "example": "To be coded from the FY2016 Infosys CG report during the evidence-pack rebuild."
+  },
+  "S3": {
+   "name": "Chair and CEO structure",
+   "dimension": "C",
+   "hypotheses": [
+    "H1",
+    "H5",
+    "H7"
+   ],
+   "source": "Corporate Governance Report; Reg 30 filings for changes",
+   "unit": "role structure",
+   "window": "as at cutoff",
+   "extraction": "Identify the chair, the MD or CEO, and whether each is promoter group, independent, or non-executive.",
+   "counting": "categorical",
+   "kind": "categorical",
+   "levels": {
+    "1": "Independent chair and non-promoter CEO.",
+    "2": "Non-executive, non-independent, non-promoter chair and non-promoter CEO.",
+    "3": "Promoter-group non-executive chair and non-promoter CEO.",
+    "4": "Promoter-group executive chair with non-promoter CEO, or non-promoter chair with promoter-group CEO or MD.",
+    "5": "Promoter-group person or persons hold both chair and MD or CEO."
+   },
+   "missing": "Unscored.",
+   "tie_break": "The role at cutoff, not the role in the CG report, decides.",
+   "example": "Infosys at 30 Nov 2016, chair R. Seshasayee (independent) and CEO Vishal Sikka, level 1 (to be verified)."
+  },
+  "S4": {
+   "name": "Nomination and remuneration committee control",
+   "dimension": "C",
+   "hypotheses": [
+    "H1",
+    "H8"
+   ],
+   "source": "Corporate Governance Report, NRC composition and meetings",
+   "unit": "NRC chair status and promoter membership",
+   "window": "latest CG report before cutoff",
+   "extraction": "Record NRC chair, each member's category, and promoter-group membership.",
+   "counting": "categorical",
+   "kind": "categorical",
+   "levels": {
+    "1": "Independent chair, all members independent.",
+    "2": "Independent chair, at least two thirds independent, no promoter-group member.",
+    "3": "Independent chair, a promoter-group non-executive member.",
+    "4": "Independent chair, a promoter-group executive member, or a non-independent chair.",
+    "5": "No functioning NRC, or a promoter-group person chairs it."
+   },
+   "missing": "Unscored.",
+   "tie_break": "Use the composition at year end.",
+   "example": "To be coded from the FY2016 Infosys CG report during the evidence-pack rebuild."
+  },
+  "S5": {
+   "name": "Professional depth",
+   "dimension": "P",
+   "hypotheses": [
+    "H1",
+    "H2"
+   ],
+   "source": "Corporate Governance Report senior management list (Schedule V Part C 5A, from FY2024) and KMP list; earlier years use KMP plus executive directors",
+   "unit": "non-promoter persons divided by all KMP and senior management listed",
+   "window": "latest annual report before cutoff",
+   "extraction": "List every KMP and senior management person; mark promoter group from the shareholding pattern.",
+   "counting": "ratio",
+   "kind": "numeric",
+   "bands": [
+    {
+     "level": 1,
+     "min": 0,
+     "max": 0.25,
+     "rule": "under 25 percent non-promoter"
+    },
+    {
+     "level": 2,
+     "min": 0.25,
+     "max": 0.5,
+     "rule": "25 to under 50 percent"
+    },
+    {
+     "level": 3,
+     "min": 0.5,
+     "max": 0.75,
+     "rule": "50 to under 75 percent"
+    },
+    {
+     "level": 4,
+     "min": 0.75,
+     "max": 0.9,
+     "rule": "75 to under 90 percent"
+    },
+    {
+     "level": 5,
+     "min": 0.9,
+     "max": null,
+     "rule": "90 percent or more"
+    }
+   ],
+   "missing": "Unscored.",
+   "tie_break": "Record the denominator used (KMP only or KMP plus senior management) in the note field.",
+   "example": "Infosys FY2016, KMP (CEO, CFO, company secretary) all non-promoter, ratio 1.0, level 5 (to be verified)."
+  },
+  "S6": {
+   "name": "Formalisation beyond the statutory minimum",
+   "dimension": "P",
+   "hypotheses": [
+    "H1",
+    "H4",
+    "H5",
+    "H6"
+   ],
+   "source": "Annual report (Board's Report, CG report), BRSR Section B, company governance web page",
+   "unit": "count of six checklist items present",
+   "window": "latest annual report before cutoff",
+   "extraction": "Mark each item present only if the text gives substance, not a bare policy name. (a) succession process described beyond a policy title; (b) board skills matrix naming directors against skills; (c) board evaluation outcomes or actions disclosed; (d) delegation of authority or financial powers described; (e) BRSR Q8 or Q9 names a non-promoter executive or a board committee as responsible; (f) external facilitator used for board evaluation.\n",
+   "counting": "presence/absence count",
+   "kind": "numeric",
+   "bands": [
+    {
+     "level": 1,
+     "min": 0,
+     "max": 1,
+     "rule": "none present"
+    },
+    {
+     "level": 2,
+     "min": 1,
+     "max": 2,
+     "rule": "one item"
+    },
+    {
+     "level": 3,
+     "min": 2,
+     "max": 4,
+     "rule": "two or three items"
+    },
+    {
+     "level": 4,
+     "min": 4,
+     "max": 6,
+     "rule": "four or five items"
+    },
+    {
+     "level": 5,
+     "min": 6,
+     "max": null,
+     "rule": "all six items"
+    }
+   ],
+   "missing": "Unscored only if no annual report is available; an absent item counts as zero.",
+   "tie_break": "For items not applicable in the year (BRSR before FY2022), score from the remaining items scaled to six, rounded down.",
+   "example": "To be coded during the evidence-pack rebuild."
+  },
+  "S7": {
+   "name": "Related-party dependence on promoter entities",
+   "dimension": "D",
+   "hypotheses": [
+    "H4",
+    "H8"
+   ],
+   "source": "Related-party note to consolidated financial statements (Ind AS 24) and Reg 23 half-yearly RPT disclosures",
+   "unit": "total transactions with promoter-group entities divided by consolidated revenue from operations",
+   "window": "latest financial year before cutoff",
+   "extraction": "Sum purchases, sales, loans, guarantees, royalties and rent with promoter-group entities. Exclude wholly owned subsidiaries and director remuneration.",
+   "counting": "ratio",
+   "kind": "numeric",
+   "bands": [
+    {
+     "level": 1,
+     "min": 0,
+     "max": 0.01,
+     "rule": "under 1 percent of revenue"
+    },
+    {
+     "level": 2,
+     "min": 0.01,
+     "max": 0.05,
+     "rule": "1 to under 5 percent"
+    },
+    {
+     "level": 3,
+     "min": 0.05,
+     "max": 0.1,
+     "rule": "5 to under 10 percent"
+    },
+    {
+     "level": 4,
+     "min": 0.1,
+     "max": 0.25,
+     "rule": "10 to under 25 percent"
+    },
+    {
+     "level": 5,
+     "min": 0.25,
+     "max": null,
+     "rule": "25 percent or more"
+    }
+   ],
+   "missing": "Unscored.",
+   "tie_break": "Use gross transaction value, not net balances.",
+   "example": "To be coded during the evidence-pack rebuild."
+  },
+  "S8": {
+   "name": "Promoter pledge",
+   "dimension": "D",
+   "hypotheses": [
+    "H4",
+    "H8"
+   ],
+   "source": "Shareholding pattern (Reg 31), encumbered shares column; Reg 31 encumbrance disclosures under SAST",
+   "unit": "promoter shares encumbered divided by promoter shares held",
+   "window": "latest quarterly shareholding pattern before cutoff",
+   "extraction": "Promoter and promoter group total shares and the encumbered shares column.",
+   "counting": "ratio",
+   "kind": "numeric",
+   "bands": [
+    {
+     "level": 1,
+     "min": 0,
+     "max": 1e-06,
+     "rule": "no pledge"
+    },
+    {
+     "level": 2,
+     "min": 1e-06,
+     "max": 0.1,
+     "rule": "above zero to under 10 percent"
+    },
+    {
+     "level": 3,
+     "min": 0.1,
+     "max": 0.25,
+     "rule": "10 to under 25 percent"
+    },
+    {
+     "level": 4,
+     "min": 0.25,
+     "max": 0.5,
+     "rule": "25 to under 50 percent"
+    },
+    {
+     "level": 5,
+     "min": 0.5,
+     "max": null,
+     "rule": "50 percent or more"
+    }
+   ],
+   "missing": "Unscored.",
+   "tie_break": "Use the last quarter-end before cutoff.",
+   "example": "Infosys September 2016 shareholding pattern shows no promoter encumbrance, level 1 (to be verified in the evidence pack)."
+  },
+  "S9": {
+   "name": "Board meeting intensity (reverse-scored)",
+   "dimension": "C",
+   "hypotheses": [
+    "H1",
+    "H4"
+   ],
+   "source": "Corporate Governance Report, number of board meetings held and their dates (Schedule V Part C 2(d))",
+   "unit": "board meetings held in the financial year",
+   "window": "latest financial year ending before cutoff",
+   "extraction": "The count of board meetings held in the year and the list of dates, as stated in the CG report.",
+   "counting": "count",
+   "kind": "numeric",
+   "bands": [
+    {
+     "level": 1,
+     "min": 8,
+     "max": null,
+     "rule": "eight or more meetings"
+    },
+    {
+     "level": 2,
+     "min": 6,
+     "max": 8,
+     "rule": "six or seven"
+    },
+    {
+     "level": 3,
+     "min": 5,
+     "max": 6,
+     "rule": "five"
+    },
+    {
+     "level": 4,
+     "min": 4,
+     "max": 5,
+     "rule": "four (the LODR minimum)"
+    },
+    {
+     "level": 5,
+     "min": 0,
+     "max": 4,
+     "rule": "fewer than four (below the LODR minimum)"
+    }
+   ],
+   "missing": "Unscored.",
+   "tie_break": "Count meetings held, not meetings scheduled; adjourned meetings count once.",
+   "example": "To be coded from the CG report during the evidence-pack rebuild."
+  },
+  "T1": {
+   "name": "Senior executive churn",
+   "dimension": "R",
+   "hypotheses": [
+    "H2",
+    "H3"
+   ],
+   "source": "SEBI LODR Reg 30 filings (Schedule III Part A para 7), exchange announcements",
+   "unit": "count of departures of CEO, CFO, company secretary or senior management",
+   "window": "24 months before cutoff",
+   "extraction": "Each Reg 30 cessation filing for these roles. Exclude superannuation announced six months or more in advance and intra-group transfers.",
+   "counting": "count",
+   "kind": "numeric",
+   "bands": [
+    {
+     "level": 1,
+     "min": 0,
+     "max": 1,
+     "rule": "none"
+    },
+    {
+     "level": 2,
+     "min": 1,
+     "max": 2,
+     "rule": "one"
+    },
+    {
+     "level": 3,
+     "min": 2,
+     "max": 3,
+     "rule": "two"
+    },
+    {
+     "level": 4,
+     "min": 3,
+     "max": 5,
+     "rule": "three or four"
+    },
+    {
+     "level": 5,
+     "min": 5,
+     "max": null,
+     "rule": "five or more"
+    }
+   ],
+   "missing": "Absence of filings after a search of the exchange archive counts as zero (fact); no search means unscored.",
+   "tie_break": "A person leaving two roles at once counts once.",
+   "example": "To be coded during the evidence-pack rebuild."
+  },
+  "T2": {
+   "name": "Governance exits",
+   "dimension": "R",
+   "hypotheses": [
+    "H4"
+   ],
+   "source": "Reg 30 filings, including independent director resignation letters with detailed reasons (Schedule III Part A para 7A, 7B) and auditor resignations (para 7A)",
+   "unit": "count of early independent-director exits and mid-term auditor resignations, plus one for each that cites disagreement or governance concern",
+   "window": "24 months before cutoff",
+   "extraction": "Each resignation before term end; read the reason text.",
+   "counting": "weighted count",
+   "kind": "numeric",
+   "bands": [
+    {
+     "level": 1,
+     "min": 0,
+     "max": 1,
+     "rule": "none"
+    },
+    {
+     "level": 2,
+     "min": 1,
+     "max": 2,
+     "rule": "score of one"
+    },
+    {
+     "level": 3,
+     "min": 2,
+     "max": 3,
+     "rule": "score of two"
+    },
+    {
+     "level": 4,
+     "min": 3,
+     "max": 4,
+     "rule": "score of three"
+    },
+    {
+     "level": 5,
+     "min": 4,
+     "max": null,
+     "rule": "four or more"
+    }
+   ],
+   "missing": "As T1.",
+   "tie_break": "Resignations for stated health or a new full-time role elsewhere still count once but never get the disagreement point.",
+   "example": "To be coded during the evidence-pack rebuild."
+  },
+  "T3": {
+   "name": "Succession disclosure",
+   "dimension": "S",
+   "hypotheses": [
+    "H3",
+    "H7"
+   ],
+   "source": "Board's Report and CG report (Reg 17(4) succession planning), NRC terms, Reg 30 appointment filings",
+   "unit": "categorical depth of disclosure",
+   "window": "latest annual report and filings before cutoff",
+   "extraction": "The text describing succession planning for board and senior management.",
+   "counting": "categorical",
+   "kind": "categorical",
+   "levels": {
+    "1": "No disclosure beyond a statutory statement.",
+    "2": "Policy named but process not described.",
+    "3": "Process described with owner (NRC) and criteria.",
+    "4": "Process plus an internal successor pool or leadership development programme disclosed.",
+    "5": "Named successor and a dated transition timeline publicly announced."
+   },
+   "missing": "Unscored only if no annual report is available.",
+   "tie_break": "The highest level clearly evidenced in fact-type documents wins.",
+   "example": "To be coded during the evidence-pack rebuild."
+  },
+  "T4": {
+   "name": "Reversals",
+   "dimension": "R",
+   "hypotheses": [
+    "H3"
+   ],
+   "source": "Reg 30 appointment and cessation filings, stock-exchange announcements, dated press coverage",
+   "unit": "count of reversal events",
+   "window": "60 months before cutoff",
+   "extraction": "Count (a) a founder or promoter returning to executive office after stepping down, (b) a professional CEO leaving with tenure under 24 months, (c) a board decision publicly withdrawn after promoter objection.\n",
+   "counting": "count with recency",
+   "kind": "categorical",
+   "levels": {
+    "1": "No reversal event.",
+    "2": "One event, more than 36 months before cutoff.",
+    "3": "One event within 36 months of cutoff.",
+    "4": "Two events.",
+    "5": "Three or more events."
+   },
+   "missing": "As T1.",
+   "tie_break": "An event spanning two categories counts once.",
+   "example": "Infosys, N. R. Narayana Murthy returned as executive chairman in June 2013 and stepped down in October 2014; one event more than 36 months before a 30 Nov 2016 cutoff gives level 2 (to be verified)."
+  },
+  "T5": {
+   "name": "Handover design",
+   "dimension": "S",
+   "hypotheses": [
+    "H3",
+    "H7"
+   ],
+   "source": "Reg 30 filings and annual reports around the most recent CEO or MD transition within 10 years",
+   "unit": "categorical",
+   "window": "most recent transition within 10 years before cutoff",
+   "extraction": "Who succeeded whom, the founder's role after the transition, any announced overlap or sunset.",
+   "counting": "categorical",
+   "kind": "categorical",
+   "levels": {
+    "1": "No transition in 10 years and the promoter CEO has no announced plan.",
+    "2": "Transition to a promoter-family member without a defined founder role change.",
+    "3": "Transition to a professional CEO while the founder keeps an executive chair or executive role.",
+    "4": "Transition to a professional CEO with the founder in a defined non-executive role.",
+    "5": "Professional CEO with founders off the board, or a written sunset for founder roles."
+   },
+   "missing": "Unscored.",
+   "tie_break": "Use the most recent completed transition.",
+   "example": "Infosys 2014, Vishal Sikka appointed CEO and the founders stepped off the board, level 5 (to be verified)."
+  },
+  "K1": {
+   "name": "Earnings call voice share",
+   "dimension": "V",
+   "hypotheses": [
+    "H3",
+    "H6"
+   ],
+   "source": "Earnings call transcripts filed under Reg 30 (mandatory from 2022) or on the company IR site",
+   "unit": "promoter-group speakers' words divided by all management words",
+   "window": "last four calls before cutoff",
+   "extraction": "Count words spoken by each management speaker in prepared remarks and answers. Moderator and analysts excluded.",
+   "counting": "ratio",
+   "kind": "numeric",
+   "bands": [
+    {
+     "level": 1,
+     "min": 0,
+     "max": 0.1,
+     "rule": "under 10 percent"
+    },
+    {
+     "level": 2,
+     "min": 0.1,
+     "max": 0.25,
+     "rule": "10 to under 25 percent"
+    },
+    {
+     "level": 3,
+     "min": 0.25,
+     "max": 0.5,
+     "rule": "25 to under 50 percent"
+    },
+    {
+     "level": 4,
+     "min": 0.5,
+     "max": 0.75,
+     "rule": "50 to under 75 percent"
+    },
+    {
+     "level": 5,
+     "min": 0.75,
+     "max": null,
+     "rule": "75 percent or more"
+    }
+   ],
+   "missing": "Unscored if fewer than two transcripts exist.",
+   "tie_break": "Pool words across calls.",
+   "example": "To be coded during the evidence-pack rebuild."
+  },
+  "K2": {
+   "name": "Shareholder letter signatory",
+   "dimension": "V",
+   "hypotheses": [
+    "H6"
+   ],
+   "source": "Annual report letters to shareholders",
+   "unit": "categorical",
+   "window": "latest annual report before cutoff",
+   "extraction": "Who signs each letter and which comes first.",
+   "counting": "categorical",
+   "kind": "categorical",
+   "levels": {
+    "1": "Only non-promoter chair or CEO letters.",
+    "2": "Joint letter led by a non-promoter executive.",
+    "3": "Separate promoter and non-promoter letters of similar length.",
+    "4": "Promoter letter first or longer, with an executive letter.",
+    "5": "Only a promoter letter."
+   },
+   "missing": "Unscored.",
+   "tie_break": "Length decides order when the layout is ambiguous.",
+   "example": "To be coded during the evidence-pack rebuild."
+  },
+  "K3": {
+   "name": "Press release attribution",
+   "dimension": "V",
+   "hypotheses": [
+    "H6"
+   ],
+   "source": "Press releases filed with exchanges under Reg 30 and on the company newsroom",
+   "unit": "releases quoting a promoter-group person divided by releases quoting any executive",
+   "window": "12 months before cutoff",
+   "extraction": "For each release, the named person or persons quoted.",
+   "counting": "ratio",
+   "kind": "numeric",
+   "bands": [
+    {
+     "level": 1,
+     "min": 0,
+     "max": 0.1,
+     "rule": "under 10 percent"
+    },
+    {
+     "level": 2,
+     "min": 0.1,
+     "max": 0.25,
+     "rule": "10 to under 25 percent"
+    },
+    {
+     "level": 3,
+     "min": 0.25,
+     "max": 0.5,
+     "rule": "25 to under 50 percent"
+    },
+    {
+     "level": 4,
+     "min": 0.5,
+     "max": 0.75,
+     "rule": "50 to under 75 percent"
+    },
+    {
+     "level": 5,
+     "min": 0.75,
+     "max": null,
+     "rule": "75 percent or more"
+    }
+   ],
+   "missing": "Unscored if fewer than four releases.",
+   "tie_break": "A release quoting both counts as promoter.",
+   "example": "To be coded during the evidence-pack rebuild."
+  },
+  "K4": {
+   "name": "Stated versus enacted gap",
+   "dimension": "V",
+   "hypotheses": [
+    "H6"
+   ],
+   "source": "Annual report claims on independence, professionalisation or succession; Reg 30 events in the following 12 months",
+   "unit": "count of claims contradicted by a dated event",
+   "window": "claims in the latest annual report, events up to 12 months later but before cutoff",
+   "extraction": "Each explicit claim (quote) and the Reg 30 event that contradicts it (for example \"empowered professional leadership\" followed by the CEO's resignation citing interference).",
+   "counting": "count",
+   "kind": "numeric",
+   "bands": [
+    {
+     "level": 1,
+     "min": 0,
+     "max": 1,
+     "rule": "none"
+    },
+    {
+     "level": 2,
+     "min": 1,
+     "max": 2,
+     "rule": "one"
+    },
+    {
+     "level": 3,
+     "min": 2,
+     "max": 3,
+     "rule": "two"
+    },
+    {
+     "level": 4,
+     "min": 3,
+     "max": 4,
+     "rule": "three"
+    },
+    {
+     "level": 5,
+     "min": 4,
+     "max": null,
+     "rule": "four or more"
+    }
+   ],
+   "missing": "Counts as zero after the annual report has been read; unscored if not read.",
+   "tie_break": "A contradiction needs a fact-type event; media claims alone do not count.",
+   "example": "To be coded during the evidence-pack rebuild."
+  },
+  "K5": {
+   "name": "Out-of-role founder intervention",
+   "dimension": "V",
+   "hypotheses": [
+    "H3"
+   ],
+   "source": "Dated media interviews, open letters, AGM or EGM statements, shareholder letters by promoters not in executive office",
+   "unit": "count of public interventions criticising or directing management or board decisions",
+   "window": "24 months before cutoff",
+   "extraction": "Each dated statement by a promoter-group person who holds no executive office at the time. Officers are analysed in their official capacity only.",
+   "counting": "count",
+   "kind": "numeric",
+   "bands": [
+    {
+     "level": 1,
+     "min": 0,
+     "max": 1,
+     "rule": "none"
+    },
+    {
+     "level": 2,
+     "min": 1,
+     "max": 2,
+     "rule": "one"
+    },
+    {
+     "level": 3,
+     "min": 2,
+     "max": 3,
+     "rule": "two"
+    },
+    {
+     "level": 4,
+     "min": 3,
+     "max": 5,
+     "rule": "three or four"
+    },
+    {
+     "level": 5,
+     "min": 5,
+     "max": null,
+     "rule": "five or more"
+    }
+   ],
+   "missing": "Counts as zero if a dated media search was run and logged; unscored otherwise.",
+   "tie_break": "Repeat coverage of the same statement counts once.",
+   "example": "To be coded during the evidence-pack rebuild."
+  }
+ },
+ "rules": {
+  "M1": {
+   "name": "Unresolved delegation crisis",
+   "hypothesis": "H1",
+   "when": {
+    "all": [
+     {
+      "dim": "STAGE",
+      "op": ">=",
+      "value": 3
+     },
+     {
+      "dim": "C",
+      "op": ">=",
+      "value": 4
+     },
+     {
+      "dim": "P",
+      "op": "<=",
+      "value": 2.5
+     }
+    ]
+   },
+   "meaning": "The firm has outgrown a founder-run structure but decisions still route through the promoter."
+  },
+  "M2": {
+   "name": "Hollow delegation",
+   "hypothesis": "H2",
+   "when": {
+    "all": [
+     {
+      "ind": "S5",
+      "op": ">=",
+      "value": 3
+     },
+     {
+      "dim": "C",
+      "op": ">=",
+      "value": 3.5
+     },
+     {
+      "ind": "T1",
+      "op": ">=",
+      "value": 3
+     }
+    ]
+   },
+   "meaning": "Professionals are hired but leave early because authority stays with the promoter."
+  },
+  "M3": {
+   "name": "Shadow authority",
+   "hypothesis": "H3",
+   "when": {
+    "all": [
+     {
+      "ind": "S1",
+      "op": "<=",
+      "value": 2
+     },
+     {
+      "any": [
+       {
+        "ind": "K5",
+        "op": ">=",
+        "value": 3
+       },
+       {
+        "ind": "T4",
+        "op": ">=",
+        "value": 3
+       }
+      ]
+     }
+    ]
+   },
+   "meaning": "Founders are out of executive office but still exercise authority from outside it, or have recently taken it back."
+  },
+  "M4": {
+   "name": "Control vacuum",
+   "hypothesis": "H4",
+   "when": {
+    "all": [
+     {
+      "dim": "STAGE",
+      "op": ">=",
+      "value": 3
+     },
+     {
+      "ind": "S6",
+      "op": "<=",
+      "value": 2
+     },
+     {
+      "ind": "T2",
+      "op": ">=",
+      "value": 3
+     }
+    ]
+   },
+   "meaning": "Founder oversight has receded without formal controls in its place, and gatekeepers are leaving."
+  },
+  "M5": {
+   "name": "Red-tape layering",
+   "hypothesis": "H5",
+   "when": {
+    "all": [
+     {
+      "dim": "STAGE",
+      "op": ">=",
+      "value": 3
+     },
+     {
+      "ind": "S6",
+      "op": ">=",
+      "value": 4
+     },
+     {
+      "dim": "C",
+      "op": ">=",
+      "value": 4
+     }
+    ]
+   },
+   "meaning": "Formal systems are layered on top of centralised promoter control."
+  },
+  "M6": {
+   "name": "New structure, old culture",
+   "hypothesis": "H6",
+   "when": {
+    "all": [
+     {
+      "dim": "P",
+      "op": ">=",
+      "value": 3
+     },
+     {
+      "dim": "V",
+      "op": ">=",
+      "value": 3.5
+     }
+    ]
+   },
+   "meaning": "Professional structures exist while the founder still speaks for the firm and its claims outrun events."
+  },
+  "M7": {
+   "name": "Succession cliff",
+   "hypothesis": "H7",
+   "when": {
+    "all": [
+     {
+      "dim": "STAGE",
+      "op": ">=",
+      "value": 3
+     },
+     {
+      "dim": "C",
+      "op": ">=",
+      "value": 4
+     },
+     {
+      "dim": "S",
+      "op": "<=",
+      "value": 2
+     }
+    ]
+   },
+   "meaning": "Control is concentrated and no staged handover is in sight."
+  },
+  "M8": {
+   "name": "Dependence lock-in",
+   "hypothesis": "H8",
+   "when": {
+    "all": [
+     {
+      "dim": "D",
+      "op": ">=",
+      "value": 4
+     },
+     {
+      "dim": "C",
+      "op": ">=",
+      "value": 3.5
+     }
+    ]
+   },
+   "meaning": "Resource flows to promoter entities sustain concentrated promoter control."
+  },
+  "FIT": {
+   "name": "Managed handover",
+   "hypothesis": [
+    "H1",
+    "H7"
+   ],
+   "when": {
+    "all": [
+     {
+      "dim": "STAGE",
+      "op": ">=",
+      "value": 3
+     },
+     {
+      "dim": "C",
+      "op": "<=",
+      "value": 3
+     },
+     {
+      "dim": "P",
+      "op": ">=",
+      "value": 4
+     },
+     {
+      "dim": "S",
+      "op": ">=",
+      "value": 4
+     },
+     {
+      "dim": "R",
+      "op": "<=",
+      "value": 2
+     },
+     {
+      "dim": "V",
+      "op": "<=",
+      "value": 2.5
+     }
+    ]
+   },
+   "meaning": "The firm fits its stage and the handover is staged and holding."
+  }
+ },
+ "statuses": {
+  "Confirmed": "All conditions hold on non-weak inputs.",
+  "Possible": "All conditions hold, but at least one rests on a weak input.",
+  "Ruled out": "At least one condition fails on a non-weak input.",
+  "Unlikely (weak evidence)": "A condition fails, but only on weak inputs.",
+  "Cannot assess": "No condition fails and at least one is unknown."
+ },
+ "options": {
+  "M1": [
+   {
+    "option": "Delegation matrix with approval limits",
+    "benefit": "Relieves the bottleneck quickly",
+    "risk": "Informal overrides; more internal-process control",
+    "assumption": "Promoter accepts being bound",
+    "cvf": "control -> collaborate"
+   },
+   {
+    "option": "Divisions led by professionals with P&L",
+    "benefit": "Capacity grows with the firm",
+    "risk": "Duplication cost",
+    "assumption": "Senior talent can be hired",
+    "cvf": "control -> compete"
+   }
+  ],
+  "M2": [
+   {
+    "option": "Decision-rights charter for promoter",
+    "CEO and board": null,
+    "benefit": "Ends the ambiguity behind exits",
+    "risk": "Promoter feels loss of control",
+    "assumption": "Board enforces it",
+    "cvf": "collaborate -> control"
+   },
+   {
+    "option": "Promoter as non-executive chair with reserved matters",
+    "benefit": "Strategy and operations separated",
+    "risk": "Slower strategic calls",
+    "assumption": "Promoter can become a steward",
+    "cvf": "control -> compete"
+   }
+  ],
+  "M3": [
+   {
+    "option": "Protocol for founder-shareholders to raise concerns with the board",
+    "benefit": "Concerns reach the board before the press",
+    "risk": "Legitimises a channel outside formal roles",
+    "assumption": "Founders use it",
+    "cvf": "collaborate -> control"
+   },
+   {
+    "option": "Founder-nominated independent director",
+    "benefit": "Founder views heard inside the board",
+    "risk": "Board splits along loyalties",
+    "assumption": "Nominee acts independently",
+    "cvf": "control -> collaborate"
+   }
+  ],
+  "M4": [
+   {
+    "option": "Audit",
+    "budgeting and MIS before more delegation": null,
+    "benefit": "Visibility over authority",
+    "risk": "Slower growth",
+    "assumption": "Leaders accept slower growth",
+    "cvf": "create -> control"
+   },
+   {
+    "option": "Independent review of auditor and director exit reasons",
+    "benefit": "Surfaces the control gap early",
+    "risk": "Public signal of trouble",
+    "assumption": "Audit committee is independent",
+    "cvf": "collaborate -> control"
+   }
+  ],
+  "M5": [
+   {
+    "option": "Prune approval layers and set decision deadlines",
+    "benefit": "Speed returns",
+    "risk": "Less documentation",
+    "assumption": "Promoter delegates the pruned decisions",
+    "cvf": "control -> create"
+   },
+   {
+    "option": "Cross-unit teams with their own budgets",
+    "benefit": "Coordination without central sign-off",
+    "risk": "Duplication",
+    "assumption": "Unit heads can own P&L",
+    "cvf": "control -> collaborate"
+   }
+  ],
+  "M6": [
+   {
+    "option": "Let professional executives front investor and press communication",
+    "benefit": "Public voice matches structure",
+    "risk": "Founder brand weakens",
+    "assumption": "Founder accepts a quieter role",
+    "cvf": "collaborate -> compete"
+   },
+   {
+    "option": "Align annual-report claims with enacted structure",
+    "benefit": "Credibility with investors",
+    "risk": "Admits the gap",
+    "assumption": "Board reviews claims before publication",
+    "cvf": "create -> control"
+   }
+  ],
+  "M7": [
+   {
+    "option": "Succession process run by the nomination committee",
+    "benefit": "Removes single-person risk",
+    "risk": "Surfaces family conflict",
+    "assumption": "Board has standing",
+    "cvf": "collaborate -> control"
+   },
+   {
+    "option": "Non-promoter COO or deputy as a bridge",
+    "benefit": "Builds a successor in role",
+    "risk": "Two power centres",
+    "assumption": "Promoter backs the deputy in public",
+    "cvf": "control -> collaborate"
+   }
+  ],
+  "M8": [
+   {
+    "option": "Cap and phase down promoter-entity related-party flows",
+    "benefit": "Board independence in practice",
+    "risk": "Supply or cost disruption",
+    "assumption": "Alternative suppliers exist",
+    "cvf": "collaborate -> control"
+   },
+   {
+    "option": "Independent majority on the audit and nomination committees",
+    "benefit": "Independent check on related-party approvals",
+    "risk": "Slower approvals",
+    "assumption": "Independent directors are truly independent",
+    "cvf": "collaborate -> control"
+   }
+  ],
+  "FIT": [
+   {
+    "option": "Keep the current design and disclosure discipline",
+    "benefit": "Preserves a working handover",
+    "risk": "Complacency",
+    "assumption": "Board keeps reviewing succession",
+    "cvf": "none"
+   }
+  ]
+ },
+ "__hash": "c250b0e78a30"
+}

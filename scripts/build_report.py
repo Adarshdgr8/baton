@@ -99,7 +99,7 @@ def t_response(doc):
          "These are now the primary sources. Each indicator names the document and section (Schedule V, BRSR Section A and B, Reg 30 Schedule III, Reg 31, Reg 23).",
          "4.1, App. A"],
         ["2. Detailed codebook; what data maps to each level 1 to 5",
-         "Twenty indicators, each with source, unit, window, extraction rule, counting method, a rule for every level, missing-data and tie-break rules and an example.",
+         "Twenty-one indicators, each with source, unit, window, extraction rule, counting method, a rule for every level, missing-data and tie-break rules and an example.",
          "3, App. A"],
         ["2. Hypotheses linking data to stage and to the rules in Table 3",
          "Eight hypotheses (Table 1) drawn as Figure 1. Every rule traces to a hypothesis and every indicator to a hypothesis.",
@@ -125,6 +125,24 @@ def t_rules(doc):
         rows.append([r, v["name"], ", ".join(h) if isinstance(h, list) else h, cond(v["when"]), v["meaning"]])
     table(doc, ["Rule", "Pattern", "Hyp.", "Condition", "Meaning"], rows,
           widths=[0.45, 1.1, 0.6, 2.2, 2.3], caption="Table 2. Rules, from misfit to fit")
+
+
+CROSSWALK = [
+    ["M1 Unresolved delegation crisis", "Stage >= formalization AND C >= 4 AND P <= 2", "STAGE >= 3 AND C >= 4 AND P <= 2.5", "Same logic; P now averages professional depth (S5) and formalisation (S6)."],
+    ["M2 Hollow delegation", "P1 >= 3 AND C >= 4 AND P3 <= 2", "S5 >= 3 AND C >= 3.5 AND T1 >= 3", "Early CXO exits are counted from Reg 30 filings (T1) and scored in the direction of friction."],
+    ["M3 Shadow authority", "C1 <= 2 AND (U1 >= 4 OR R2 <= 2 OR R3 <= 2)", "S1 <= 2 AND (K5 >= 3 OR T4 >= 3)", "Public conflict is now a count of founder interventions outside office (K5); a reversal counts at level 3 only if it falls within 36 months of the cutoff."],
+    ["M4 Control vacuum", "Stage >= formalization AND S <= 2 AND K <= 2", "STAGE >= 3 AND S6 <= 2 AND T2 >= 3", "Control systems are read from formalisation (S6) and gatekeeper exits, including auditor resignations under Reg 30 (T2)."],
+    ["M5 Red-tape layering", "Stage >= formalization AND S >= 4 AND C >= 4", "STAGE >= 3 AND S6 >= 4 AND C >= 4", "Same logic on the new formalisation checklist."],
+    ["M6 New structure, old culture", "S >= 3 AND P >= 3 AND (clan culture with U1 >= 4, OR U2 >= 4)", "P >= 3 AND V >= 3.5", "The culture-type classification is dropped; culture is one scored dimension of countable voice indicators."],
+    ["M7 Succession cliff", "C >= 4 AND P4 <= 2 AND R4 <= 2", "STAGE >= 3 AND C >= 4 AND S <= 2", "Succession is scored on disclosure depth (T3) and handover design (T5)."],
+    ["M8 Dependence lock-in (optional)", "D >= 4 AND C >= 4", "D >= 4 AND C >= 3.5", "No longer optional; D uses related-party flows (S7) and promoter pledge (S8)."],
+    ["FIT Managed handover", "C <= 3 AND P >= 4 AND S >= 3 AND K >= 4 AND R1 >= 4 AND R2 = 5", "STAGE >= 3 AND C <= 3 AND P >= 4 AND S >= 4 AND R <= 2 AND V <= 2.5", "Adds stage and culture; uses the new succession and friction dimensions."],
+]
+
+
+def t_crosswalk(doc):
+    table(doc, ["Pattern", "Midterm rule", "Revised rule", "What changed"], CROSSWALK,
+          widths=[1.3, 1.7, 1.7, 1.9], size=8, caption="Table 2b. Midterm Table 3 rules and their revised form")
 
 
 def t_indicators(doc):

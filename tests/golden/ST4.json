@@ -3,7 +3,7 @@
   "firm": "Synthetic ST4",
   "cutoff": "2024-03-31",
   "config_version": "1.0-draft",
-  "config_hash": "72e8c4f8c89f",
+  "config_hash": "c250b0e78a30",
   "stage": "Elaboration",
   "indicators": {
     "L1": {
@@ -141,6 +141,18 @@
       "id": "S8",
       "name": "Promoter pledge",
       "dimension": "D",
+      "level": null,
+      "confidence": null,
+      "contested": false,
+      "stale": false,
+      "used": [],
+      "excluded": {},
+      "reason": "no scorable evidence"
+    },
+    "S9": {
+      "id": "S9",
+      "name": "Board meeting intensity (reverse-scored)",
+      "dimension": "C",
       "level": null,
       "confidence": null,
       "contested": false,
@@ -289,7 +301,7 @@
       "confidence": "High",
       "weak": false,
       "scored": 3,
-      "total": 4,
+      "total": 5,
       "indeterminate": false,
       "label": null
     },
@@ -352,7 +364,7 @@
   "rules": {
     "M1": {
       "id": "M1",
-      "name": "Founder bottleneck",
+      "name": "Unresolved delegation crisis",
       "hypothesis": "H1",
       "status": "Confirmed",
       "trace": [
@@ -383,22 +395,33 @@
       ],
       "meaning": "The firm has outgrown a founder-run structure but decisions still route through the promoter.",
       "options": [
-        "Delegate operating decisions through a written delegation of authority",
-        "Build a second line with ring-fenced decision rights",
-        "Move the founder to a strategy or chair role with a dated plan"
+        {
+          "option": "Delegation matrix with approval limits",
+          "benefit": "Relieves the bottleneck quickly",
+          "risk": "Informal overrides; more internal-process control",
+          "assumption": "Promoter accepts being bound",
+          "cvf": "control -> collaborate"
+        },
+        {
+          "option": "Divisions led by professionals with P&L",
+          "benefit": "Capacity grows with the firm",
+          "risk": "Duplication cost",
+          "assumption": "Senior talent can be hired",
+          "cvf": "control -> compete"
+        }
       ]
     },
     "M2": {
       "id": "M2",
-      "name": "Revolving door",
+      "name": "Hollow delegation",
       "hypothesis": "H2",
       "status": "Ruled out",
       "trace": [
         {
-          "target": "P",
+          "target": "S5",
           "op": ">=",
           "threshold": 3.0,
-          "observed": 1.5,
+          "observed": 1.0,
           "value": "false",
           "weak": false
         },
@@ -411,7 +434,7 @@
           "weak": false
         },
         {
-          "target": "R",
+          "target": "T1",
           "op": ">=",
           "threshold": 3.0,
           "observed": null,
@@ -419,10 +442,23 @@
           "weak": false
         }
       ],
-      "meaning": "Professionals are hired but do not stay because authority stays with the promoter.",
+      "meaning": "Professionals are hired but leave early because authority stays with the promoter.",
       "options": [
-        "Give hired executives board-approved decision rights",
-        "Tie executive tenure to an NRC-owned review rather than promoter approval"
+        {
+          "option": "Decision-rights charter for promoter",
+          "CEO and board": null,
+          "benefit": "Ends the ambiguity behind exits",
+          "risk": "Promoter feels loss of control",
+          "assumption": "Board enforces it",
+          "cvf": "collaborate -> control"
+        },
+        {
+          "option": "Promoter as non-executive chair with reserved matters",
+          "benefit": "Strategy and operations separated",
+          "risk": "Slower strategic calls",
+          "assumption": "Promoter can become a steward",
+          "cvf": "control -> compete"
+        }
       ]
     },
     "M3": {
@@ -454,27 +490,170 @@
           "observed": null,
           "value": "unknown",
           "weak": false
+        }
+      ],
+      "meaning": "Founders are out of executive office but still exercise authority from outside it, or have recently taken it back.",
+      "options": [
+        {
+          "option": "Protocol for founder-shareholders to raise concerns with the board",
+          "benefit": "Concerns reach the board before the press",
+          "risk": "Legitimises a channel outside formal roles",
+          "assumption": "Founders use it",
+          "cvf": "collaborate -> control"
         },
         {
-          "target": "R",
+          "option": "Founder-nominated independent director",
+          "benefit": "Founder views heard inside the board",
+          "risk": "Board splits along loyalties",
+          "assumption": "Nominee acts independently",
+          "cvf": "control -> collaborate"
+        }
+      ]
+    },
+    "M4": {
+      "id": "M4",
+      "name": "Control vacuum",
+      "hypothesis": "H4",
+      "status": "Cannot assess",
+      "trace": [
+        {
+          "target": "STAGE",
           "op": ">=",
-          "threshold": 2.5,
+          "threshold": 3.0,
+          "observed": 5.0,
+          "value": "true",
+          "weak": false
+        },
+        {
+          "target": "S6",
+          "op": "<=",
+          "threshold": 2.0,
+          "observed": 2.0,
+          "value": "true",
+          "weak": false
+        },
+        {
+          "target": "T2",
+          "op": ">=",
+          "threshold": 3.0,
           "observed": null,
           "value": "unknown",
           "weak": false
         }
       ],
-      "meaning": "Founders are out of executive office but still exercise authority from outside it.",
+      "meaning": "Founder oversight has receded without formal controls in its place, and gatekeepers are leaving.",
       "options": [
-        "Define the founder's post-exit role in writing",
-        "Route founder concerns through the board chair",
-        "Disclose a protocol for founder communication"
+        {
+          "option": "Audit",
+          "budgeting and MIS before more delegation": null,
+          "benefit": "Visibility over authority",
+          "risk": "Slower growth",
+          "assumption": "Leaders accept slower growth",
+          "cvf": "create -> control"
+        },
+        {
+          "option": "Independent review of auditor and director exit reasons",
+          "benefit": "Surfaces the control gap early",
+          "risk": "Public signal of trouble",
+          "assumption": "Audit committee is independent",
+          "cvf": "collaborate -> control"
+        }
       ]
     },
-    "M4": {
-      "id": "M4",
-      "name": "Succession vacuum",
-      "hypothesis": "H4",
+    "M5": {
+      "id": "M5",
+      "name": "Red-tape layering",
+      "hypothesis": "H5",
+      "status": "Ruled out",
+      "trace": [
+        {
+          "target": "STAGE",
+          "op": ">=",
+          "threshold": 3.0,
+          "observed": 5.0,
+          "value": "true",
+          "weak": false
+        },
+        {
+          "target": "S6",
+          "op": ">=",
+          "threshold": 4.0,
+          "observed": 2.0,
+          "value": "false",
+          "weak": false
+        },
+        {
+          "target": "C",
+          "op": ">=",
+          "threshold": 4.0,
+          "observed": 5.0,
+          "value": "true",
+          "weak": false
+        }
+      ],
+      "meaning": "Formal systems are layered on top of centralised promoter control.",
+      "options": [
+        {
+          "option": "Prune approval layers and set decision deadlines",
+          "benefit": "Speed returns",
+          "risk": "Less documentation",
+          "assumption": "Promoter delegates the pruned decisions",
+          "cvf": "control -> create"
+        },
+        {
+          "option": "Cross-unit teams with their own budgets",
+          "benefit": "Coordination without central sign-off",
+          "risk": "Duplication",
+          "assumption": "Unit heads can own P&L",
+          "cvf": "control -> collaborate"
+        }
+      ]
+    },
+    "M6": {
+      "id": "M6",
+      "name": "New structure, old culture",
+      "hypothesis": "H6",
+      "status": "Ruled out",
+      "trace": [
+        {
+          "target": "P",
+          "op": ">=",
+          "threshold": 3.0,
+          "observed": 1.5,
+          "value": "false",
+          "weak": false
+        },
+        {
+          "target": "V",
+          "op": ">=",
+          "threshold": 3.5,
+          "observed": null,
+          "value": "unknown",
+          "weak": false
+        }
+      ],
+      "meaning": "Professional structures exist while the founder still speaks for the firm and its claims outrun events.",
+      "options": [
+        {
+          "option": "Let professional executives front investor and press communication",
+          "benefit": "Public voice matches structure",
+          "risk": "Founder brand weakens",
+          "assumption": "Founder accepts a quieter role",
+          "cvf": "collaborate -> compete"
+        },
+        {
+          "option": "Align annual-report claims with enacted structure",
+          "benefit": "Credibility with investors",
+          "risk": "Admits the gap",
+          "assumption": "Board reviews claims before publication",
+          "cvf": "create -> control"
+        }
+      ]
+    },
+    "M7": {
+      "id": "M7",
+      "name": "Succession cliff",
+      "hypothesis": "H7",
       "status": "Cannot assess",
       "trace": [
         {
@@ -504,49 +683,32 @@
       ],
       "meaning": "Control is concentrated and no staged handover is in sight.",
       "options": [
-        "Adopt and disclose a staged succession plan with a successor pool",
-        "Appoint a non-promoter COO or deputy as a bridge"
+        {
+          "option": "Succession process run by the nomination committee",
+          "benefit": "Removes single-person risk",
+          "risk": "Surfaces family conflict",
+          "assumption": "Board has standing",
+          "cvf": "collaborate -> control"
+        },
+        {
+          "option": "Non-promoter COO or deputy as a bridge",
+          "benefit": "Builds a successor in role",
+          "risk": "Two power centres",
+          "assumption": "Promoter backs the deputy in public",
+          "cvf": "control -> collaborate"
+        }
       ]
     },
-    "M5": {
-      "id": "M5",
-      "name": "Promoter-entity capture",
-      "hypothesis": "H5",
+    "M8": {
+      "id": "M8",
+      "name": "Dependence lock-in",
+      "hypothesis": "H8",
       "status": "Cannot assess",
       "trace": [
         {
           "target": "D",
           "op": ">=",
-          "threshold": 3.5,
-          "observed": null,
-          "value": "unknown",
-          "weak": false
-        },
-        {
-          "target": "S4",
-          "op": ">=",
-          "threshold": 3.0,
-          "observed": 5.0,
-          "value": "true",
-          "weak": false
-        }
-      ],
-      "meaning": "Resource flows to promoter entities with weak independent oversight of appointments and pay.",
-      "options": [
-        "Reduce promoter-entity related-party flows",
-        "Add independent members to the NRC and audit committee"
-      ]
-    },
-    "M6": {
-      "id": "M6",
-      "name": "Governance flight",
-      "hypothesis": "H6",
-      "status": "Cannot assess",
-      "trace": [
-        {
-          "target": "T2",
-          "op": ">=",
-          "threshold": 3.0,
+          "threshold": 4.0,
           "observed": null,
           "value": "unknown",
           "weak": false
@@ -558,85 +720,24 @@
           "observed": 5.0,
           "value": "true",
           "weak": false
-        },
-        {
-          "target": "D",
-          "op": ">=",
-          "threshold": 3.0,
-          "observed": null,
-          "value": "unknown",
-          "weak": false
         }
       ],
-      "meaning": "Gatekeepers are leaving a firm with concentrated control or dependence.",
+      "meaning": "Resource flows to promoter entities sustain concentrated promoter control.",
       "options": [
-        "Commission an independent review of resignation reasons",
-        "Strengthen audit committee independence"
-      ]
-    },
-    "M7": {
-      "id": "M7",
-      "name": "Refreeze failure",
-      "hypothesis": "H7",
-      "status": "Cannot assess",
-      "trace": [
         {
-          "target": "T4",
-          "op": ">=",
-          "threshold": 3.0,
-          "observed": null,
-          "value": "unknown",
-          "weak": false
+          "option": "Cap and phase down promoter-entity related-party flows",
+          "benefit": "Board independence in practice",
+          "risk": "Supply or cost disruption",
+          "assumption": "Alternative suppliers exist",
+          "cvf": "collaborate -> control"
         },
         {
-          "target": "S",
-          "op": "<=",
-          "threshold": 3.0,
-          "observed": null,
-          "value": "unknown",
-          "weak": false
+          "option": "Independent majority on the audit and nomination committees",
+          "benefit": "Independent check on related-party approvals",
+          "risk": "Slower approvals",
+          "assumption": "Independent directors are truly independent",
+          "cvf": "collaborate -> control"
         }
-      ],
-      "meaning": "A handover was reversed and no staged process exists to hold the next one.",
-      "options": [
-        "Set a refreeze period with board-held milestones before the founder's role changes again"
-      ]
-    },
-    "M8": {
-      "id": "M8",
-      "name": "Ritual professionalisation",
-      "hypothesis": "H8",
-      "status": "Ruled out",
-      "trace": [
-        {
-          "target": "K4",
-          "op": ">=",
-          "threshold": 2.0,
-          "observed": null,
-          "value": "unknown",
-          "weak": false
-        },
-        {
-          "target": "P",
-          "op": ">=",
-          "threshold": 3.0,
-          "observed": 1.5,
-          "value": "false",
-          "weak": false
-        },
-        {
-          "target": "V",
-          "op": ">=",
-          "threshold": 3.0,
-          "observed": null,
-          "value": "unknown",
-          "weak": false
-        }
-      ],
-      "meaning": "Professional forms exist on paper while the founder still speaks for the firm and events contradict the claims.",
-      "options": [
-        "Align public claims with enacted structure",
-        "Let professional executives front investor communication"
       ]
     },
     "FIT": {
@@ -644,7 +745,6 @@
       "name": "Managed handover",
       "hypothesis": [
         "H1",
-        "H4",
         "H7"
       ],
       "status": "Ruled out",
@@ -660,7 +760,7 @@
         {
           "target": "C",
           "op": "<=",
-          "threshold": 2.0,
+          "threshold": 3.0,
           "observed": 5.0,
           "value": "false",
           "weak": false
@@ -700,15 +800,22 @@
       ],
       "meaning": "The firm fits its stage and the handover is staged and holding.",
       "options": [
-        "Maintain the current design and keep disclosure discipline"
+        {
+          "option": "Keep the current design and disclosure discipline",
+          "benefit": "Preserves a working handover",
+          "risk": "Complacency",
+          "assumption": "Board keeps reviewing succession",
+          "cvf": "none"
+        }
       ]
     }
   },
-  "coverage": 0.35,
+  "coverage": 0.3333,
   "blind_spots": [
     "S2 Board independence (reverse-scored): no scorable evidence",
     "S7 Related-party dependence on promoter entities: no scorable evidence",
     "S8 Promoter pledge: no scorable evidence",
+    "S9 Board meeting intensity (reverse-scored): no scorable evidence",
     "T1 Senior executive churn: no scorable evidence",
     "T2 Governance exits: no scorable evidence",
     "T3 Succession disclosure: no scorable evidence",
