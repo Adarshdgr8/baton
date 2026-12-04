@@ -14,7 +14,8 @@ def verdict_sentences(rep: Report) -> list[str]:
     flagged = [r for r in rep.rules.values() if r.status in {"Confirmed", "Possible"} and r.id != "FIT"]
     fit = rep.rules.get("FIT")
     if rep.stage:
-        out.append(f"{rep.firm} reads as a {rep.stage.lower()}-stage firm at the cutoff of {rep.cutoff:%d %b %Y}.")
+        art = "an" if rep.stage[0].lower() in "aeiou" else "a"
+        out.append(f"{rep.firm} reads as {art} {rep.stage.lower()}-stage firm at the cutoff of {rep.cutoff:%d %b %Y}.")
     for r in flagged:
         word = "is confirmed" if r.status == "Confirmed" else "is possible but rests on weak or contested evidence"
         out.append(f"{r.name} ({r.id}) {word}. {r.meaning}")
