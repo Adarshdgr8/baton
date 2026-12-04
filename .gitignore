@@ -12,3 +12,4 @@ dist/
 review_queue.json
 filings/
 *.pdf
+report/*.docx
