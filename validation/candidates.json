@@ -1,0 +1,25 @@
+{
+  "note": "Candidate validation firms with a dated outcome event and a public source. Proposed by the build session on 4 Dec 2026 from search results; a group member must open each source, confirm the event and date, and set the label in cases/labels.json before any coding starts. Coders must not see this file.",
+  "cutoff_rule": "Cutoff is the last day of the quarter at least 9 months before the outcome event, so the outcome cannot leak into filings.",
+  "candidates": [
+    {"id": "FORTIS-2017", "firm": "Fortis Healthcare Ltd", "direction": "troubled", "event": "Promoter directors Malvinder and Shivinder Singh resign from the board", "event_date": "2018-02-09", "proposed_cutoff": "2017-03-31",
+     "source": "https://www.business-standard.com/article/news-cm/fortis-healthcare-announces-resignation-of-directors-118020900221_1.html"},
+    {"id": "JET-2018", "firm": "Jet Airways (India) Ltd", "direction": "troubled", "event": "Founder chairman Naresh Goyal steps down from the board as lenders take control", "event_date": "2019-03-25", "proposed_cutoff": "2018-03-31",
+     "source": "https://www.business-standard.com/article/pti-stories/naresh-goyal-to-step-down-from-jet-airways-board-119032500529_1.html"},
+    {"id": "YES-2017", "firm": "Yes Bank Ltd", "direction": "troubled", "event": "RBI cuts founder CEO Rana Kapoor's term to 31 Jan 2019", "event_date": "2018-09-19", "proposed_cutoff": "2017-12-31",
+     "source": "https://www.business-standard.com/article/finance/rana-kapoor-s-tenure-as-yes-bank-md-and-ceo-to-end-in-january-2019-118091900836_1.html"},
+    {"id": "ZEE-2018", "firm": "Zee Entertainment Enterprises Ltd", "direction": "troubled", "event": "Promoter pledge crisis; promoter's public letter and standstill with lenders", "event_date": "2019-01-25", "proposed_cutoff": "2018-03-31",
+     "source": "https://www.business-standard.com/article/companies/subhash-chandra-alleges-negative-forces-hampering-zeel-s-stake-sale-119012501339_1.html"},
+    {"id": "GCPL-2019", "firm": "Godrej Consumer Products Ltd", "direction": "troubled", "event": "Professional MD and CEO Vivek Gambhir resigns; promoter-family member Nisaba Godrej takes over", "event_date": "2020-06-10", "proposed_cutoff": "2019-06-30",
+     "source": "https://business-standard.com/article/companies/vivek-gambhir-resigns-as-gcpl-managing-director-nisaba-godrej-to-take-over-120061000013_1.html"},
+    {"id": "WIPRO-2018", "firm": "Wipro Ltd", "direction": "troubled", "event": "CEO and MD Abidali Neemuchwala steps down before end of term", "event_date": "2020-01-31", "proposed_cutoff": "2018-12-31",
+     "source": "https://www.wipro.com/newsroom/press-releases/2020/wipro-ceo-and-md-abidali-z-neemuchwala-steps-down/", "verify": "Confirm the announcement date from the press release."},
+    {"id": "PIDILITE-2019", "firm": "Pidilite Industries Ltd", "direction": "smooth", "event": "Non-family MD Bharat Puri (appointed Feb 2015) serves through a planned handover to Sudhanshu Vats announced Feb 2024", "event_date": "2024-02-29", "proposed_cutoff": "2019-03-31",
+     "source": "https://www.business-standard.com/companies/news/pidilite-appoints-sudhanshu-vats-as-md-designate-bharat-puri-to-step-down-124022901087_1.html"},
+    {"id": "DABUR-2018", "firm": "Dabur India Ltd", "direction": "smooth", "event": "Planned CEO succession to Mohit Malhotra (from April 2019); promoter Amit Burman becomes chairman in July 2019", "event_date": "2019-07-19", "proposed_cutoff": "2018-03-31",
+     "source": "https://www.business-standard.com/article/pti-stories/dabur-elevates-amit-burman-as-chairman-119071900796_1.html"},
+    {"id": "HCLT-2019", "firm": "HCL Technologies Ltd", "direction": "smooth", "event": "Founder Shiv Nadar steps down as chairman; professional CEO C Vijayakumar continues", "event_date": "2020-07-17", "proposed_cutoff": "2019-06-30",
+     "source": "https://business-standard.com/article/companies/shiv-nadar-steps-down-as-hcl-tech-chairman-daughter-roshni-takes-over-120071701709_1.html"}
+  ],
+  "still_needed": "One or two more smooth cases to balance the set (8 to 12 firms in total), and a third development firm. Candidates to check: Asian Paints, Info Edge, Bajaj Finance."
+}
