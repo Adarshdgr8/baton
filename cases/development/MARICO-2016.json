@@ -1,0 +1,143 @@
+{
+  "id": "MARICO-2016",
+  "firm": "Marico Ltd",
+  "cutoff": "2016-06-30",
+  "split": "development",
+  "synthetic": false,
+  "description": "Development benchmark. Cutoff 30 Jun 2016. Built 4 Dec 2026 from the FY2016 annual report (pages 1 to 42 read verbatim), the 25 Mar 2014 board-meeting outcome and Business Standard (31 Mar 2014). Not yet coded: L1, L2 (headcount not on the pages read), S4 (the NRC composition sits in the CG report, pp.114 onward), S6 to S8, T1 to T4, K1, K3 to K5.",
+  "sources": [
+    {
+      "id": "mar-ar16",
+      "title": "Marico Annual Report 2015-16 (corporate information, letters)",
+      "publisher": "Marico Ltd",
+      "url": "https://d1fr61j0z7fmpk.cloudfront.net/investorspdf/Marico_Annual_Report_-_FY16.pdf",
+      "published": null,
+      "accessed": "2026-12-04",
+      "group": "marico-ar16"
+    },
+    {
+      "id": "mar-bm-2014-03-25",
+      "title": "Outcome of the Board Meeting held on March 25, 2014",
+      "publisher": "Marico Ltd",
+      "url": "https://marico.com/investorspdf/Outcome_of_the_Board_Meeting_held_on_March_25%2C_2014.pdf",
+      "published": "2014-03-25",
+      "accessed": "2026-12-04",
+      "group": "marico-filings"
+    },
+    {
+      "id": "bs-2014-03-31",
+      "title": "Professionalising boards: Promoters still the boss",
+      "publisher": "Business Standard",
+      "url": "https://www.business-standard.com/article/companies/professionalising-boards-promoters-still-the-boss-114033100027_1.html",
+      "published": "2014-03-31",
+      "accessed": "2026-12-04",
+      "group": "bs"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "MAR16-01",
+      "indicator": "S1",
+      "value": 1,
+      "evidence_type": "fact",
+      "source_id": "mar-ar16",
+      "source_group": "marico-ar16",
+      "date": "2016-03-31",
+      "quote": "CHAIRMAN & NON-EXECUTIVE DIRECTOR",
+      "page": "38",
+      "note": "Board list as at 31 Mar 2016: Harsh Mariwala (founder) chairman and non-executive; Rajen Mariwala non-executive; only executive director is Saugata Gupta, MD & CEO.",
+      "verified": true
+    },
+    {
+      "id": "MAR16-02",
+      "indicator": "S2",
+      "value": 0.6667,
+      "evidence_type": "fact",
+      "source_id": "mar-ar16",
+      "source_group": "marico-ar16",
+      "date": "2016-03-31",
+      "quote": "INDEPENDENT DIRECTOR",
+      "page": "38",
+      "note": "Six of nine directors listed as independent: Nagesh, Choksey, Ravichandar, Kripalu, Bakshi, Khattau.",
+      "verified": true
+    },
+    {
+      "id": "MAR16-03",
+      "indicator": "S3",
+      "value": 3,
+      "evidence_type": "fact",
+      "source_id": "mar-ar16",
+      "source_group": "marico-ar16",
+      "date": "2016-03-31",
+      "quote": "CHAIRMAN & NON-EXECUTIVE DIRECTOR",
+      "page": "38",
+      "note": "Founder non-executive chair; non-promoter MD & CEO (Saugata Gupta).",
+      "verified": true
+    },
+    {
+      "id": "MAR16-04",
+      "indicator": "S3",
+      "value": 3,
+      "evidence_type": "company_claim",
+      "source_id": "mar-ar16",
+      "source_group": "marico-ar16",
+      "date": "2016-03-31",
+      "quote": "I continue to act as the Non-Executive Chairman of the Board,",
+      "page": "16-18",
+      "note": null,
+      "verified": true
+    },
+    {
+      "id": "MAR16-05",
+      "indicator": "S5",
+      "value": 1.0,
+      "evidence_type": "fact",
+      "source_id": "mar-ar16",
+      "source_group": "marico-ar16",
+      "date": "2016-03-31",
+      "quote": "CHIEF FINANCIAL OFFICER",
+      "page": "39",
+      "note": "KMP: Saugata Gupta (MD & CEO), Vivek Karve (CFO), company secretary; none in the promoter group.",
+      "verified": true
+    },
+    {
+      "id": "MAR16-06",
+      "indicator": "T5",
+      "value": 4,
+      "evidence_type": "fact",
+      "source_id": "mar-bm-2014-03-25",
+      "source_group": "marico-filings",
+      "date": "2014-03-25",
+      "quote": "approved the appointment of Saugata Gupta, CEO, Marico Limited as Managing Director and CEO.",
+      "page": null,
+      "note": "Professional MD & CEO from 1 Apr 2014. Founder kept the chair; by FY2016 the chair is non-executive (AR16 p.38).",
+      "verified": true
+    },
+    {
+      "id": "MAR16-07",
+      "indicator": "T5",
+      "value": 4,
+      "evidence_type": "fact",
+      "source_id": "mar-ar16",
+      "source_group": "marico-ar16",
+      "date": "2016-03-31",
+      "quote": "CHAIRMAN & NON-EXECUTIVE DIRECTOR",
+      "page": "38",
+      "note": null,
+      "verified": true
+    },
+    {
+      "id": "MAR16-08",
+      "indicator": "K2",
+      "value": 4,
+      "evidence_type": "fact",
+      "source_id": "mar-ar16",
+      "source_group": "marico-ar16",
+      "date": "2016-03-31",
+      "quote": "Harsh Mariwala",
+      "page": "16-22",
+      "note": "Separate letters: Chairman's letter (pp.16-18, signed Harsh Mariwala, Chairman) comes first, then the MD & CEO's letter (pp.20-22, signed Saugata Gupta).",
+      "verified": true
+    }
+  ]
+}

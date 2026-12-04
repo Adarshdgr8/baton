@@ -1,0 +1,26 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - name: Tests (mock provider only, no secrets)
+        run: pytest -q --cov=baton --cov-report=term --cov-fail-under=90
+      - name: Engine coverage at least 90 percent
+        run: pytest -q --cov=baton.engine --cov-fail-under=90 tests/test_engine.py tests/test_stress.py
+      - name: Backtest reproduces
+        run: baton backtest
+      - name: Static site builds and matches the committed docs
+        run: |
+          baton site --out /tmp/site
+          diff -r /tmp/site docs
