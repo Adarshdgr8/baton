@@ -139,7 +139,7 @@ def t_worked(doc):
     rows = []
     for it in case.evidence:
         ind = rep.indicators[it.indicator]
-        rows.append([it.indicator, f"“{it.quote}” ({it.source_id}{', p.' + it.page if it.page else ''})",
+        rows.append([it.indicator, f"\"{it.quote}\" ({it.source_id}{', p.' + it.page if it.page else ''})",
                      it.value, ind.level, ind.confidence])
     table(doc, ["Ind.", "Evidence (verbatim)", "Value", "Level", "Conf."], rows,
           widths=[0.45, 4.2, 0.6, 0.5, 0.7], size=8, caption="Table 4a. Infosys evidence, value and level")

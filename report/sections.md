@@ -10,7 +10,7 @@ Most large Indian listed companies still have an identifiable promoter. Many of 
 
 Our core question is how far a promoter-led organisation has moved from founder control to professional management, which design misfits threaten that move, and what design options are open. Boards and nomination committees ask it when they plan succession. Investors ask it during diligence. Advisors ask it when a family wants to step back without losing the firm.
 
-These users rarely get inside the company. Baton is built for that position. It works only from public, dated documents, it says plainly when the evidence cannot support a verdict, and the same evidence always gives the same answer.
+These users rarely get inside the company, so Baton works only from public, dated documents. It says plainly when the evidence cannot support a verdict, and the same evidence always gives the same answer.
 
 # 2 Integrated framework
 
@@ -18,9 +18,9 @@ The midterm drew on six frameworks. Several of them sat beside the scoring and n
 
 Life-cycle stage (Daft) is the spine. A firm's stage sets the design it needs: a young firm can run on its founder, while a firm at the formalisation stage needs delegation, systems and a second line of managers. Stage moderates every hypothesis below.
 
-Structure and control covers three dimensions. Centralisation (C) asks how much control sits with the promoter group. Professional depth (P) asks how deep the non-promoter management layer and the formal systems go. Promoter-entity dependence (D) brings resource dependence into the same construct, through related-party flows and pledged promoter shares. Pfeffer and Salancik's argument is that whoever controls critical resources shapes decisions, so we treat dependence as a form of control and stopped scoring it as a separate framework.
+Structure and control is measured on centralisation, professional depth and dependence. Centralisation (C) asks how much control sits with the promoter group. Professional depth (P) asks how deep the non-promoter management layer and the formal systems go. Promoter-entity dependence (D) brings resource dependence into the same construct, through related-party flows and pledged promoter shares. Pfeffer and Salancik's argument is that whoever controls critical resources shapes decisions, so we treat dependence as a form of control and stopped scoring it as a separate framework.
 
-Change process uses Lewin's unfreeze, move and refreeze as the single change construct. Following the advice given to another group, Kotter is folded in: the guiding coalition and the anchoring of change appear in how succession is disclosed and how a handover is designed. Two dimensions come out of it. Change friction (R) counts executive exits, early gatekeeper exits and reversals. Succession process (S) rates how staged and visible the handover is.
+Change process uses Lewin's unfreeze, move and refreeze as the single change construct. Following the advice given to another group, Kotter is folded in: the guiding coalition and the anchoring of change appear in how succession is disclosed and how a handover is designed. It is scored on change friction (R), which counts executive exits, early gatekeeper exits and reversals, and on succession process (S), which rates how staged and visible the handover is.
 
 Culture stays as one construct and one dimension, founder-centrality of voice (V). Schein argues that founders embed culture through what they attend to and who speaks for the firm. That is hard to see from outside, but parts of it can be counted: who talks on earnings calls, who signs the letter to shareholders, who is quoted in press releases, whether claims in the annual report are contradicted by later events, and whether a founder without office still intervenes in public. Each of these is a number or a category with a written rule.
 
@@ -32,7 +32,7 @@ Figure 1 shows how the parts connect. Constructs on the left feed eight hypothes
 
 [[TABLE:hypotheses]]
 
-The hypotheses are where theory turns into a test. H1, for example, says that once a firm reaches formalisation, a combination of high promoter centralisation and thin professional depth makes a delegation crisis likely. That becomes rule M1: stage at least 3, C at least 4 and P at most 2.5. Table 2 lists all nine rules with their conditions.
+Each hypothesis is written so that it can be tested. H1, for example, says that once a firm reaches formalisation, a combination of high promoter centralisation and thin professional depth makes a delegation crisis likely. That becomes rule M1: stage at least 3, C at least 4 and P at most 2.5. Table 2 lists all nine rules with their conditions.
 
 [[TABLE:rules]]
 
@@ -44,13 +44,13 @@ Each indicator has an identifier, a construct and hypothesis link, the exact doc
 
 [[TABLE:indicators]]
 
-Text becomes a number in one of four ways, and the codebook names the way for each indicator. Ratios cover things like the independent-director share of the board or the promoter share of earnings-call words. Counts cover exits within 24 months or reversals within 60 months. Presence and absence apply to a checklist, such as the six formalisation items in S6. Categories apply where the structure itself is the evidence, as with the chair and CEO arrangement in S3. The coder records the raw value and the engine maps it to a level using the bands in the codebook. Two coders who record 72 and 74 percent independent directors therefore land on the same level, and nobody has to judge what "high" means.
+For each indicator the codebook names how text becomes a number. Ratios cover things like the independent-director share of the board or the promoter share of earnings-call words. Counts cover exits within 24 months or reversals within 60 months. Presence and absence apply to a checklist, such as the six formalisation items in S6. Categories apply where the structure itself is the evidence, as with the chair and CEO arrangement in S3. The coder records the raw value and the engine maps it to a level using the bands in the codebook. Two coders who record 72 and 74 percent independent directors therefore land on the same level, and nobody has to judge what "high" means.
 
 The codebook is stored once, as a YAML file in the repository. The engine reads that file, the appendix tables in this report are generated from it, and the demo site renders it. The report and the code cannot drift apart. Any change to the file changes a short fingerprint (the configuration hash) that is printed on every output.
 
 # 4 From data to score
 
-The chain runs in six steps: source document, extracted value, indicator level, dimension score, rule status, and finally the interpretation and options.
+The chain runs from the source document to an extracted value, then to an indicator level, a dimension score and a rule status, and ends with the interpretation and options.
 
 ## 4.1 Indian disclosure sources
 
@@ -96,7 +96,7 @@ The midterm reported shadow authority (M3) as Confirmed for Infosys at a cutoff 
 
 For this revision we rebuilt the Infosys evidence pack from sources we could verify line by line: the FY2016 Corporate Governance Report and Board's report, the October 2016 earnings-call transcripts and dated Business Standard coverage of the 2013 and 2014 leadership changes. On that evidence half of the indicators are scored. Centralisation is low, professional depth is high and the firm sits at the elaboration stage. The founder bottleneck and succession-vacuum patterns are ruled out. Shadow authority cannot be assessed, because the change-friction and voice dimensions are not yet scored at the level the rule needs. The founders' public criticism of the board that we could find is dated 2017, after the cutoff. Section 7 works through this case.
 
-We think this is the more honest result. It also shows why a pre-registered test on cases the coders have not seen matters more than any development case.
+The rebuilt result is weaker than the midterm claim, but every step in it can be checked against a filing. A pre-registered test on cases the coders have not seen will tell us more than any development case.
 
 ## 6.2 Pre-registered protocol
 
@@ -118,7 +118,7 @@ This case shows each step of the chain with the evidence itself.
 
 [[TABLE:worked]]
 
-Read across the table, the chain works like this. The FY2016 governance report states that "the Board consists of nine members of which seven are independent directors". The coder records 7 of 9, or 0.78, for S2. The S2 bands put any share of 60 percent or more at level 1, the least centralised level. The same document names an independent chair and a non-promoter chief executive, giving level 1 for S3. With S1 and S4 also at level 1, centralisation scores 1.0 with Medium confidence, since three of its four indicators rest on a single filing. Rule M1 needs C at 4 or above, so the founder bottleneck is ruled out on strong evidence.
+The FY2016 governance report states that "the Board consists of nine members of which seven are independent directors". The coder records 7 of 9, or 0.78, for S2. The S2 bands put any share of 60 percent or more at level 1, the least centralised level. The same document names an independent chair and a non-promoter chief executive, giving level 1 for S3. With S1 and S4 also at level 1, centralisation scores 1.0 with Medium confidence, since three of its four indicators rest on a single filing. Rule M1 needs C at 4 or above, so the founder bottleneck is ruled out on strong evidence.
 
 The same case shows where Baton stops. Exits of executives and directors are scored only after a full search of the exchange archive for the 24 months before the cutoff, and that search is not finished. The FY2016 Board's report alone shows the chief financial officer leaving in October 2015 and two independent directors resigning in 2015, one of them for personal reasons. Until the search is complete, change friction stays unscored, and so shadow authority cannot be assessed. The report lists this as a blind spot and makes no guess.
 
