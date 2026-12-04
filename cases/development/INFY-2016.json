@@ -4,7 +4,7 @@
   "cutoff": "2016-11-30",
   "split": "development",
   "synthetic": false,
-  "description": "Development case. Cutoff 30 Nov 2016. Rebuilt 4 Dec 2026 from verified sources only. Not yet coded: L1, S6, S7, S8, T1 and T2 (full Reg 30 archive search for Dec 2014 to Nov 2016 pending; the FY2016 Board's report alone shows the CFO resignation of 12 Oct 2015 and independent-director resignations of K. V. Kamath, 5 Jun 2015, and Carol M. Browner, 23 Nov 2015, for personal reasons), K1 to K5 (transcripts, letters, press releases and a logged media search pending).",
+  "description": "Development case. Cutoff 30 Nov 2016. Rebuilt 4 Dec 2026 from verified sources only. Not yet coded: L1, S6, S7, S8, T1 and T2 (full Reg 30 archive search for Dec 2014 to Nov 2016 pending; the FY2016 Board's report alone shows the CFO resignation of 12 Oct 2015 and independent-director resignations of K. V. Kamath, 5 Jun 2015, and Carol M. Browner, 23 Nov 2015, for personal reasons), K2 to K5 (letters, letters, press releases and a logged media search pending).",
   "sources": [
     {
       "id": "ar16-cg",
@@ -41,6 +41,24 @@
       "published": "2014-06-13",
       "accessed": "2026-12-04",
       "group": "bs"
+    },
+    {
+      "id": "6k-2016-10-14-call1",
+      "title": "Infosys Q2 FY17 earnings call 1 transcript (Form 6-K exhibit 99.5)",
+      "publisher": "Infosys Ltd via SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067491/000106749116000090/exv99w05.htm",
+      "published": "2016-10-14",
+      "accessed": "2026-12-04",
+      "group": "infy-q2fy17-calls"
+    },
+    {
+      "id": "6k-2016-10-14-call2",
+      "title": "Infosys Q2 FY17 earnings call 2 transcript (Form 6-K exhibit 99.6)",
+      "publisher": "Infosys Ltd via SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001067491/000106749116000090/exv99w06.htm",
+      "published": "2016-10-14",
+      "accessed": "2026-12-04",
+      "group": "infy-q2fy17-calls"
     }
   ],
   "evidence": [
@@ -185,6 +203,32 @@
       "quote": "Infosys announced the appointment of Vishal Sikka (former SAP board member) as its CEO, effective August 1.",
       "page": null,
       "note": null,
+      "verified": true
+    },
+    {
+      "id": "INFY16-12",
+      "indicator": "K1",
+      "value": 0.0,
+      "evidence_type": "fact",
+      "source_id": "6k-2016-10-14-call1",
+      "source_group": "infy-q2fy17-calls",
+      "date": "2016-10-14",
+      "quote": "Vishal Sikka / Chief Executive Officer& Managing Director",
+      "page": null,
+      "note": "Management speakers: Sikka, Rao, Ranganath, Joshi, Dadlani, Ravi Kumar, Krishnamurthy, IR. No founder or promoter-group speaker. Two of the four calls in the window checked.",
+      "verified": true
+    },
+    {
+      "id": "INFY16-13",
+      "indicator": "K1",
+      "value": 0.0,
+      "evidence_type": "fact",
+      "source_id": "6k-2016-10-14-call2",
+      "source_group": "infy-q2fy17-calls",
+      "date": "2016-10-14",
+      "quote": "Vishal Sikka / Chief Executive Officer & Managing Director",
+      "page": null,
+      "note": "Management speakers: Sikka, Rao, Ranganath, Joshi, Dadlani, Ravi Kumar, Krishnamurthy, IR. No founder or promoter-group speaker. Two of the four calls in the window checked.",
       "verified": true
     }
   ]

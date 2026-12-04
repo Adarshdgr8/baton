@@ -210,13 +210,16 @@
       "id": "K1",
       "name": "Earnings call voice share",
       "dimension": "V",
-      "level": null,
-      "confidence": null,
+      "level": 1,
+      "confidence": "Medium",
       "contested": false,
       "stale": false,
-      "used": [],
+      "used": [
+        "INFY16-12",
+        "INFY16-13"
+      ],
       "excluded": {},
-      "reason": "no scorable evidence"
+      "reason": null
     },
     "K2": {
       "id": "K2",
@@ -340,7 +343,7 @@
       "score": null,
       "confidence": null,
       "weak": false,
-      "scored": 0,
+      "scored": 1,
       "total": 5,
       "indeterminate": true,
       "label": null
@@ -701,7 +704,7 @@
       ]
     }
   },
-  "coverage": 0.45,
+  "coverage": 0.5,
   "blind_spots": [
     "L1 Firm age: no scorable evidence",
     "S6 Formalisation beyond the statutory minimum: no scorable evidence",
@@ -709,7 +712,6 @@
     "S8 Promoter pledge: no scorable evidence",
     "T1 Senior executive churn: no scorable evidence",
     "T2 Governance exits: no scorable evidence",
-    "K1 Earnings call voice share: no scorable evidence",
     "K2 Shareholder letter signatory: no scorable evidence",
     "K3 Press release attribution: no scorable evidence",
     "K4 Stated versus enacted gap: no scorable evidence",

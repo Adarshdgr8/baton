@@ -1,4 +1,4 @@
-"""baton scope | extract | review | score | report | backtest | site"""
+"""baton scope | extract | review | score | report | backtest | site | sheet | kappa"""
 from __future__ import annotations
 
 import argparse
@@ -182,6 +182,25 @@ def cmd_site(a):
     return 0
 
 
+def cmd_kappa(a):
+    from .reliability import compare
+    res = compare(a.coder_a, a.coder_b, a.codebook)
+    if a.out:
+        dump(res, a.out)
+    o = res["overall"]
+    print(f"overall n={o['n']} agreement={o['agreement']} kappa={o['kappa']} weighted={o['weighted_kappa']}")
+    for ind, r in res["indicators"].items():
+        print(f"  {ind:3} n={r['n']:2} agree={r['agreement']} kappa={r['kappa']} missing={r['one_coder_missing']} {r['action']}")
+    return 0
+
+
+def cmd_sheet(a):
+    from .reliability import write_template
+    write_template(a.out, a.cases.split(","), a.codebook)
+    print(f"Coding sheet written to {a.out}")
+    return 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="baton", description=__doc__)
     p.add_argument("--codebook", default=None, help="path to a codebook YAML (default: bundled v1.0)")
@@ -201,6 +220,10 @@ def main(argv=None):
     s.set_defaults(f=cmd_report)
     s = sub.add_parser("backtest"); s.add_argument("--out"); s.set_defaults(f=cmd_backtest)
     s = sub.add_parser("site"); s.add_argument("--out", default="docs"); s.set_defaults(f=cmd_site)
+    s = sub.add_parser("kappa"); s.add_argument("coder_a"); s.add_argument("coder_b"); s.add_argument("--out")
+    s.set_defaults(f=cmd_kappa)
+    s = sub.add_parser("sheet"); s.add_argument("--cases", required=True); s.add_argument("--out", default="coding_sheet.csv")
+    s.set_defaults(f=cmd_sheet)
     a = p.parse_args(argv)
     return a.f(a)
 
