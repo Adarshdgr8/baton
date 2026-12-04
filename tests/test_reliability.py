@@ -30,4 +30,4 @@ def test_compare_and_cli(tmp_path):
     assert r["indicators"]["S2"]["agreement"] == 0.5
     assert r["indicators"]["S1"]["one_coder_missing"] == 1
     assert cli.main(["sheet", "--cases", "c1,c2", "--out", str(tmp_path / "s.csv")]) == 0
-    assert len((tmp_path / "s.csv").read_text().splitlines()) == 41
+    assert len((tmp_path / "s.csv").read_text().splitlines()) == 43

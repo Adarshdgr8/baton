@@ -110,7 +110,7 @@ def st6():
     items = [i for i in bottleneck_base() if i.indicator not in {"S1", "S2", "S3"}]
     return _case("ST6", st6.__doc__, items), {
         "dims": {"C": "indeterminate"},
-        "rules": {"M1": "Cannot assess", "M4": "Cannot assess"},
+        "rules": {"M1": "Cannot assess", "M7": "Cannot assess"},
     }
 
 
@@ -125,12 +125,12 @@ def st7():
 
 
 def st8():
-    """A strong false beats an unknown (Kleene AND): M4 is Ruled out even though S is unscored."""
+    """A strong false beats an unknown (Kleene AND): M7 is Ruled out even though S is unscored."""
     items = [i for i in bottleneck_base() if i.indicator not in {"S1", "S2", "S3", "S4"}]
     for n, (ind, val) in enumerate({"S1": 1, "S2": 0.7, "S3": 1, "S4": 1}.items()):
         items += _pair(800 + 2 * n, ind, val)
     return _case("ST8", st8.__doc__, items), {
-        "rules": {"M4": "Ruled out", "M1": "Ruled out"},
+        "rules": {"M7": "Ruled out", "M1": "Ruled out"},
         "dims": {"S": "indeterminate"},
     }
 
@@ -145,7 +145,7 @@ def st9():
 
 
 def st10():
-    """Shadow authority: founders out of office, repeated out-of-role interventions and friction."""
+    """Shadow authority: founders out of office with repeated out-of-role interventions."""
     items = []
     spec = {"L1": 35, "L2": 50000, "S1": 1, "S2": 0.7, "S3": 1, "S4": 1, "K5": 3, "T1": 3, "T2": 2, "T4": 2}
     n = 1000

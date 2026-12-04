@@ -4,7 +4,7 @@ Baton reads the public filings of a listed Indian promoter-led firm and asks thr
 
 It was built for the Designing Work Organizations course at IIM Lucknow (Section B, Group 01). The intended users are boards and nomination committees, investors doing organisational diligence, and their advisors.
 
-**Demo:** the `docs/` folder is a static site with the codebook browser and every backtest report. To publish it, set GitHub Pages to serve from the `main` branch, `/docs` folder.
+**Live portal:** https://adarshdgr8.github.io/buy-block-pass/ runs in the browser with nothing to install. It has the codebook, every backtest case, and an analyser where you add a filing, extract evidence (keyword rules, or Gemini with your own key kept in your browser), review it and score the firm. The site is built from `web/` and the repository data by `baton site --out docs`; CI fails if `docs/` is out of date.
 
 ## How it works
 
@@ -72,7 +72,8 @@ Baton works from documents that are public. It honours site terms and robots.txt
 baton/            engine, codebook, schema, extraction, ingest, report, CLI, site builder
 cases/            development and validation evidence packs; ground-truth labels kept apart in labels.json
 tests/            unit, stress, pipeline and golden-file tests
-docs/             static demo for GitHub Pages (generated)
+docs/             live portal for GitHub Pages (generated from web/)
+web/              portal source: app.js, engine.js (port of the engine), style.css
 app/              Streamlit analyst app
 ```
 

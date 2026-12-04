@@ -61,8 +61,12 @@ def render_html(rep: Report, case: Case | None = None) -> str:
             evidence += (f"<tr><td>{e(it.id)}</td><td>{e(it.indicator)}</td><td>{e(str(it.value))}</td>"
                          f"<td>{e(it.evidence_type)}</td><td>{it.date}</td><td>{link}{' p.' + e(it.page) if it.page else ''}</td>"
                          f"<td class='quote'>{e(it.quote or '')}</td></tr>")
-    opts = "".join(f"<li><b>{e(r.name)}</b>: {e('; '.join(r.options))}</li>"
-                   for r in rep.rules.values() if r.status in {"Confirmed", "Possible"} and r.options)
+    opts = "".join(
+        f"<tr><td>{e(r.id)} {e(r.name)}</td><td>{e(o['option'])}</td><td>{e(o['benefit'])}</td><td>{e(o['risk'])}</td>"
+        f"<td>{e(o['assumption'])}</td><td>{e(o.get('cvf', ''))}</td></tr>"
+        for r in rep.rules.values() if r.status in {"Confirmed", "Possible"} for o in r.options)
+    opts = ("<div class='wrap'><table><tr><th>Pattern</th><th>Option</th><th>Benefit</th><th>Risk</th><th>Assumption</th>"
+            f"<th>CVF shift</th></tr>{opts}</table></div>") if opts else "<p>No pattern flagged, so no options are proposed.</p>"
     blind = "".join(f"<li>{e(b)}</li>" for b in rep.blind_spots)
     verdict = "".join(f"<p>{e(s)}</p>" for s in verdict_sentences(rep))
     synthetic = "<p class='warn'>Synthetic case for testing. Not a real firm.</p>" if case and case.synthetic else ""
@@ -84,7 +88,7 @@ h1{{font-size:1.6rem;margin:0}} h2{{font-size:1.1rem;margin-top:2rem;border-bott
 <h2>Patterns</h2><div class="wrap"><table><tr><th>Rule</th><th>Pattern</th><th>Hypothesis</th><th>Status</th><th>Trace</th></tr>{rows_rule}</table></div>
 <h2>Dimensions</h2><div class="wrap"><table><tr><th>ID</th><th>Dimension</th><th>Score</th><th>Confidence</th><th>Scored</th></tr>{rows_dim}</table></div>
 <h2>Indicators</h2><div class="wrap"><table><tr><th>ID</th><th>Indicator</th><th>Level</th><th>Confidence</th><th>Flags</th><th>Evidence</th></tr>{rows_ind}</table></div>
-<h2>Design options</h2><ul>{opts or '<li>No pattern flagged, so no options are proposed.</li>'}</ul>
+<h2>Design options</h2>{opts}
 <h2>Blind spots</h2><ul>{blind or '<li>None.</li>'}</ul>
 <h2>Evidence trail</h2><div class="wrap"><table><tr><th>ID</th><th>Ind.</th><th>Value</th><th>Type</th><th>Date</th><th>Source</th><th>Quote</th></tr>{evidence}</table></div>
 <p class="meta">AI proposes quotes only. Every quote was checked against its source and accepted by a human coder. Scores come from fixed rules in the codebook identified by the hash above.</p>

@@ -36,9 +36,13 @@ Each hypothesis is written so that it can be tested. H1, for example, says that 
 
 [[TABLE:rules]]
 
+The pattern names and numbers are the ones in Table 3 of the midterm. Table 2b shows how each rule changed once the hypotheses and the new codebook were in place.
+
+[[TABLE:crosswalk]]
+
 # 3 Codebook
 
-The detailed codebook is the answer to the second comment. It now has 20 indicators, down from 28. We dropped any indicator without a public source that two coders could read the same way, and any that did not feed a hypothesis.
+The detailed codebook is the answer to the second comment. It now has 21 indicators, down from 28. We dropped any indicator without a public source that two coders could read the same way, and any that did not feed a hypothesis.
 
 Each indicator has an identifier, a construct and hypothesis link, the exact document and section to read, a unit and time window, an extraction rule that says which text or figure counts, a counting method, a written rule for each of the five levels, a missing-data rule, a tie-break rule and a worked example. Appendix A prints all of it. Table 3 gives the summary.
 
@@ -94,7 +98,7 @@ The repository includes 76 automated tests. They cover every rule, the three-val
 
 The midterm reported shadow authority (M3) as Confirmed for Infosys at a cutoff of 30 November 2016. We wrote that rule knowing what happened in 2017, so the result was a consistency check and nothing more.
 
-For this revision we rebuilt the Infosys evidence pack from sources we could verify line by line: the FY2016 Corporate Governance Report and Board's report, the October 2016 earnings-call transcripts and dated Business Standard coverage of the 2013 and 2014 leadership changes. On that evidence half of the indicators are scored. Centralisation is low, professional depth is high and the firm sits at the elaboration stage. The founder bottleneck and succession-vacuum patterns are ruled out. Shadow authority cannot be assessed, because the change-friction and voice dimensions are not yet scored at the level the rule needs. The founders' public criticism of the board that we could find is dated 2017, after the cutoff. Section 7 works through this case.
+For this revision we rebuilt the Infosys evidence pack from sources we could verify line by line: the FY2016 Corporate Governance Report and Board's report, the October 2016 earnings-call transcripts and dated Business Standard coverage of the 2013 and 2014 leadership changes. On that evidence half of the indicators are scored. Centralisation is low, professional depth is high and the firm sits at the elaboration stage. The delegation-crisis and succession-cliff patterns are ruled out. Shadow authority cannot be assessed. The midterm version fired it on the founder's 2013 return as executive chairman, but under the revised codebook a reversal more than 36 months before the cutoff sits at level 2, below the rule's threshold, and the other route through the rule (founder interventions from outside office, K5) is not yet coded. The founders' public criticism of the board that we could find is dated 2017, after the cutoff. Section 7 works through this case.
 
 The rebuilt result is weaker than the midterm claim, but every step in it can be checked against a filing. A pre-registered test on cases the coders have not seen will tell us more than any development case.
 
@@ -118,13 +122,13 @@ This case shows each step of the chain with the evidence itself.
 
 [[TABLE:worked]]
 
-The FY2016 governance report states that "the Board consists of nine members of which seven are independent directors". The coder records 7 of 9, or 0.78, for S2. The S2 bands put any share of 60 percent or more at level 1, the least centralised level. The same document names an independent chair and a non-promoter chief executive, giving level 1 for S3. With S1 and S4 also at level 1, centralisation scores 1.0 with Medium confidence, since three of its four indicators rest on a single filing. Rule M1 needs C at 4 or above, so the founder bottleneck is ruled out on strong evidence.
+The FY2016 governance report states that "the Board consists of nine members of which seven are independent directors". The coder records 7 of 9, or 0.78, for S2. The S2 bands put any share of 60 percent or more at level 1, the least centralised level. The same document names an independent chair and a non-promoter chief executive, giving level 1 for S3. With S1 and S4 also at level 1, centralisation scores 1.0 with Medium confidence, since three of its four indicators rest on a single filing. Rule M1 needs C at 4 or above, so the unresolved delegation crisis is ruled out on strong evidence.
 
-The same case shows where Baton stops. Exits of executives and directors are scored only after a full search of the exchange archive for the 24 months before the cutoff, and that search is not finished. The FY2016 Board's report alone shows the chief financial officer leaving in October 2015 and two independent directors resigning in 2015, one of them for personal reasons. Until the search is complete, change friction stays unscored, and so shadow authority cannot be assessed. The report lists this as a blind spot and makes no guess.
+The same case shows where Baton stops. Exits of executives and directors are scored only after a full search of the exchange archive for the 24 months before the cutoff, and that search is not finished. The FY2016 Board's report alone shows the chief financial officer leaving in October 2015 and two independent directors resigning in 2015, one of them for personal reasons. Until that search and a logged media search are complete, T2 and K5 stay unscored, and so the control-vacuum and shadow-authority patterns cannot be assessed. The report lists this as a blind spot and makes no guess.
 
 # 8 Design options
 
-Each pattern carries a short set of options, listed in the codebook. We describe their trade-offs through the competing values framework, since most of them move a firm along its axes. Delegating decisions through a written delegation of authority (for M1) moves the firm from the control quadrant towards the collaborate quadrant and costs some speed while the second line learns. Defining a founder's post-exit role in writing (for M3) trades some of the founder's flexibility for internal clarity. A staged succession plan with a named pool (for M4) adds formal process at the expense of the founder's discretion over timing. These are options for a board to weigh. Baton does not rank them.
+Each pattern carries a short set of options, listed in the codebook. We describe their trade-offs through the competing values framework, since most of them move a firm along its axes. Delegating decisions through a written delegation of authority (for M1) moves the firm from the control quadrant towards the collaborate quadrant and costs some speed while the second line learns. Defining a founder's post-exit role in writing (for M3) trades some of the founder's flexibility for internal clarity. A succession process run by the nomination committee (for M7) adds formal process at the expense of the founder's discretion over timing. These are options for a board to weigh. Baton does not rank them.
 
 # 9 Blind spots
 

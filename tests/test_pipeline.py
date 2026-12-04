@@ -59,8 +59,8 @@ def test_report_html_and_verdicts():
     case, _ = st0()
     rep = run_case(case)
     html = render_html(rep, case)
-    assert rep.config_hash in html and "Founder bottleneck" in html and "Synthetic" in html
-    assert any("Founder bottleneck" in s for s in verdict_sentences(rep))
+    assert rep.config_hash in html and "Unresolved delegation crisis" in html and "Synthetic" in html
+    assert any("Unresolved delegation crisis" in s for s in verdict_sentences(rep))
     case6, _ = st6()
     assert any("not a clean bill" in s for s in verdict_sentences(run_case(case6)))
 
