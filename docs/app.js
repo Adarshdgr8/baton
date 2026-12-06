@@ -12,7 +12,7 @@
   };
   const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  let CFG = null, CASES = [], BACKTEST = null, CTX = {};
+  let CFG = null, CASES = [], BACKTEST = null, CTX = {}, FILES = {};
   let scene = null; // the live Three.js scene, stopped on every route change
 
   /* ------------------------------------------------------------------ plain language */
@@ -73,11 +73,22 @@
     return d ? `${+d} ${M[+m - 1]} ${y}` : m ? `${M[+m - 1]} ${y}` : y;
   };
   const targetName = (t) => (DIM[t] ? DIM[t].name : IND[t] || t);
+  /* Link to a page of a document served with the site, or null when the site holds no copy. */
+  function pdfHref(sourceId, page) {
+    const f = FILES[sourceId];
+    if (!f) return null;
+    const n = parseInt(String(page || "").split(/[^0-9]/)[0], 10);
+    return Number.isFinite(n) ? `${f.file}#page=${Math.max(1, n + (f.page_offset || 0))}` : f.file;
+  }
+  const readBtn = (sourceId, page, label) => {
+    const h = pdfHref(sourceId, page);
+    return h ? `<button type="button" class="${label ? "btn small" : "pg-link"}" data-read="${esc(h)}">${esc(label || (page ? "p." + page : "Read"))}</button>` : (page ? `<span class="pg">p.${esc(page)}</span>` : "");
+  };
 
   async function loadData() {
     const get = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
     const [cfg, idx, bt, ctx] = await Promise.all([get("data/codebook.json"), get("data/cases/index.json"), get("data/backtest.json"), get("data/context.json")]);
-    CFG = cfg; BACKTEST = bt; CTX = ctx.cases || {};
+    CFG = cfg; BACKTEST = bt; CTX = ctx.cases || {}; FILES = ctx.files || {};
     CASES = await Promise.all(idx.map((f) => get("data/cases/" + f)));
     $("#foot-hash").textContent = `Codebook v${CFG.meta.version}, fingerprint ${CFG.__hash}`;
   }
@@ -254,11 +265,11 @@
         <div class="doc-body">
           <p class="eyebrow">${esc(docKind(src))} · ${esc(src.publisher || "")}${src.published ? ` · ${esc(fmtDate(src.published))}` : dates.length ? ` · covers ${esc(fmtDate(dates[0]))}` : ""}</p>
           <h3>${esc(src.title)}</h3>
-          <ul class="passages">${ev.map((e) => `<li><span class="tag">${esc(IND[e.indicator] || e.indicator)}</span>${e.page ? `<span class="pg">p.${esc(e.page)}</span>` : ""}<q>${esc(e.quote)}</q></li>`).join("")}</ul>
-          <div class="doc-foot"><span class="mut small">${ev.length} ${ev.length === 1 ? "passage" : "passages"} used</span>${src.url ? `<a class="btn small" href="${esc(src.url)}" target="_blank" rel="noopener">Open the original</a>` : ""}</div>
+          <ul class="passages">${ev.map((e) => `<li><span class="tag">${esc(IND[e.indicator] || e.indicator)}</span>${e.page ? (FILES[src.id] ? readBtn(src.id, e.page) : `<span class="pg">p.${esc(e.page)}</span>`) : ""}<q>${esc(e.quote)}</q></li>`).join("")}</ul>
+          <div class="doc-foot"><span class="mut small">${ev.length} ${ev.length === 1 ? "passage" : "passages"} used${FILES[src.id] ? " · select a page number to jump to it" : ""}</span><span class="doc-btns">${FILES[src.id] ? readBtn(src.id, null, "Read the document") : ""}${src.url ? `<a class="btn small ghost" href="${esc(src.url)}" target="_blank" rel="noopener">Publisher's copy</a>` : ""}</span></div>
         </div></article>`;
     }).join("");
-    return `<p class="mut narrow">These are the documents Baton read for ${esc(cs.firm)}, with the exact passages it used. Open the original to read the full file on the publisher's site.</p><div class="docs">${cards}</div>`;
+    return `<p class="mut narrow">These are the documents Baton read for ${esc(cs.firm)}, with the exact passages it used. Filings open right here; news articles link to the publisher.</p><div class="docs">${cards}</div>`;
   }
 
   function tabFacts(cs, rep) {
@@ -272,7 +283,7 @@
         <td><b>${esc(IND[e.indicator] || e.indicator)}</b><span class="code">${esc(e.indicator)}</span></td>
         <td><q>${esc(e.quote)}</q>${e.note ? `<div class="mut small">${esc(e.note)}</div>` : ""}</td>
         <td>${lvl != null ? `<span class="lvl">${lvl}</span> ${esc(levelText(e.indicator, lvl))}` : esc(fmt(e.value))}</td>
-        <td>${s ? (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title)) : esc(e.source_id)}<div class="mut small">${esc(fmtDate(e.date))}${e.page ? `, p.${esc(e.page)}` : ""} · ${esc(ETYPE[e.evidence_type] || e.evidence_type)}</div></td>
+        <td>${s ? (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title)) : esc(e.source_id)}<div class="mut small">${esc(fmtDate(e.date))}${e.page ? ", " + readBtn(e.source_id, e.page) : ""} · ${esc(ETYPE[e.evidence_type] || e.evidence_type)}</div></td>
         <td>${excluded ? `<span class="pill s-Cannot">Not counted</span><div class="mut small">${esc(excluded)}</div>` : e.verified === false ? `<span class="pill s-Possible">Unchecked</span>` : `<span class="pill s-Ruled">Checked</span>`}</td></tr>`;
     }).join("");
     return `<p class="mut narrow">Every fact below is a short quote from a dated document. A fact counts only after a person has matched the quote to its source. Level 1 to 5 is how the codebook reads the value.</p>
@@ -401,6 +412,26 @@
     })();
   }
 
+  /* ------------------------------------------------------------------ document reader */
+  let readerReturn = null;
+  function openReader(href) {
+    closeReader();
+    // Phone browsers do not show PDFs inside a frame, so hand the file to the browser's own viewer.
+    if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) { window.open(href, "_blank", "noopener"); return; }
+    readerReturn = document.activeElement;
+    const ov = document.createElement("div");
+    ov.className = "reader"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Document");
+    ov.innerHTML = `<div class="reader-box"><div class="reader-bar"><span class="mut small">If the document does not show, open it in a new tab.</span><span class="doc-btns"><a class="btn small" href="${esc(href)}" target="_blank" rel="noopener">Open in new tab</a><button type="button" class="btn small ghost" data-close-reader>Close</button></span></div><iframe title="Document" src="${esc(href)}"></iframe></div>`;
+    document.body.appendChild(ov); document.body.classList.add("noscroll");
+    $("[data-close-reader]", ov).focus();
+  }
+  function closeReader() {
+    const ov = $(".reader"); if (!ov) return;
+    ov.remove(); document.body.classList.remove("noscroll");
+    if (readerReturn && readerReturn.focus) readerReturn.focus();
+  }
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeReader(); });
+
   /* ------------------------------------------------------------------ download */
   function reportHTML(rep, cs) {
     const c = CTX[cs.id] || {};
@@ -461,7 +492,7 @@
   }
 
   function render() {
-    stopScene();
+    stopScene(); closeReader();
     const [page, a, b] = (location.hash.slice(1) || "home").split("/");
     const view = $("#view");
     const draw = () => {
@@ -485,6 +516,9 @@
   document.addEventListener("click", (e) => {
     const p = e.target.closest("[data-pick]");
     if (p) { location.hash = "#analyse/" + p.dataset.pick; return; }
+    const r = e.target.closest("[data-read]");
+    if (r) { openReader(r.dataset.read); return; }
+    if (e.target.closest("[data-close-reader]") || e.target.classList.contains("reader")) { closeReader(); return; }
     const d = e.target.closest("[data-act=download]");
     if (d) { const cs = CASES.find((c) => c.id === d.dataset.id); download(`baton-${cs.id}.html`, reportHTML(run(cs), cs), "text/html"); }
   });

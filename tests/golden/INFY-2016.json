@@ -143,13 +143,15 @@
       "id": "S9",
       "name": "Board meeting intensity (reverse-scored)",
       "dimension": "C",
-      "level": null,
-      "confidence": null,
+      "level": 1,
+      "confidence": "Medium",
       "contested": false,
       "stale": false,
-      "used": [],
+      "used": [
+        "INFY16-14"
+      ],
       "excluded": {},
-      "reason": "no scorable evidence"
+      "reason": null
     },
     "T1": {
       "id": "T1",
@@ -300,7 +302,7 @@
       "score": 1.0,
       "confidence": "Medium",
       "weak": false,
-      "scored": 4,
+      "scored": 5,
       "total": 5,
       "indeterminate": false,
       "label": null
@@ -810,13 +812,12 @@
       ]
     }
   },
-  "coverage": 0.4762,
+  "coverage": 0.5238,
   "blind_spots": [
     "L1 Firm age: no scorable evidence",
     "S6 Formalisation beyond the statutory minimum: no scorable evidence",
     "S7 Related-party dependence on promoter entities: no scorable evidence",
     "S8 Promoter pledge: no scorable evidence",
-    "S9 Board meeting intensity (reverse-scored): no scorable evidence",
     "T1 Senior executive churn: no scorable evidence",
     "T2 Governance exits: no scorable evidence",
     "K2 Shareholder letter signatory: no scorable evidence",

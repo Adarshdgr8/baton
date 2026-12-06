@@ -4,31 +4,35 @@
   "cutoff": "2016-06-30",
   "config_version": "1.0-draft",
   "config_hash": "c250b0e78a30",
-  "stage": null,
+  "stage": "Formalization",
   "indicators": {
     "L1": {
       "id": "L1",
       "name": "Firm age",
       "dimension": "STAGE",
-      "level": null,
-      "confidence": null,
+      "level": 4,
+      "confidence": "Low",
       "contested": false,
       "stale": false,
-      "used": [],
+      "used": [
+        "MAR16-13"
+      ],
       "excluded": {},
-      "reason": "no scorable evidence"
+      "reason": null
     },
     "L2": {
       "id": "L2",
       "name": "Workforce size",
       "dimension": "STAGE",
-      "level": null,
-      "confidence": null,
+      "level": 3,
+      "confidence": "Medium",
       "contested": false,
       "stale": false,
-      "used": [],
+      "used": [
+        "MAR16-11"
+      ],
       "excluded": {},
-      "reason": "no scorable evidence"
+      "reason": null
     },
     "S1": {
       "id": "S1",
@@ -77,13 +81,15 @@
       "id": "S4",
       "name": "Nomination and remuneration committee control",
       "dimension": "C",
-      "level": null,
-      "confidence": null,
+      "level": 1,
+      "confidence": "Medium",
       "contested": false,
       "stale": false,
-      "used": [],
+      "used": [
+        "MAR16-10"
+      ],
       "excluded": {},
-      "reason": "no scorable evidence"
+      "reason": null
     },
     "S5": {
       "id": "S5",
@@ -139,13 +145,15 @@
       "id": "S9",
       "name": "Board meeting intensity (reverse-scored)",
       "dimension": "C",
-      "level": null,
-      "confidence": null,
+      "level": 1,
+      "confidence": "Medium",
       "contested": false,
       "stale": false,
-      "used": [],
+      "used": [
+        "MAR16-09"
+      ],
       "excluded": {},
-      "reason": "no scorable evidence"
+      "reason": null
     },
     "T1": {
       "id": "T1",
@@ -175,13 +183,15 @@
       "id": "T3",
       "name": "Succession disclosure",
       "dimension": "S",
-      "level": null,
-      "confidence": null,
+      "level": 2,
+      "confidence": "Medium",
       "contested": false,
       "stale": false,
-      "used": [],
+      "used": [
+        "MAR16-12"
+      ],
       "excluded": {},
-      "reason": "no scorable evidence"
+      "reason": null
     },
     "T4": {
       "id": "T4",
@@ -277,21 +287,21 @@
     "STAGE": {
       "id": "STAGE",
       "name": "Life-cycle stage",
-      "score": null,
-      "confidence": null,
+      "score": 3.3636,
+      "confidence": "Medium",
       "weak": false,
-      "scored": 0,
+      "scored": 2,
       "total": 2,
-      "indeterminate": true,
-      "label": null
+      "indeterminate": false,
+      "label": "Formalization"
     },
     "C": {
       "id": "C",
       "name": "Centralisation of promoter control",
-      "score": 1.6667,
+      "score": 1.4,
       "confidence": "Medium",
       "weak": false,
-      "scored": 3,
+      "scored": 5,
       "total": 5,
       "indeterminate": false,
       "label": null
@@ -332,10 +342,10 @@
     "S": {
       "id": "S",
       "name": "Succession process",
-      "score": 4.0,
+      "score": 3.1765,
       "confidence": "High",
       "weak": false,
-      "scored": 1,
+      "scored": 2,
       "total": 2,
       "indeterminate": false,
       "label": null
@@ -363,15 +373,15 @@
           "target": "STAGE",
           "op": ">=",
           "threshold": 3.0,
-          "observed": null,
-          "value": "unknown",
+          "observed": 3.3636,
+          "value": "true",
           "weak": false
         },
         {
           "target": "C",
           "op": ">=",
           "threshold": 4.0,
-          "observed": 1.6667,
+          "observed": 1.4,
           "value": "false",
           "weak": false
         },
@@ -420,7 +430,7 @@
           "target": "C",
           "op": ">=",
           "threshold": 3.5,
-          "observed": 1.6667,
+          "observed": 1.4,
           "value": "false",
           "weak": false
         },
@@ -511,8 +521,8 @@
           "target": "STAGE",
           "op": ">=",
           "threshold": 3.0,
-          "observed": null,
-          "value": "unknown",
+          "observed": 3.3636,
+          "value": "true",
           "weak": false
         },
         {
@@ -561,8 +571,8 @@
           "target": "STAGE",
           "op": ">=",
           "threshold": 3.0,
-          "observed": null,
-          "value": "unknown",
+          "observed": 3.3636,
+          "value": "true",
           "weak": false
         },
         {
@@ -577,7 +587,7 @@
           "target": "C",
           "op": ">=",
           "threshold": 4.0,
-          "observed": 1.6667,
+          "observed": 1.4,
           "value": "false",
           "weak": false
         }
@@ -651,15 +661,15 @@
           "target": "STAGE",
           "op": ">=",
           "threshold": 3.0,
-          "observed": null,
-          "value": "unknown",
+          "observed": 3.3636,
+          "value": "true",
           "weak": false
         },
         {
           "target": "C",
           "op": ">=",
           "threshold": 4.0,
-          "observed": 1.6667,
+          "observed": 1.4,
           "value": "false",
           "weak": false
         },
@@ -667,7 +677,7 @@
           "target": "S",
           "op": "<=",
           "threshold": 2.0,
-          "observed": 4.0,
+          "observed": 3.1765,
           "value": "false",
           "weak": false
         }
@@ -708,7 +718,7 @@
           "target": "C",
           "op": ">=",
           "threshold": 3.5,
-          "observed": 1.6667,
+          "observed": 1.4,
           "value": "false",
           "weak": false
         }
@@ -738,21 +748,21 @@
         "H1",
         "H7"
       ],
-      "status": "Cannot assess",
+      "status": "Ruled out",
       "trace": [
         {
           "target": "STAGE",
           "op": ">=",
           "threshold": 3.0,
-          "observed": null,
-          "value": "unknown",
+          "observed": 3.3636,
+          "value": "true",
           "weak": false
         },
         {
           "target": "C",
           "op": "<=",
           "threshold": 3.0,
-          "observed": 1.6667,
+          "observed": 1.4,
           "value": "true",
           "weak": false
         },
@@ -768,8 +778,8 @@
           "target": "S",
           "op": ">=",
           "threshold": 4.0,
-          "observed": 4.0,
-          "value": "true",
+          "observed": 3.1765,
+          "value": "false",
           "weak": false
         },
         {
@@ -801,18 +811,13 @@
       ]
     }
   },
-  "coverage": 0.2857,
+  "coverage": 0.5238,
   "blind_spots": [
-    "L1 Firm age: no scorable evidence",
-    "L2 Workforce size: no scorable evidence",
-    "S4 Nomination and remuneration committee control: no scorable evidence",
     "S6 Formalisation beyond the statutory minimum: no scorable evidence",
     "S7 Related-party dependence on promoter entities: no scorable evidence",
     "S8 Promoter pledge: no scorable evidence",
-    "S9 Board meeting intensity (reverse-scored): no scorable evidence",
     "T1 Senior executive churn: no scorable evidence",
     "T2 Governance exits: no scorable evidence",
-    "T3 Succession disclosure: no scorable evidence",
     "T4 Reversals: no scorable evidence",
     "K1 Earnings call voice share: no scorable evidence",
     "K3 Press release attribution: no scorable evidence",

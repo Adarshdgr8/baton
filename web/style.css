@@ -277,3 +277,14 @@ dl { margin: 0; } dt { font: 500 11.5px var(--mono); color: var(--dim); text-tra
 .foot a { color: var(--mut); }
 #foot-hash { font-family: var(--mono); }
 @media (max-width: 560px) { .p3-label { padding: 2px 6px; font-size: 10px; } .p3-label .p3-score { font-size: 12px; } .nav-long { display: none; } }
+
+/* document reader */
+.doc-btns { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.pg-link { font: 500 11px var(--mono); color: var(--teal); background: none; border: 1px solid rgba(95,209,193,.35); border-radius: 5px; padding: 1px 6px; margin-left: 8px; cursor: pointer; }
+.pg-link:hover { background: var(--teal-soft); }
+td .pg-link { margin-left: 0; }
+.reader { position: fixed; inset: 0; z-index: 45; display: grid; place-items: center; padding: 16px; background: rgba(6,8,12,.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: fade .2s ease; }
+.reader-box { width: min(1100px, 100%); height: min(92vh, 1200px); display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line2); border-radius: 16px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.reader-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.reader iframe { flex: 1; width: 100%; border: 0; background: #525659; }
+body.noscroll { overflow: hidden; }

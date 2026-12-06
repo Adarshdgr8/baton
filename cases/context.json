@@ -1,29 +1,63 @@
 {
- "note": "Plain-language context shown on the portal. 'next' describes events after the cutoff: shown to readers, never used in scoring.",
+ "note": "Plain-language context shown on the portal. 'next' describes events after the cutoff: shown to readers, never used in scoring. 'files' maps a source id to a copy of the public document served with the site; page_offset converts a printed page number to the PDF page.",
  "cases": {
   "INFY-2016": {
    "sector": "IT services",
    "headline": "Founders have left executive roles, an independent director chairs the board and an outsider runs the company. On paper the handover looks complete.",
    "watch": "The founders still held a public voice. Whether they used it to steer the company from outside cannot be judged from filings before the cutoff.",
-   "next": {"date": "2017-08", "text": "Vishal Sikka resigned as CEO in August 2017 after months of public criticism from the founders.",
-            "quote": "Sikka has finally quit following several months of discord with the company’s founders, including NR Narayana Murthy.",
-            "source": "Quartz, A timeline of Vishal Sikka at Infosys", "url": "https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader"}
+   "next": {
+    "date": "2017-08",
+    "text": "Vishal Sikka resigned as CEO in August 2017 after months of public criticism from the founders.",
+    "quote": "Sikka has finally quit following several months of discord with the company’s founders, including NR Narayana Murthy.",
+    "source": "Quartz, A timeline of Vishal Sikka at Infosys",
+    "url": "https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader"
+   }
   },
   "MARICO-2016": {
    "sector": "Consumer goods",
    "headline": "The founder stepped back to non-executive chairman and a professional managing director has run the business since 2014.",
-   "watch": "The founder still signs the shareholder letter, and the firm's size data was not coded, so the life-cycle stage and the full handover pattern stay open.",
-   "next": {"date": "2026", "text": "GlobalData's current profile still lists Saugata Gupta as managing director and CEO and Harsh Mariwala as chairman.",
-            "quote": "Managing Director; Chief Executive Officer Senior Management Since: 2014",
-            "source": "GlobalData, Marico Ltd executives", "url": "https://www.globaldata.com/company-profile/marico-ltd/executives/"}
+   "watch": "The founder still signs the shareholder letter. Leadership churn and the founder's public voice are not coded yet, so the shadow-authority and culture patterns stay open.",
+   "next": {
+    "date": "2026",
+    "text": "GlobalData's current profile still lists Saugata Gupta as managing director and CEO and Harsh Mariwala as chairman.",
+    "quote": "Managing Director; Chief Executive Officer Senior Management Since: 2014",
+    "source": "GlobalData, Marico Ltd executives",
+    "url": "https://www.globaldata.com/company-profile/marico-ltd/executives/"
+   }
   },
   "FORTIS-2017": {
    "sector": "Hospitals",
    "headline": "A promoter is still executive chairman, and about 86% of the promoters' shares were pledged to lenders by March 2017.",
-   "watch": "Dependence on the promoters scores at the top of the scale. The dependence lock-in pattern cannot be tested until the board's independence data is coded.",
-   "next": {"date": "2018-02", "text": "Both promoters, Malvinder and Shivinder Mohan Singh, resigned from the board in February 2018.",
-            "quote": "Fortis Healthcare announced that Malvinder Mohan Singh, Executive Chairman",
-            "source": "Business Standard, 9 Feb 2018", "url": "https://www.business-standard.com/article/news-cm/fortis-healthcare-announces-resignation-of-directors-118020900221_1.html"}
+   "watch": "The board is only just over half independent, the promoter chairman sits on the committee that picks and pays the top team, and promoter reliance scores at the top of the scale. Control still scores in the middle (3.0), below the line where the dependence lock-in pattern fires, so the filings point to strain without crossing a rule.",
+   "next": {
+    "date": "2018-02",
+    "text": "Both promoters, Malvinder and Shivinder Mohan Singh, resigned from the board in February 2018.",
+    "quote": "Fortis Healthcare announced that Malvinder Mohan Singh, Executive Chairman",
+    "source": "Business Standard, 9 Feb 2018",
+    "url": "https://www.business-standard.com/article/news-cm/fortis-healthcare-announces-resignation-of-directors-118020900221_1.html"
+   }
+  }
+ },
+ "files": {
+  "fhl-ar16": {
+   "file": "files/fhl-ar16.pdf",
+   "page_offset": 3
+  },
+  "ar16-cg": {
+   "file": "files/infy-ar16-cg.pdf",
+   "page_offset": -72
+  },
+  "ar16-br": {
+   "file": "files/infy-ar16-br.pdf",
+   "page_offset": -14
+  },
+  "mar-ar16": {
+   "file": "files/marico-ar16.pdf",
+   "page_offset": 2
+  },
+  "mar-bm-2014-03-25": {
+   "file": "files/marico-bm-2014-03-25.pdf",
+   "page_offset": 0
   }
  }
 }

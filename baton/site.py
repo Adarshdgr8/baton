@@ -48,4 +48,5 @@ def build_site(out: Path) -> None:
         names.append(name)
     (out / "data" / "cases" / "index.json").write_text(json.dumps(names, indent=1), encoding="utf-8")
     shutil.copy(ROOT / "cases" / "context.json", out / "data" / "context.json")
+    shutil.copytree(ROOT / "cases" / "files", out / "files")
     (out / "data" / "backtest.json").write_text(json.dumps(backtest_results(), indent=1, default=str), encoding="utf-8")
