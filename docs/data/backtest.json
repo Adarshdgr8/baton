@@ -185,16 +185,16 @@
    "firm": "Fortis Healthcare Ltd",
    "split": "development",
    "cutoff": "2017-03-31",
-   "coverage": 0.3333,
+   "coverage": 0.5714,
    "statuses": {
     "M1": "Ruled out",
-    "M2": "Cannot assess",
+    "M2": "Ruled out",
     "M3": "Ruled out",
     "M4": "Cannot assess",
-    "M5": "Cannot assess",
+    "M5": "Ruled out",
     "M6": "Cannot assess",
     "M7": "Ruled out",
-    "M8": "Cannot assess",
+    "M8": "Ruled out",
     "FIT": "Ruled out"
    }
   },
@@ -203,7 +203,7 @@
    "firm": "Infosys Ltd",
    "split": "development",
    "cutoff": "2016-11-30",
-   "coverage": 0.4762,
+   "coverage": 0.5238,
    "statuses": {
     "M1": "Ruled out",
     "M2": "Ruled out",
@@ -221,7 +221,7 @@
    "firm": "Marico Ltd",
    "split": "development",
    "cutoff": "2016-06-30",
-   "coverage": 0.2857,
+   "coverage": 0.5238,
    "statuses": {
     "M1": "Ruled out",
     "M2": "Ruled out",
@@ -231,7 +231,7 @@
     "M6": "Cannot assess",
     "M7": "Ruled out",
     "M8": "Ruled out",
-    "FIT": "Cannot assess"
+    "FIT": "Ruled out"
    }
   }
  ]

@@ -24,13 +24,15 @@
       "id": "L2",
       "name": "Workforce size",
       "dimension": "STAGE",
-      "level": null,
-      "confidence": null,
+      "level": 4,
+      "confidence": "Medium",
       "contested": false,
       "stale": false,
-      "used": [],
+      "used": [
+        "FORT17-14"
+      ],
       "excluded": {},
-      "reason": "no scorable evidence"
+      "reason": null
     },
     "S1": {
       "id": "S1",
@@ -51,13 +53,15 @@
       "id": "S2",
       "name": "Board independence (reverse-scored)",
       "dimension": "C",
-      "level": null,
-      "confidence": null,
+      "level": 2,
+      "confidence": "Medium",
       "contested": false,
       "stale": false,
-      "used": [],
+      "used": [
+        "FORT17-11"
+      ],
       "excluded": {},
-      "reason": "no scorable evidence"
+      "reason": null
     },
     "S3": {
       "id": "S3",
@@ -77,13 +81,15 @@
       "id": "S4",
       "name": "Nomination and remuneration committee control",
       "dimension": "C",
-      "level": null,
-      "confidence": null,
+      "level": 4,
+      "confidence": "Medium",
       "contested": false,
       "stale": false,
-      "used": [],
+      "used": [
+        "FORT17-12"
+      ],
       "excluded": {},
-      "reason": "no scorable evidence"
+      "reason": null
     },
     "S5": {
       "id": "S5",
@@ -142,13 +148,15 @@
       "id": "S9",
       "name": "Board meeting intensity (reverse-scored)",
       "dimension": "C",
-      "level": null,
-      "confidence": null,
+      "level": 2,
+      "confidence": "Medium",
       "contested": false,
       "stale": false,
-      "used": [],
+      "used": [
+        "FORT17-13"
+      ],
       "excluded": {},
-      "reason": "no scorable evidence"
+      "reason": null
     },
     "T1": {
       "id": "T1",
@@ -178,13 +186,15 @@
       "id": "T3",
       "name": "Succession disclosure",
       "dimension": "S",
-      "level": null,
-      "confidence": null,
+      "level": 2,
+      "confidence": "Medium",
       "contested": false,
       "stale": false,
-      "used": [],
+      "used": [
+        "FORT17-15"
+      ],
       "excluded": {},
-      "reason": "no scorable evidence"
+      "reason": null
     },
     "T4": {
       "id": "T4",
@@ -283,7 +293,7 @@
       "score": 4.0,
       "confidence": "Medium",
       "weak": false,
-      "scored": 1,
+      "scored": 2,
       "total": 2,
       "indeterminate": false,
       "label": "Formalization"
@@ -291,12 +301,12 @@
     "C": {
       "id": "C",
       "name": "Centralisation of promoter control",
-      "score": null,
-      "confidence": null,
+      "score": 3.0,
+      "confidence": "Medium",
       "weak": false,
-      "scored": 2,
+      "scored": 5,
       "total": 5,
-      "indeterminate": true,
+      "indeterminate": false,
       "label": null
     },
     "P": {
@@ -335,10 +345,10 @@
     "S": {
       "id": "S",
       "name": "Succession process",
-      "score": 3.0,
+      "score": 2.5882,
       "confidence": "High",
       "weak": false,
-      "scored": 1,
+      "scored": 2,
       "total": 2,
       "indeterminate": false,
       "label": null
@@ -374,8 +384,8 @@
           "target": "C",
           "op": ">=",
           "threshold": 4.0,
-          "observed": null,
-          "value": "unknown",
+          "observed": 3.0,
+          "value": "false",
           "weak": false
         },
         {
@@ -409,7 +419,7 @@
       "id": "M2",
       "name": "Hollow delegation",
       "hypothesis": "H2",
-      "status": "Cannot assess",
+      "status": "Ruled out",
       "trace": [
         {
           "target": "S5",
@@ -423,8 +433,8 @@
           "target": "C",
           "op": ">=",
           "threshold": 3.5,
-          "observed": null,
-          "value": "unknown",
+          "observed": 3.0,
+          "value": "false",
           "weak": false
         },
         {
@@ -558,7 +568,7 @@
       "id": "M5",
       "name": "Red-tape layering",
       "hypothesis": "H5",
-      "status": "Cannot assess",
+      "status": "Ruled out",
       "trace": [
         {
           "target": "STAGE",
@@ -580,8 +590,8 @@
           "target": "C",
           "op": ">=",
           "threshold": 4.0,
-          "observed": null,
-          "value": "unknown",
+          "observed": 3.0,
+          "value": "false",
           "weak": false
         }
       ],
@@ -662,15 +672,15 @@
           "target": "C",
           "op": ">=",
           "threshold": 4.0,
-          "observed": null,
-          "value": "unknown",
+          "observed": 3.0,
+          "value": "false",
           "weak": false
         },
         {
           "target": "S",
           "op": "<=",
           "threshold": 2.0,
-          "observed": 3.0,
+          "observed": 2.5882,
           "value": "false",
           "weak": false
         }
@@ -697,7 +707,7 @@
       "id": "M8",
       "name": "Dependence lock-in",
       "hypothesis": "H8",
-      "status": "Cannot assess",
+      "status": "Ruled out",
       "trace": [
         {
           "target": "D",
@@ -711,8 +721,8 @@
           "target": "C",
           "op": ">=",
           "threshold": 3.5,
-          "observed": null,
-          "value": "unknown",
+          "observed": 3.0,
+          "value": "false",
           "weak": false
         }
       ],
@@ -755,8 +765,8 @@
           "target": "C",
           "op": "<=",
           "threshold": 3.0,
-          "observed": null,
-          "value": "unknown",
+          "observed": 3.0,
+          "value": "true",
           "weak": false
         },
         {
@@ -771,7 +781,7 @@
           "target": "S",
           "op": ">=",
           "threshold": 4.0,
-          "observed": 3.0,
+          "observed": 2.5882,
           "value": "false",
           "weak": false
         },
@@ -804,17 +814,12 @@
       ]
     }
   },
-  "coverage": 0.3333,
+  "coverage": 0.5714,
   "blind_spots": [
-    "L2 Workforce size: no scorable evidence",
-    "S2 Board independence (reverse-scored): no scorable evidence",
-    "S4 Nomination and remuneration committee control: no scorable evidence",
     "S6 Formalisation beyond the statutory minimum: no scorable evidence",
     "S7 Related-party dependence on promoter entities: no scorable evidence",
-    "S9 Board meeting intensity (reverse-scored): no scorable evidence",
     "T1 Senior executive churn: no scorable evidence",
     "T2 Governance exits: no scorable evidence",
-    "T3 Succession disclosure: no scorable evidence",
     "T4 Reversals: no scorable evidence",
     "K1 Earnings call voice share: no scorable evidence",
     "K3 Press release attribution: no scorable evidence",
