@@ -13,3 +13,5 @@ review_queue.json
 filings/
 *.pdf
 report/*.docx
+!cases/files/*.pdf
+!docs/files/*.pdf
