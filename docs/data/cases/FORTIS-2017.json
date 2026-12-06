@@ -1,0 +1,178 @@
+{
+ "id": "FORTIS-2017",
+ "firm": "Fortis Healthcare Ltd",
+ "cutoff": "2017-03-31",
+ "split": "development",
+ "synthetic": false,
+ "description": "Development case. Cutoff 31 Mar 2017, at least nine months before the promoters left the board in February 2018. Built 6 Dec 2026 from verified sources only. Not yet coded: L2 (no headcount in the annual report pages read), S2 and S4 (independence of each director and NRC members not in the pages read), S6, S7, S9, T1 to T4 (Reg 30 archive search pending), K1 (earnings-call transcript could not be fetched), K3 to K5.",
+ "sources": [
+  {
+   "id": "fhl-ar16",
+   "title": "Fortis Healthcare 20th Annual Report 2015-16 (copy hosted by Tijori Finance)",
+   "publisher": "Fortis Healthcare Ltd",
+   "url": "https://files.tijorifinance.com/insight/india/4728/Annual%20Report/AR-16.pdf",
+   "published": null,
+   "accessed": "2026-12-06",
+   "group": "fhl-ar16"
+  },
+  {
+   "id": "bs-2015-09-24",
+   "title": "Shivinder to give up executive role at Fortis",
+   "publisher": "Business Standard",
+   "url": "https://www.business-standard.com/amp/article/companies/shivinder-to-give-up-executive-role-at-fortis-115092300965_1.html",
+   "published": "2015-09-24",
+   "accessed": "2026-12-06",
+   "group": "bs"
+  },
+  {
+   "id": "tl-shp-2016-12",
+   "title": "Fortis Healthcare shareholding pattern, quarter ended Dec 2016",
+   "publisher": "Trendlyne (from the Reg 31 filing)",
+   "url": "https://trendlyne.com/equity/share-holding/424/FORTIS/31-12-2016/fortis-healthcare-ltd",
+   "published": null,
+   "accessed": "2026-12-06",
+   "group": "shp"
+  },
+  {
+   "id": "tl-shp-2017-03",
+   "title": "Fortis Healthcare shareholding pattern, quarter ended Mar 2017",
+   "publisher": "Trendlyne (from the Reg 31 filing)",
+   "url": "https://trendlyne.com/equity/share-holding/424/FORTIS/31-03-2017/fortis-healthcare-ltd",
+   "published": null,
+   "accessed": "2026-12-06",
+   "group": "shp"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "FORT17-01",
+   "indicator": "L1",
+   "value": 20,
+   "evidence_type": "fact",
+   "source_id": "fhl-ar16",
+   "source_group": "fhl-ar16",
+   "date": "2016-03-31",
+   "quote": "CIN: L85110DL1996PLC076704",
+   "page": "3",
+   "note": "The year field of the corporate identity number shows incorporation in 1996, so the firm is at least 20 years old at the cutoff. Exact date not in the pages read.",
+   "verified": true
+  },
+  {
+   "id": "FORT17-02",
+   "indicator": "S1",
+   "value": 3,
+   "evidence_type": "fact",
+   "source_id": "fhl-ar16",
+   "source_group": "fhl-ar16",
+   "date": "2016-03-31",
+   "quote": "EXECUTIVE DIRECTOR Mr Malvinder Mohan Singh Executive Chairman",
+   "page": "3",
+   "note": "Malvinder Mohan Singh (promoter) is the only executive director. Shivinder Mohan Singh is listed among the non-executive directors.",
+   "verified": true
+  },
+  {
+   "id": "FORT17-03",
+   "indicator": "S1",
+   "value": 3,
+   "evidence_type": "third_party",
+   "source_id": "bs-2015-09-24",
+   "source_group": "bs",
+   "date": "2015-09-24",
+   "quote": "His elder brother, Malvinder M Singh, 42, will continue to be the executive chairman.",
+   "page": null,
+   "note": "Same article: Shivinder will become non-executive vice-chairman from January 2016.",
+   "verified": true
+  },
+  {
+   "id": "FORT17-04",
+   "indicator": "S3",
+   "value": 4,
+   "evidence_type": "fact",
+   "source_id": "fhl-ar16",
+   "source_group": "fhl-ar16",
+   "date": "2016-03-31",
+   "quote": "Chief Executive Officer Mr Bhavdeep Singh",
+   "page": "3",
+   "note": "Promoter executive chairman (Malvinder Mohan Singh) with a non-promoter CEO.",
+   "verified": true
+  },
+  {
+   "id": "FORT17-05",
+   "indicator": "S5",
+   "value": 0.75,
+   "evidence_type": "fact",
+   "source_id": "fhl-ar16",
+   "source_group": "fhl-ar16",
+   "date": "2016-03-31",
+   "quote": "Chief Financial Officer Mr Gagandeep Singh Bedi",
+   "page": "3",
+   "note": "KMP listed: Executive Chairman (promoter), CEO Bhavdeep Singh, CFO Gagandeep Singh Bedi, Company Secretary Rahul Ranjan. Three of four are non-promoter.",
+   "verified": true
+  },
+  {
+   "id": "FORT17-06",
+   "indicator": "S8",
+   "value": 0.7747,
+   "evidence_type": "third_party",
+   "source_id": "tl-shp-2016-12",
+   "source_group": "shp",
+   "date": "2016-12-31",
+   "quote": "Pledged 77.47",
+   "page": null,
+   "note": "Promoter holding 67.62 percent; 252,263,248 of 325,641,948 promoter shares pledged.",
+   "verified": true
+  },
+  {
+   "id": "FORT17-07",
+   "indicator": "S8",
+   "value": 0.856,
+   "evidence_type": "third_party",
+   "source_id": "tl-shp-2017-03",
+   "source_group": "shp",
+   "date": "2017-03-31",
+   "quote": "Pledged 85.60",
+   "page": null,
+   "note": "Promoter holding 52.30 percent; 231,801,440 of 270,791,948 promoter shares pledged.",
+   "verified": true
+  },
+  {
+   "id": "FORT17-08",
+   "indicator": "T5",
+   "value": 3,
+   "evidence_type": "fact",
+   "source_id": "fhl-ar16",
+   "source_group": "fhl-ar16",
+   "date": "2016-03-31",
+   "quote": "Mr Bhavdeep Singh, who took on the reins of the organisation as CEO during the year.",
+   "page": "4",
+   "note": "Professional CEO while the founder stays executive chairman.",
+   "verified": true
+  },
+  {
+   "id": "FORT17-09",
+   "indicator": "T5",
+   "value": 3,
+   "evidence_type": "third_party",
+   "source_id": "bs-2015-09-24",
+   "source_group": "bs",
+   "date": "2015-09-24",
+   "quote": "In July, the brothers reappointed Bhavdeep Singh as the chief executive, who rejoined the company after four years.",
+   "page": null,
+   "note": "",
+   "verified": true
+  },
+  {
+   "id": "FORT17-10",
+   "indicator": "K2",
+   "value": 4,
+   "evidence_type": "fact",
+   "source_id": "fhl-ar16",
+   "source_group": "fhl-ar16",
+   "date": "2016-03-31",
+   "quote": "I fully respect and support his decision to relinquish his executive responsibilities at Fortis",
+   "page": "4",
+   "note": "The promoter chairman's letter comes first (p.4); the CEO's letter follows (p.10).",
+   "verified": true
+  }
+ ]
+}

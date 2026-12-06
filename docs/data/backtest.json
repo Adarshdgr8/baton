@@ -181,6 +181,24 @@
  ],
  "cases": [
   {
+   "id": "FORTIS-2017",
+   "firm": "Fortis Healthcare Ltd",
+   "split": "development",
+   "cutoff": "2017-03-31",
+   "coverage": 0.3333,
+   "statuses": {
+    "M1": "Ruled out",
+    "M2": "Cannot assess",
+    "M3": "Ruled out",
+    "M4": "Cannot assess",
+    "M5": "Cannot assess",
+    "M6": "Cannot assess",
+    "M7": "Ruled out",
+    "M8": "Cannot assess",
+    "FIT": "Ruled out"
+   }
+  },
+  {
    "id": "INFY-2016",
    "firm": "Infosys Ltd",
    "split": "development",

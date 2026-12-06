@@ -84,7 +84,7 @@ Rules use three-valued logic, so a condition can be true, false or unknown. A ru
 
 # 5 Architecture
 
-Baton is a Python package with a command-line tool and a small analyst app. The source is public at github.com/Adarshdgr8/buy-block-pass.
+Baton is a Python package with a command-line tool and a small analyst app. The source is public at github.com/Adarshdgr8/baton, with a live portal at adarshdgr8.github.io/baton.
 
 The language model has one job, which is extraction. It reads a filing and proposes quotes with a page reference and a candidate indicator. Each proposed quote is then matched against the source text, and anything that does not appear there is dropped and logged. A coder accepts or rejects what is left and records the value. From that point the work is done by fixed rules, and the model never assigns a level, a score or a status.
 

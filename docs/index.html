@@ -4,31 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Baton</title>
-<meta name="description" content="Baton reads public filings of listed Indian promoter-led firms and tests how far they have moved from founder control to professional management.">
+<meta name="description" content="Baton reads a listed Indian company's public filings and scores how far control has moved from the founding family to professional managers.">
+<meta name="theme-color" content="#0b0d12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="home">
+<a class="skip" href="#view">Skip to content</a>
 <header class="top">
   <div class="wrap row">
-    <a class="brand" href="#home">Baton</a>
-    <nav id="nav">
+    <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>Baton</a>
+    <nav id="nav" aria-label="Main">
       <a href="#home">Overview</a>
-      <a href="#analyse">Analyse a firm</a>
-      <a href="#cases">Cases</a>
+      <a href="#analyse">Analyse<span class="nav-long"> a company</span></a>
+      <a href="#how">How it works</a>
       <a href="#codebook">Codebook</a>
-      <a href="#method">Method</a>
     </nav>
   </div>
 </header>
-<main class="wrap" id="view" aria-live="polite"></main>
-<footer class="wrap foot">
-  <span id="foot-hash"></span>
-  <span>DWO Group 01, Section B, IIM Lucknow · <a href="https://github.com/Adarshdgr8/buy-block-pass">Source on GitHub</a></span>
+<main id="view" tabindex="-1"><div class="wrap page"><p class="mut">Loading...</p></div></main>
+<footer class="foot">
+  <div class="wrap row">
+    <span>Baton · DWO Group 01, Section B, IIM Lucknow · <a href="https://github.com/Adarshdgr8/baton">Source on GitHub</a></span>
+    <span id="foot-hash"></span>
+  </div>
 </footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="vendor/three.min.js"></script>
 <script src="engine.js"></script>
+<script src="scene.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
