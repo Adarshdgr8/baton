@@ -4,7 +4,7 @@ Baton reads the public filings of a listed Indian promoter-led firm and asks thr
 
 It was built for the Designing Work Organizations course at IIM Lucknow (Section B, Group 01). The intended users are boards and nomination committees, investors doing organisational diligence, and their advisors.
 
-**Live portal:** https://adarshdgr8.github.io/buy-block-pass/ runs in the browser with nothing to install. It has the codebook, every backtest case, and an analyser where you add a filing, extract evidence (keyword rules, or Gemini with your own key kept in your browser), review it and score the firm. The site is built from `web/` and the repository data by `baton site --out docs`; CI fails if `docs/` is out of date.
+**Live portal:** https://adarshdgr8.github.io/baton/ runs in the browser with nothing to install and no API key. Pick Infosys, Marico or Fortis Healthcare to see the documents Baton read, the facts it took from them, the seven scores (drawn in 3D with Three.js), the risk patterns and the gaps. The site is built from `web/` and the repository data by `baton site --out docs`; CI fails if `docs/` is out of date.
 
 ## How it works
 
@@ -73,7 +73,7 @@ baton/            engine, codebook, schema, extraction, ingest, report, CLI, sit
 cases/            development and validation evidence packs; ground-truth labels kept apart in labels.json
 tests/            unit, stress, pipeline and golden-file tests
 docs/             live portal for GitHub Pages (generated from web/)
-web/              portal source: app.js, engine.js (port of the engine), style.css
+web/              portal source: app.js, engine.js (port of the engine), scene.js (Three.js scenes), vendor/three.min.js (r160, MIT)
 app/              Streamlit analyst app
 ```
 

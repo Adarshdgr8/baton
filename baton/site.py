@@ -1,7 +1,8 @@
 """Build the static portal for GitHub Pages: web/ app files plus data generated from the repository.
 
 The portal runs entirely in the browser (web/engine.js is a port of baton/engine.py, kept in step by
-tests/test_web_parity.py). No server, no install, no keys in the build.
+tests/test_web_parity.py). No server, no install and no API key: the three company cases are preloaded.
+Three.js r160 is vendored in web/vendor (MIT licence).
 """
 from __future__ import annotations
 
@@ -29,8 +30,9 @@ def build_site(out: Path) -> None:
     if out.exists():
         shutil.rmtree(out)
     (out / "data" / "cases").mkdir(parents=True)
-    for f in ("index.html", "app.js", "engine.js", "style.css"):
+    for f in ("index.html", "app.js", "engine.js", "scene.js", "style.css"):
         shutil.copy(WEB / f, out / f)
+    shutil.copytree(WEB / "vendor", out / "vendor")
     fig = ROOT / "report" / "framework.png"
     if fig.exists():
         shutil.copy(fig, out / "framework.png")
@@ -45,4 +47,5 @@ def build_site(out: Path) -> None:
         (out / "data" / "cases" / name).write_text(c.model_dump_json(indent=1), encoding="utf-8")
         names.append(name)
     (out / "data" / "cases" / "index.json").write_text(json.dumps(names, indent=1), encoding="utf-8")
+    shutil.copy(ROOT / "cases" / "context.json", out / "data" / "context.json")
     (out / "data" / "backtest.json").write_text(json.dumps(backtest_results(), indent=1, default=str), encoding="utf-8")
