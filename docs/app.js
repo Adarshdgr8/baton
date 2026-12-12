@@ -13,7 +13,7 @@
   const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let CFG = null, CASES = [], BACKTEST = null, CTX = {}, FILES = {};
-  let scene = null; // the live Three.js scene, stopped on every route change
+  let scenes = []; // live Three.js scenes, stopped on every route change
 
   /* ------------------------------------------------------------------ plain language */
   const DIM = {
@@ -92,6 +92,7 @@
     CASES = await Promise.all(idx.map((f) => get("data/cases/" + f)));
     $("#foot-hash").textContent = `Codebook v${CFG.meta.version}, fingerprint ${CFG.__hash}`;
   }
+  const PDF = "Baton_final_report.pdf";
   const real = () => CASES.filter((c) => !c.synthetic && CTX[c.id]);
   const run = (cs) => { const r = E.runCase(cs, CFG); r.config_hash = CFG.__hash; return r; };
 
@@ -131,6 +132,58 @@
     return out;
   }
 
+  /* ------------------------------------------------------------------ AI notice, shown on every recommendation and in the report */
+  const AI_HEAD = "AI-generated analysis. Use with caution.";
+  const AI_TEXT = "This analysis and its recommendations were produced with AI tools as part of a student course project. They may contain errors or omissions, are not investment advice, and have not been audited. Use them only as a starting point, check every source yourself, and make any decision on your own review and judgement.";
+  const aiNote = (cls = "") => `<aside class="ai-note ${cls}" role="note"><span class="ai-ic" aria-hidden="true">!</span><div><b>${AI_HEAD}</b> ${AI_TEXT}</div></aside>`;
+
+  /* ------------------------------------------------------------------ final recommendation */
+  const TONE = { go: { label: "Low risk", cls: "go" }, watch: { label: "Watch", cls: "watch" }, stop: { label: "High risk", cls: "stop" } };
+  /* Handover score, 0 to 100: the mean of the scored dimensions other than size, with the founder-centred ones reversed. */
+  function handover(rep) {
+    const parts = Object.values(rep.dimensions).filter((d) => d.id !== "STAGE" && !d.indeterminate && d.score != null)
+      .map((d) => (DIM[d.id].tone === "risk" ? (5 - d.score) / 4 : (d.score - 1) / 4));
+    const total = Object.keys(rep.dimensions).length - 1;
+    if (!parts.length) return { value: null, parts: 0, total };
+    return { value: Math.round((parts.reduce((a, b) => a + b, 0) / parts.length) * 100), parts: parts.length, total };
+  }
+  const bandOf = (v) => (v == null ? "Not enough data" : v >= 75 ? "Handover well advanced" : v >= 50 ? "Handover part way" : "Still founder-centred");
+  function evRef(cs, id) {
+    const e = cs.evidence.find((x) => x.id === id); if (!e) return "";
+    const s = cs.sources.find((x) => x.id === e.source_id) || {};
+    const short = (s.title || e.source_id).replace(/\s*\(.*?\)\s*/g, " ").replace(/,.*$/, "").trim();
+    return `${short}${e.page ? ", p." + e.page : ""}`;
+  }
+  function gaugeHTML(cs, rep, size) {
+    const h = handover(rep), r = CTX[cs.id].recommendation || {}, t = TONE[r.tone] || TONE.watch;
+    return `<div class="gauge ${t.cls} ${size || ""}" data-gauge="${h.value == null ? "" : h.value}" data-tone="${esc(r.tone || "watch")}" style="--v:${h.value || 0}">
+      <canvas class="gauge3d" aria-hidden="true"></canvas>
+      <div class="gauge-num"><b>${h.value == null ? "?" : h.value}</b><span>of 100</span></div></div>`;
+  }
+  function recCard(cs, rep) {
+    const r = CTX[cs.id].recommendation; if (!r) return "";
+    const h = handover(rep), t = TONE[r.tone] || TONE.watch;
+    return `<section class="rec ${t.cls}" aria-labelledby="rec-h">
+      <div class="rec-top">
+        <div class="rec-gauge">${gaugeHTML(cs, rep)}<p class="gauge-cap">Handover score<br><span>${esc(bandOf(h.value))}</span></p></div>
+        <div class="rec-main">
+          <p class="eyebrow">Final recommendation</p>
+          <div class="rec-call"><span class="call ${t.cls}">${esc(r.call)}</span><span class="risk-tag">${esc(t.label)}</span></div>
+          <h2 id="rec-h">${esc(r.headline)}</h2>
+          <p class="rec-sum">${esc(r.summary)}</p>
+        </div>
+      </div>
+      <div class="rec-grid">
+        <div class="rec-box"><h3>Why</h3><ul class="why">${r.why.map((w) => `<li>${esc(w.text)}<span class="refs">${[...new Set(w.ev.map((id) => evRef(cs, id)))].map((x) => `<a class="ref" href="#analyse/${esc(cs.id)}/facts">${esc(x)}</a>`).join("")}</span></li>`).join("")}</ul></div>
+        <div class="rec-box"><h3>What to do</h3><ol class="acts">${r.actions.map((a) => `<li><span class="who ${a.who.toLowerCase()}">${esc(a.who)}</span>${esc(a.text)}</li>`).join("")}</ol></div>
+        <div class="rec-box"><h3>Check before you commit</h3><ul class="chk">${r.check.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          <p class="mut small">The handover score averages ${h.parts} of ${h.total} scored parts of the handover, with founder control, promoter reliance, churn and founder voice counted in reverse. Size is left out.</p></div>
+      </div>
+      ${r.hindsight ? `<div class="hind"><span class="eyebrow">Did the call hold up?</span><p>${esc(r.hindsight)}</p></div>` : ""}
+      ${aiNote()}
+    </section>`;
+  }
+
   /* ------------------------------------------------------------------ views: home */
   function viewHome() {
     const cards = real().map((cs) => {
@@ -139,8 +192,9 @@
         <div class="co-top"><span class="co-sector">${esc(c.sector)}</span><span class="co-date">Data to ${esc(fmtDate(cs.cutoff))}</span></div>
         <h3>${esc(cs.firm)}</h3>
         <p>${esc(c.headline)}</p>
+        ${c.recommendation ? `<div class="co-verdict">${gaugeHTML(cs, rep, "mini")}<div><span class="call ${TONE[c.recommendation.tone].cls}">${esc(c.recommendation.call)}</span><small>${esc(bandOf(handover(rep).value))}</small></div></div>` : ""}
         <div class="co-stats"><span><b>${s.scored}</b> of ${s.measures} measures</span><span><b>${s.flagged.length}</b> red flags</span><span><b>${s.open}</b> open questions</span></div>
-        <span class="co-go">See the analysis <span aria-hidden="true">&rarr;</span></span></a>`;
+        <span class="co-go">See the full verdict <span aria-hidden="true">&rarr;</span></span></a>`;
     }).join("");
     return `
       <section class="hero">
@@ -151,6 +205,7 @@
           <h1>Who really runs the company: the founder or the managers?</h1>
           <p class="lead">Baton reads a listed company's annual reports, governance filings and dated news, then scores how far control has moved from the founding family to professional managers. Every score links back to the sentence it came from.</p>
           <div class="actions"><a class="btn primary" href="#analyse">Try it on a company</a><a class="btn ghost" href="#how">How the scoring works</a></div>
+          <p class="hero-ai"><span class="ai-ic" aria-hidden="true">!</span>AI-generated analysis from a course project. Not investment advice: use with caution and your own review.</p>
           <div class="hero-chip" id="hero-chip" aria-live="off"><span class="dot"></span><span id="hero-phase">Founder at the centre</span></div>
         </div>
       </section>
@@ -163,8 +218,10 @@
           </div>
         </section>
         <section class="band">
-          <div class="band-head reveal"><h2>Three companies, ready to explore</h2><p class="mut">Each comes with its documents, the facts taken from them and the full scoring. The data stops at a cutoff date, so you can compare the verdict with what happened later.</p></div>
-          <div class="co-grid">${cards}</div>
+          <div class="band-head reveal"><h2>Three companies, three calls</h2><p class="mut">Each company ends in a final recommendation built from its scores and the facts behind them. The data stops at a cutoff date, so you can compare the call with what happened later.</p></div>
+          <div class="co-grid tilt-grid">${cards}</div>
+          <div class="actions reveal"><a class="btn primary" href="${PDF}" download>Download the full report (PDF)</a><a class="btn ghost" href="#report">Read it on screen</a></div>
+          ${aiNote("reveal")}
         </section>
         <section class="band">
           <h2 class="reveal">How it works</h2>
@@ -182,6 +239,7 @@
         <section class="band reveal">
           <h2>What Baton does not do</h2>
           <p class="mut narrow">It does not predict share prices or rate how good the managers are. It reads disclosures, so a company that discloses little gets a thin report. These results come from an IIM Lucknow course project, and the rules are still being tested on companies they have not seen.</p>
+          ${aiNote()}
         </section>
       </div>`;
   }
@@ -210,7 +268,7 @@
     return `<div class="wrap page">
       <div class="co-head">
         <div><p class="eyebrow">${esc(c.sector)} · data to ${esc(fmtDate(cs.cutoff))}</p><h1>${esc(cs.firm)}</h1></div>
-        <div class="co-head-side">${picker(cs.id)}<button class="btn small" data-act="download" data-id="${esc(cs.id)}">Download report</button></div>
+        <div class="co-head-side">${picker(cs.id)}<a class="btn small" href="#report/${esc(cs.id)}">Printable report</a><a class="btn small primary" href="${PDF}" download>PDF, all three</a></div>
       </div>
       <nav class="tabs" role="tablist">${tabs.map(([k, l]) => `<a role="tab" aria-selected="${k === tab}" class="${k === tab ? "on" : ""}" href="#analyse/${esc(cs.id)}/${k}">${l}</a>`).join("")}</nav>
       <div class="tab-body">${body}</div></div>`;
@@ -227,7 +285,8 @@
         <div class="dim-v">${sc == null ? "?" : sc.toFixed(1)}${d.confidence ? `<small>${esc(d.confidence.toLowerCase())} confidence</small>` : ""}</div></div>`;
     }).join("");
     const nx = c.next;
-    return `<div class="sum-grid">
+    return `${recCard(cs, rep)}
+    <div class="sum-grid">
       <div class="panel p3-wrap">
         <div class="p3-stage"><canvas id="profile3d" aria-hidden="true"></canvas><div class="p3-labels" id="p3-labels"></div></div>
         <div class="p3-legend"><span><i class="sw risk"></i>Higher means more founder-centred</span><span><i class="sw safe"></i>Higher means stronger institutions</span><span><i class="sw neutral"></i>Size and maturity</span><span><i class="sw none"></i>Not enough data</span></div>
@@ -432,39 +491,99 @@
   }
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeReader(); });
 
-  /* ------------------------------------------------------------------ download */
-  function reportHTML(rep, cs) {
-    const c = CTX[cs.id] || {};
-    const src = Object.fromEntries(cs.sources.map((s) => [s.id, s]));
-    const dims = Object.values(rep.dimensions).map((d) => `<tr><td>${esc(DIM[d.id].name)}</td><td>${d.indeterminate ? "Not enough data" : fmt(d.score)}</td><td>${esc(d.confidence || "")}</td><td>${d.scored} of ${d.total}</td></tr>`).join("");
-    const rules = Object.values(rep.rules).map((r) => `<tr><td>${esc(r.id)} ${esc(r.name)}</td><td>${esc(r.status)}</td><td>${esc(r.trace.map((t) => `${t.target} ${fmt(t.observed)} ${t.op} ${t.threshold}: ${t.value}${t.weak ? " (weak)" : ""}`).join("; "))}</td></tr>`).join("");
-    const ev = cs.evidence.map((e) => { const s = src[e.source_id]; return `<tr><td>${esc(IND[e.indicator])}</td><td>"${esc(e.quote)}"</td><td>${esc(fmt(e.value))}</td><td>${s ? esc(s.title) : ""}${s && s.url ? `<br><a href="${esc(s.url)}">${esc(s.url)}</a>` : ""}</td><td>${esc(e.date)}${e.page ? ", p." + esc(e.page) : ""}</td></tr>`; }).join("");
-    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Baton report: ${esc(cs.firm)}</title>
-      <style>body{font:15px/1.55 Georgia,serif;color:#1b1b1b;max-width:900px;margin:32px auto;padding:0 16px}h1,h2{font-family:system-ui,sans-serif}table{border-collapse:collapse;width:100%;font:13px/1.45 system-ui,sans-serif;margin:8px 0 20px}th,td{border-bottom:1px solid #ddd;padding:6px;text-align:left;vertical-align:top}.meta{color:#666;font:12px system-ui,sans-serif}</style></head><body>
-      <h1>${esc(cs.firm)}</h1><p class="meta">Data to ${esc(fmtDate(cs.cutoff))} · codebook v${esc(rep.config_version)} · fingerprint ${esc(rep.config_hash)}</p>
-      <p><b>${esc(c.headline || "")}</b></p>${verdictSentences(rep).map((x) => `<p>${esc(x)}</p>`).join("")}${c.watch ? `<p>What to watch: ${esc(c.watch)}</p>` : ""}
-      <h2>Scores</h2><table><tr><th>Score</th><th>Value (1 to 5)</th><th>Confidence</th><th>Measures scored</th></tr>${dims}</table>
-      <h2>Patterns</h2><table><tr><th>Pattern</th><th>Verdict</th><th>Conditions</th></tr>${rules}</table>
-      <h2>Facts used</h2><table><tr><th>Measure</th><th>Quote</th><th>Value</th><th>Source</th><th>Date</th></tr>${ev}</table>
-      <h2>Not yet scored</h2><ul>${rep.blind_spots.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-      ${c.next ? `<h2>What happened next (not used in scoring)</h2><p>${esc(c.next.text)} Source: ${esc(c.next.source)}, ${esc(c.next.url)}</p>` : ""}
-      <p class="meta">Generated by Baton, an IIM Lucknow course project. Public documents only.</p></body></html>`;
+  /* ------------------------------------------------------------------ printable report (all three companies or one) */
+  function svgGauge(v, tone, size = 120) {
+    const r = 46, c = 2 * Math.PI * r, f = v == null ? 0 : Math.max(0, Math.min(100, v)) / 100;
+    return `<svg class="sg ${esc(tone)}" viewBox="0 0 120 120" width="${size}" height="${size}" role="img" aria-label="Handover score ${v == null ? "unknown" : v} of 100">
+      <circle cx="60" cy="60" r="${r}" class="sg-track"/><circle cx="60" cy="60" r="${r}" class="sg-arc" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 60 60)"/>
+      <text x="60" y="62" class="sg-num">${v == null ? "?" : v}</text><text x="60" y="80" class="sg-of">of 100</text></svg>`;
   }
-  function download(name, text, type) {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([text], { type }));
-    a.download = name; document.body.appendChild(a); a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  function reportCompany(cs, n) {
+    const rep = run(cs), s = summary(rep), c = CTX[cs.id], r = c.recommendation || {}, t = TONE[r.tone] || TONE.watch, h = handover(rep);
+    const src = Object.fromEntries(cs.sources.map((x) => [x.id, x]));
+    const dims = Object.values(rep.dimensions).map((d) => {
+      const P = DIM[d.id], sc = d.indeterminate ? null : d.score;
+      return `<tr><td><b>${esc(P.name)}</b><div class="r-sub">${sc == null ? `not enough data (${d.scored} of ${d.total} measures)` : `${esc(words(sc))}: ${esc(sc >= 3 ? P.high : P.low)}`}</div></td>
+        <td class="r-barcell"><div class="r-bar ${P.tone}${sc == null ? " none" : ""}"><span style="width:${sc == null ? 0 : (sc / 5) * 100}%"></span></div></td>
+        <td class="r-num">${sc == null ? "?" : sc.toFixed(1)}</td><td class="r-sub">${esc((d.confidence || "").toLowerCase())}</td></tr>`;
+    }).join("");
+    const order = { Confirmed: 0, Possible: 1, "Cannot assess": 2, "Unlikely (weak evidence)": 3, "Ruled out": 4 };
+    const pats = Object.values(rep.rules).sort((a, b) => (a.id === "FIT") - (b.id === "FIT") || order[a.status] - order[b.status])
+      .map((x) => `<tr><td><span class="code">${esc(x.id)}</span> ${esc(x.name)}</td><td>${pill(x.status)}</td><td class="r-sub">${esc(RULE[x.id] || x.meaning)}</td></tr>`).join("");
+    const facts = [...cs.evidence].sort((a, b) => (a.indicator < b.indicator ? -1 : a.indicator > b.indicator ? 1 : 0)).map((e) => {
+      const lvl = E.valueToLevel(CFG.indicators[e.indicator], e.value), so = src[e.source_id];
+      return `<tr><td><b>${esc(IND[e.indicator] || e.indicator)}</b></td><td><q>${esc(e.quote)}</q></td><td class="r-num">${lvl == null ? esc(fmt(e.value)) : lvl}</td>
+        <td class="r-sub">${esc(so ? so.title : e.source_id)}, ${esc(fmtDate(e.date))}${e.page ? ", p." + esc(e.page) : ""}</td></tr>`;
+    }).join("");
+    return `<section class="r-co ${t.cls}" id="r-${esc(cs.id)}">
+      <header class="r-co-head"><div><p class="r-eye">Company ${n} · ${esc(c.sector)} · data to ${esc(fmtDate(cs.cutoff))}</p><h2>${esc(cs.firm)}</h2></div>
+        <div class="r-callbox"><span class="call ${t.cls}">${esc(r.call)}</span><span class="r-risk">${esc(t.label)}</span></div></header>
+      <div class="r-verdict">
+        <div class="r-g">${svgGauge(h.value, t.cls)}<p>Handover score<br><b>${esc(bandOf(h.value))}</b></p></div>
+        <div><p class="r-eye">Final recommendation</p><h3 class="r-headline">${esc(r.headline)}</h3><p>${esc(r.summary)}</p>
+          <div class="r-kpis"><span><b>${s.flagged.length}</b> red flags</span><span><b>${s.ruled}</b> risks ruled out</span><span><b>${s.open}</b> open questions</span><span><b>${Math.round(rep.coverage * 100)}%</b> of measures scored</span><span>Stage: <b>${esc(rep.stage || "unknown")}</b></span></div></div>
+      </div>
+      <p class="r-ai-line"><b>${AI_HEAD}</b> Not investment advice. Verify every source and rely on your own review.</p>
+      <div class="r-cols">
+        <div class="r-box"><h4>Why</h4><ul>${(r.why || []).map((w) => `<li>${esc(w.text)} <span class="r-ref">${[...new Set(w.ev.map((id) => evRef(cs, id)))].map(esc).join("; ")}</span></li>`).join("")}</ul></div>
+        <div class="r-box"><h4>What to do</h4><ol>${(r.actions || []).map((x) => `<li><span class="who ${esc(x.who.toLowerCase())}">${esc(x.who)}</span> ${esc(x.text)}</li>`).join("")}</ol>
+          <h4>Check before you commit</h4><ul>${(r.check || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+      </div>
+      <h4 class="r-h">The seven scores <span class="r-sub">1 to 5; amber rises with founder-centred risk, teal with stronger institutions</span></h4>
+      <table class="r-tbl r-dims"><tbody>${dims}</tbody></table>
+      <h4 class="r-h">Risk patterns tested</h4>
+      <table class="r-tbl"><thead><tr><th>Pattern</th><th>Verdict</th><th>In plain words</th></tr></thead><tbody>${pats}</tbody></table>
+      <h4 class="r-h">Facts behind the scores <span class="r-sub">${cs.evidence.length} quotes, each checked against its source; level is how the codebook reads it</span></h4>
+      <table class="r-tbl r-facts"><thead><tr><th>Measure</th><th>What the document says</th><th>Level</th><th>Source</th></tr></thead><tbody>${facts}</tbody></table>
+      ${r.hindsight || c.next ? `<div class="r-hind"><p class="r-eye">Did the call hold up?${c.next ? " · " + esc(fmtDate(c.next.date)) : ""}</p><p>${esc(r.hindsight || c.next.text)}</p>${c.next ? `<p class="r-sub">Source: ${esc(c.next.source)}. This happened after the cutoff and plays no part in the scores.</p>` : ""}</div>` : ""}
+    </section>`;
+  }
+  function viewReport(id) {
+    const list = id ? real().filter((c) => c.id === id) : real();
+    if (!list.length) return viewReport();
+    const today = new Date().toISOString().slice(0, 10);
+    const rows = list.map((cs) => {
+      const rep = run(cs), r = CTX[cs.id].recommendation || {}, t = TONE[r.tone] || TONE.watch, h = handover(rep), s = summary(rep);
+      return `<tr><td><b>${esc(cs.firm)}</b><div class="r-sub">${esc(CTX[cs.id].sector)} · data to ${esc(fmtDate(cs.cutoff))}</div></td>
+        <td>${svgGauge(h.value, t.cls, 54)}</td><td><span class="call ${t.cls}">${esc(r.call)}</span><div class="r-sub">${esc(t.label)}</div></td>
+        <td class="r-sub">${esc(r.headline)}</td><td class="r-num">${s.flagged.length}</td><td class="r-num">${Math.round(rep.coverage * 100)}%</td></tr>`;
+    }).join("");
+    return `<div class="r-tools no-print"><a class="btn small ghost" href="#home">&larr; Back to the site</a><span class="doc-btns">${id ? `<a class="btn small ghost" href="#report">All three companies</a>` : ""}<button type="button" class="btn small" data-print>Print or save as PDF</button><a class="btn small primary" href="${PDF}" download>Download the PDF</a></span></div>
+    <article class="report">
+      <section class="r-cover">
+        <div class="r-brand"><span class="mark" aria-hidden="true"></span>Baton</div>
+        <p class="r-eye">Final report · ${esc(fmtDate(today))}</p>
+        <h1>Who really runs the company?</h1>
+        <p class="r-lead">A founder-to-professional handover check on ${list.length === 1 ? esc(list[0].firm) : `${list.length} listed Indian companies`}, built only from public filings and dated news. Each company ends in a final recommendation an investor can act on.</p>
+        ${aiNote("r-ai")}
+        <table class="r-tbl r-sum"><thead><tr><th>Company</th><th>Handover</th><th>Call</th><th>In one line</th><th>Red flags</th><th>Scored</th></tr></thead><tbody>${rows}</tbody></table>
+        <div class="r-legend"><span><i class="call go">Proceed</i> low risk</span><span><i class="call watch">With a condition</i> watch one open risk</span><span><i class="call stop">Avoid</i> high risk until conditions are met</span></div>
+        <div class="r-how"><div><h4>Handover score</h4><p>0 to 100. It averages the scored parts of the handover: founder control, reliance on the promoters, leadership churn and the founder's public voice count in reverse, professional management and succession count as they are. Size is left out. 75 and above reads as well advanced, below 50 as still founder-centred.</p></div>
+          <div><h4>Final call</h4><p>The analysts' call, written from the scores and the cited facts listed under "Why". The engine's rule verdicts are reported as they are and are never overridden.</p></div>
+          <div><h4>Cutoff</h4><p>Baton only sees documents dated on or before each cutoff. What happened later is shown at the end of each company as a check on the call, and never feeds the scores.</p></div></div>
+        <p class="r-foot">IIM Lucknow, Dynamics of Work and Organisation, Section B, Group 01 · Codebook v${esc(CFG.meta.version)}, fingerprint ${esc(CFG.__hash)}</p>
+      </section>
+      ${list.map((cs, i) => reportCompany(cs, i + 1)).join("")}
+      <section class="r-method">
+        <h2>Important notice</h2>
+        ${aiNote("r-ai")}
+        <h2 class="r-m2">How to read the verdicts</h2>
+        <div class="r-legend col">${Object.entries(STATUS).map(([k, v]) => `<div>${pill(k)} <span>${esc(v.say)}</span></div>`).join("")}</div>
+        <p>${Object.keys(CFG.indicators).length} measures roll up into ${Object.keys(CFG.dimensions).length} scores from 1 to 5, weighted by the strength of the evidence. ${Object.keys(CFG.rules).length - 1} failure patterns and one healthy pattern are tested with fixed, published rules, so the same facts always give the same result. When data is missing a pattern stays open; Baton does not fill gaps by assumption.</p>
+        <p class="r-sub">Public documents only. Officers appear only in their official roles. The live site, with every source document and page, is at adarshdgr8.github.io/baton.</p>
+      </section>
+    </article>`;
   }
 
   /* ------------------------------------------------------------------ router */
-  function stopScene() { if (scene) { scene.stop(); scene = null; } }
+  function stopScene() { scenes.forEach((x) => x && x.stop()); scenes = []; }
 
   function mountHome() {
     const phases = { founder: "Founder at the centre", moving: "Control moving outward", pro: "Managers running the company" };
     const chip = $("#hero-chip");
-    scene = S && S.heroScene($("#hero3d"), (p) => { $("#hero-phase").textContent = phases[p]; chip.dataset.phase = p; });
-    if (!scene) { $(".hero").classList.add("flat"); chip.hidden = true; }
+    const hero = S && S.heroScene($("#hero3d"), (p) => { $("#hero-phase").textContent = phases[p]; chip.dataset.phase = p; });
+    if (!hero) { $(".hero").classList.add("flat"); chip.hidden = true; } else scenes.push(hero);
+    mountGauges();
   }
 
   function mountProfile(cs) {
@@ -473,14 +592,26 @@
     if (!canvas) return;
     const dims = Object.values(rep.dimensions).map((d) => ({ id: d.id, short: DIM[d.id].short, score: d.indeterminate ? null : d.score, confidence: d.confidence, tone: DIM[d.id].tone }));
     const hl = (id) => $$(".dim-row").forEach((r) => r.classList.toggle("on", r.dataset.dim === id));
-    scene = S && S.profileScene(canvas, $("#p3-labels"), dims, {
+    const scene = S && S.profileScene(canvas, $("#p3-labels"), dims, {
       onHover: hl,
       onPick: (id) => { const row = $(`.dim-row[data-dim="${id}"]`); if (row) { row.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "center" }); hl(id); } },
     });
-    if (!scene) $(".p3-wrap").classList.add("flat");
+    if (!scene) $(".p3-wrap").classList.add("flat"); else scenes.push(scene);
+    mountGauges();
     $$(".dim-row").forEach((r) => {
       r.addEventListener("mouseenter", () => scene && scene.highlight(r.dataset.dim));
       r.addEventListener("mouseleave", () => scene && scene.highlight(null));
+    });
+  }
+
+  function mountGauges() {
+    $$(".gauge[data-gauge]").forEach((g, i) => {
+      const v = g.dataset.gauge === "" ? null : +g.dataset.gauge, num = $(".gauge-num b", g);
+      const sc = v != null && S && S.gaugeScene && S.gaugeScene($("canvas", g), v, g.dataset.tone, {
+        mini: g.classList.contains("mini"), delay: 0.15 + i * 0.12,
+        onValue: (n) => { if (num && num.textContent !== String(n)) num.textContent = n; },
+      });
+      if (sc) { g.classList.add("gl"); scenes.push(sc); } else g.classList.add("flat");
     });
   }
 
@@ -496,18 +627,21 @@
     const [page, a, b] = (location.hash.slice(1) || "home").split("/");
     const view = $("#view");
     const draw = () => {
-      view.innerHTML = page === "analyse" ? viewAnalyse(a, b) : page === "how" ? viewHow() : page === "codebook" ? viewCodebook() : viewHome();
-      $$("#nav a").forEach((x) => x.classList.toggle("on", x.getAttribute("href") === "#" + (["analyse", "how", "codebook"].includes(page) ? page : "home")));
-      document.body.dataset.page = ["analyse", "how", "codebook"].includes(page) ? page : "home";
-      if (page === "analyse" && a && (!b || b === "summary")) { const cs = real().find((c) => c.id === a); if (cs) mountProfile(cs); }
-      if (!["analyse", "how", "codebook"].includes(page)) mountHome();
+      const known = ["analyse", "how", "codebook", "report"].includes(page) ? page : "home";
+      view.innerHTML = known === "analyse" ? viewAnalyse(a, b) : known === "how" ? viewHow() : known === "codebook" ? viewCodebook() : known === "report" ? viewReport(a) : viewHome();
+      $$("#nav a").forEach((x) => x.classList.toggle("on", x.getAttribute("href") === "#" + known));
+      document.body.dataset.page = known;
+      if (known === "analyse" && a && (!b || b === "summary")) { const cs = real().find((c) => c.id === a); if (cs) mountProfile(cs); }
+      if (known === "home") mountHome();
+      if (!b || known !== "analyse") { view.classList.remove("enter"); void view.offsetWidth; view.classList.add("enter"); }
       reveal();
+      document.body.dataset.ready = "1";
     };
     const cs = page === "analyse" && a && real().find((c) => c.id === a);
     if (cs && !b) playRun(cs, draw); else draw();
     if (!b) window.scrollTo(0, 0);
     else { const t = $(".tabs"); if (t && t.getBoundingClientRect().top < 0) t.scrollIntoView(); }
-    document.title = cs ? `${cs.firm} · Baton` : "Baton";
+    document.title = cs ? `${cs.firm} · Baton` : page === "report" ? "Baton final report" : "Baton";
   }
 
   document.addEventListener("change", (e) => {
@@ -519,9 +653,19 @@
     const r = e.target.closest("[data-read]");
     if (r) { openReader(r.dataset.read); return; }
     if (e.target.closest("[data-close-reader]") || e.target.classList.contains("reader")) { closeReader(); return; }
-    const d = e.target.closest("[data-act=download]");
-    if (d) { const cs = CASES.find((c) => c.id === d.dataset.id); download(`baton-${cs.id}.html`, reportHTML(run(cs), cs), "text/html"); }
+    if (e.target.closest("[data-print]")) window.print();
   });
+  // cards lean toward the pointer
+  document.addEventListener("pointermove", (e) => {
+    if (reduced() || e.pointerType === "touch") return;
+    const card = e.target.closest && e.target.closest(".tilt-grid .co-card");
+    $$(".tilt-grid .co-card.tilting").forEach((c) => { if (c !== card) { c.classList.remove("tilting"); c.style.transform = ""; } });
+    if (!card) return;
+    const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    card.classList.add("tilting");
+    card.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 9).toFixed(2)}deg) translateY(-4px)`;
+    card.style.setProperty("--mx", `${((x + 0.5) * 100).toFixed(1)}%`); card.style.setProperty("--my", `${((y + 0.5) * 100).toFixed(1)}%`);
+  }, { passive: true });
   document.addEventListener("input", (e) => {
     if (e.target.id !== "ind-search") return;
     const q = e.target.value.trim().toLowerCase();

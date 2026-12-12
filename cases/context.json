@@ -1,5 +1,5 @@
 {
- "note": "Plain-language context shown on the portal. 'next' describes events after the cutoff: shown to readers, never used in scoring. 'files' maps a source id to a copy of the public document served with the site; page_offset converts a printed page number to the PDF page.",
+ "note": "Plain-language context shown on the portal. 'next' describes events after the cutoff: shown to readers, never used in scoring. 'files' maps a source id to a copy of the public document served with the site; page_offset converts a printed page number to the PDF page. 'recommendation' is the analysts' final call for each case, written from the scores and the cited facts listed in 'why' (evidence ids); it is shown on the portal and in the PDF and never feeds the engine.",
  "cases": {
   "INFY-2016": {
    "sector": "IT services",
@@ -11,6 +11,60 @@
     "quote": "Sikka has finally quit following several months of discord with the company’s founders, including NR Narayana Murthy.",
     "source": "Quartz, A timeline of Vishal Sikka at Infosys",
     "url": "https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader"
+   },
+   "recommendation": {
+    "call": "Proceed, with a condition",
+    "tone": "watch",
+    "headline": "The handover is done on paper. Make founder relations a condition of the investment.",
+    "summary": "No founder holds an executive job, an independent director chairs the board and no founder spoke for management on the latest earnings calls. The one test Baton could not run is whether the founders still steer from outside, and that is where the risk sits.",
+    "why": [
+     {
+      "text": "An independent director, R. Seshasayee, became chairman in June 2015.",
+      "ev": [
+       "INFY16-05"
+      ]
+     },
+     {
+      "text": "Seven of the nine directors are independent, and four independent directors make up the nomination committee.",
+      "ev": [
+       "INFY16-04",
+       "INFY16-06"
+      ]
+     },
+     {
+      "text": "No founder spoke for management on the two October 2016 earnings calls.",
+      "ev": [
+       "INFY16-12",
+       "INFY16-13"
+      ]
+     },
+     {
+      "text": "Narayana Murthy came back as executive chairman in June 2013. The rules treat a reversal more than three years old as history, but it shows the founders have stepped back in before.",
+      "ev": [
+       "INFY16-09"
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "who": "Board",
+      "text": "Set up a formal channel for founder-shareholders to raise concerns with the board, so they reach the board before the press."
+     },
+     {
+      "who": "Investor",
+      "text": "Ask the chairman how founder concerns are handled, and track founder interviews and open letters every quarter."
+     },
+     {
+      "who": "Board",
+      "text": "Describe the CEO succession process in the annual report. Today the report only says the committee works on a plan."
+     }
+    ],
+    "check": [
+     "Founder interviews, letters and AGM remarks in the last 24 months",
+     "Senior exits and director resignations in the Reg 30 archive",
+     "Promoter pledges and dealings with promoter-owned firms"
+    ],
+    "hindsight": "Vishal Sikka resigned in August 2017 after months of public criticism from the founders. Founder intervention was the open question in this report, and it is the one that broke."
    }
   },
   "MARICO-2016": {
@@ -23,6 +77,59 @@
     "quote": "Managing Director; Chief Executive Officer Senior Management Since: 2014",
     "source": "GlobalData, Marico Ltd executives",
     "url": "https://www.globaldata.com/company-profile/marico-ltd/executives/"
+   },
+   "recommendation": {
+    "call": "Proceed",
+    "tone": "go",
+    "headline": "A working handover. The founder chairs, a professional CEO runs the business and independent directors control appointments.",
+    "summary": "Harsh Mariwala moved to non-executive chairman and Saugata Gupta has run the company as managing director and CEO since 2014. The committee that picks and pays the top team is fully independent, and the founder attends it only as a permanent invitee.",
+    "why": [
+     {
+      "text": "Saugata Gupta was made managing director and CEO in March 2014.",
+      "ev": [
+       "MAR16-06"
+      ]
+     },
+     {
+      "text": "Four independent directors sit on the nomination committee, chaired by Hema Ravichandar.",
+      "ev": [
+       "MAR16-10"
+      ]
+     },
+     {
+      "text": "Six of the nine directors are independent, and the board met eight times in the year.",
+      "ev": [
+       "MAR16-02",
+       "MAR16-09"
+      ]
+     },
+     {
+      "text": "The founder still signs the letter to shareholders, so his voice leads in public.",
+      "ev": [
+       "MAR16-08"
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "who": "Board",
+      "text": "Describe the succession process in the annual report: who runs it, on what criteria, and from which internal pool. It is the one gap keeping Marico short of the healthy-handover pattern."
+     },
+     {
+      "who": "Investor",
+      "text": "Hold the founder to his defined role. Watch who speaks on earnings calls and who is quoted in press releases."
+     },
+     {
+      "who": "Investor",
+      "text": "Code senior exits and the founder's public voice before the final investment decision."
+     }
+    ],
+    "check": [
+     "Senior exits over the last 24 months",
+     "Who speaks on earnings calls and in press releases",
+     "Promoter pledges and dealings with promoter-owned firms"
+    ],
+    "hindsight": "GlobalData's current profile still lists Saugata Gupta as managing director and CEO and Harsh Mariwala as chairman. The handover held."
    }
   },
   "FORTIS-2017": {
@@ -35,6 +142,65 @@
     "quote": "Fortis Healthcare announced that Malvinder Mohan Singh, Executive Chairman",
     "source": "Business Standard, 9 Feb 2018",
     "url": "https://www.business-standard.com/article/news-cm/fortis-healthcare-announces-resignation-of-directors-118020900221_1.html"
+   },
+   "recommendation": {
+    "call": "Avoid unless conditions are met",
+    "tone": "stop",
+    "headline": "Promoter control rests on pledged shares. Stay out until the pledge comes down and the board takes back appointments.",
+    "summary": "A promoter is still executive chairman, and by March 2017 about 86% of the promoters' shares were pledged to lenders. No rule fires yet: founder control scores 3.0 and the dependence lock-in pattern needs 3.5. The company sits close to that line, and the pledge alone justifies caution.",
+    "why": [
+     {
+      "text": "Malvinder Mohan Singh, a promoter, is the only executive director and chairs the board.",
+      "ev": [
+       "FORT17-02",
+       "FORT17-04"
+      ]
+     },
+     {
+      "text": "85.6% of promoter shares were pledged in March 2017, up from 77.5% three months earlier.",
+      "ev": [
+       "FORT17-06",
+       "FORT17-07"
+      ]
+     },
+     {
+      "text": "The promoter chairman sits on the committee that picks and pays the top team.",
+      "ev": [
+       "FORT17-12"
+      ]
+     },
+     {
+      "text": "Six of eleven directors are independent, and succession is named as a policy with no process behind it.",
+      "ev": [
+       "FORT17-11",
+       "FORT17-15"
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "who": "Investor",
+      "text": "Make any investment conditional on a dated plan to bring the promoter pledge down."
+     },
+     {
+      "who": "Board",
+      "text": "Give independent directors a clear majority on the audit and nomination committees, and take the promoter off the nomination committee."
+     },
+     {
+      "who": "Board",
+      "text": "Measure dealings with promoter-owned firms, then cap and phase them down."
+     },
+     {
+      "who": "Board",
+      "text": "Have the nomination committee run a real CEO succession process."
+     }
+    ],
+    "check": [
+     "Dealings with promoter-owned firms (not yet coded)",
+     "Director and auditor resignations in the Reg 30 archive",
+     "Earnings call transcripts"
+    ],
+    "hindsight": "Both promoters resigned from the board in February 2018. The strain this report found in March 2017 came to a head within a year."
    }
   }
  },

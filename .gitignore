@@ -15,3 +15,5 @@ filings/
 report/*.docx
 !cases/files/*.pdf
 !docs/files/*.pdf
+!report/Baton_final_report.pdf
+!docs/Baton_final_report.pdf

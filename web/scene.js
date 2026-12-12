@@ -176,8 +176,12 @@
         P.g.attributes.position.needsUpdate = true;
       }
       if (!reduced()) root.rotation.y += dt * 0.06;
+      // scrolling down pulls the camera back and tips the network away
+      const sc = reduced() ? 0 : Math.min(1, window.scrollY / Math.max(1, window.innerHeight));
       camera.position.x += (mouse.x * 2.2 - camera.position.x) * 0.03;
-      camera.position.y += (0.6 - mouse.y * 1.4 - camera.position.y) * 0.03;
+      camera.position.y += (0.6 - mouse.y * 1.4 + sc * 2.2 - camera.position.y) * 0.05;
+      camera.position.z += (12.5 + sc * 5 - camera.position.z) * 0.06;
+      root.rotation.x += (sc * 0.55 - root.rotation.x) * 0.06;
       camera.lookAt(root.position.x * 0.35, root.position.y * 0.5, 0);
       renderer.render(scene, camera);
     }
@@ -318,5 +322,80 @@
     };
   }
 
-  window.BatonScenes = { heroScene, profileScene, webglOK };
+  /* ------------------------------------------------------------------ gauge */
+  /* A ring that fills to value (0 to 100) in the tone colour, with a glowing head and a slow orbit of sparks. */
+  const GAUGE_TONE = { go: 0x5fd1c1, watch: 0xf4cf6b, stop: 0xff8a80 };
+  function gaugeScene(canvas, value, tone, opts = {}) {
+    if (!webglOK()) return null;
+    const renderer = makeRenderer(canvas);
+    const scene = new T.Scene();
+    const camera = new T.PerspectiveCamera(34, 1, 0.1, 50);
+    camera.position.set(0, 0, 6.2);
+    const color = new T.Color(GAUGE_TONE[tone] || GAUGE_TONE.watch);
+    const root = new T.Group(); scene.add(root);
+    const RAD = 1.55, TUBE = opts.mini ? 0.13 : 0.11, START = Math.PI / 2;
+    const track = new T.Mesh(new T.TorusGeometry(RAD, TUBE * 0.55, 10, 120), new T.MeshBasicMaterial({ color: 0x2a3140, transparent: true, opacity: 0.8 }));
+    root.add(track);
+    // tick marks every 10 points
+    const tg = new T.BufferGeometry(), tp = [];
+    for (let i = 0; i < 10; i++) { const a = START - (i / 10) * Math.PI * 2, r0 = RAD + 0.22, r1 = RAD + (i % 5 ? 0.3 : 0.38); tp.push(Math.cos(a) * r0, Math.sin(a) * r0, 0, Math.cos(a) * r1, Math.sin(a) * r1, 0); }
+    tg.setAttribute("position", new T.Float32BufferAttribute(tp, 3));
+    root.add(new T.LineSegments(tg, new T.LineBasicMaterial({ color: 0x4a5368, transparent: true, opacity: 0.7 })));
+    const arcMat = new T.MeshBasicMaterial({ color });
+    const arc = new T.Mesh(new T.TorusGeometry(RAD, TUBE, 12, 8, 0.0001), arcMat);
+    // the arc grows clockwise from the top
+    arc.rotation.z = START; arc.scale.y = -1; root.add(arc);
+    const glowMat = new T.MeshBasicMaterial({ color, transparent: true, opacity: 0.18, blending: T.AdditiveBlending, depthWrite: false });
+    const glow = new T.Mesh(new T.TorusGeometry(RAD, TUBE * 2.6, 8, 8, 0.0001), glowMat);
+    glow.rotation.z = START; glow.scale.y = -1; root.add(glow);
+    const tex = glowTexture("rgba(255,255,255,1)", "rgba(255,255,255,0)");
+    const head = new T.Sprite(new T.SpriteMaterial({ map: tex, color, transparent: true, depthWrite: false, blending: T.AdditiveBlending }));
+    head.scale.set(0.9, 0.9, 1); root.add(head);
+    // sparks orbiting just outside the ring
+    const SP = opts.mini ? 26 : 60, sg = new T.BufferGeometry(), spos = new Float32Array(SP * 3);
+    const seeds = Array.from({ length: SP }, () => ({ a: Math.random() * Math.PI * 2, r: RAD + (Math.random() - 0.5) * 0.7, z: (Math.random() - 0.5) * 0.6, v: 0.15 + Math.random() * 0.35 }));
+    sg.setAttribute("position", new T.BufferAttribute(spos, 3));
+    const sparks = new T.Points(sg, new T.PointsMaterial({ size: opts.mini ? 0.12 : 0.09, map: tex, color, transparent: true, opacity: 0.75, depthWrite: false, blending: T.AdditiveBlending }));
+    root.add(sparks);
+
+    const host = canvas.parentElement;
+    const tilt = { x: 0, y: 0 };
+    const onMove = (e) => { const r = host.getBoundingClientRect(); tilt.x = ((e.clientX - r.left) / r.width - 0.5); tilt.y = ((e.clientY - r.top) / r.height - 0.5); ctl && ctl.kick(); };
+    const onLeave = () => { tilt.x = tilt.y = 0; };
+    host.addEventListener("pointermove", onMove, { passive: true }); host.addEventListener("pointerleave", onLeave);
+    const ro = new ResizeObserver(() => { fit(renderer, camera, canvas); ctl && ctl.kick(); });
+    ro.observe(canvas); fit(renderer, camera, canvas);
+
+    const goal = Math.max(0, Math.min(100, value || 0)) / 100;
+    let cur = reduced() ? goal : 0, el = 0, delay = opts.delay || 0, lastBuilt = -1;
+    function build(f) {
+      if (Math.abs(f - lastBuilt) < 0.002) return;
+      lastBuilt = f;
+      const ang = Math.max(0.0001, f * Math.PI * 2), seg = Math.max(8, Math.round(120 * f));
+      arc.geometry.dispose(); arc.geometry = new T.TorusGeometry(RAD, TUBE, 12, seg, ang);
+      glow.geometry.dispose(); glow.geometry = new T.TorusGeometry(RAD, TUBE * 2.6, 8, seg, ang);
+      const a = START - ang; head.position.set(Math.cos(a) * RAD, Math.sin(a) * RAD, 0.05);
+    }
+    function step(dt, t) {
+      if (delay > 0) delay -= dt; else if (cur < goal) { el += dt; const k = Math.min(1, el / 1.6); cur = goal * (1 - Math.pow(1 - k, 3)); }
+      build(cur);
+      opts.onValue && opts.onValue(Math.round(cur * 100));
+      const still = reduced();
+      seeds.forEach((s, i) => {
+        if (!still) s.a += dt * s.v;
+        spos[i * 3] = Math.cos(s.a) * s.r; spos[i * 3 + 1] = Math.sin(s.a) * s.r; spos[i * 3 + 2] = s.z + Math.sin(t * 1.3 + i) * 0.08;
+      });
+      sg.attributes.position.needsUpdate = true;
+      const pulse = still ? 1 : 1 + Math.sin(t * 3) * 0.15;
+      head.scale.set(0.9 * pulse, 0.9 * pulse, 1);
+      glowMat.opacity = 0.14 + 0.08 * Math.sin(t * 2);
+      root.rotation.x += ((still ? 0 : -tilt.y * 0.7 + Math.sin(t * 0.6) * 0.06) - root.rotation.x) * 0.08;
+      root.rotation.y += ((still ? 0 : tilt.x * 0.9 + Math.cos(t * 0.5) * 0.08) - root.rotation.y) * 0.08;
+      renderer.render(scene, camera);
+    }
+    const ctl = loop(canvas, renderer, step);
+    return { stop() { ctl.stop(); ro.disconnect(); host.removeEventListener("pointermove", onMove); host.removeEventListener("pointerleave", onLeave); } };
+  }
+
+  window.BatonScenes = { heroScene, profileScene, gaugeScene, webglOK };
 })();

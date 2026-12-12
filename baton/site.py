@@ -49,4 +49,7 @@ def build_site(out: Path) -> None:
     (out / "data" / "cases" / "index.json").write_text(json.dumps(names, indent=1), encoding="utf-8")
     shutil.copy(ROOT / "cases" / "context.json", out / "data" / "context.json")
     shutil.copytree(ROOT / "cases" / "files", out / "files")
+    pdf = ROOT / "report" / "Baton_final_report.pdf"  # made by scripts/build_report_pdf.js
+    if pdf.exists():
+        shutil.copy(pdf, out / "Baton_final_report.pdf")
     (out / "data" / "backtest.json").write_text(json.dumps(backtest_results(), indent=1, default=str), encoding="utf-8")
