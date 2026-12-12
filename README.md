@@ -32,6 +32,14 @@ baton report cases/development/<case>.json --out report.html
 baton site --out docs        # rebuild the static demo
 ```
 
+The final report for all three companies is one PDF, printed from the site's `#report` page. To rebuild it (needs Node and Playwright with Chromium):
+
+```bash
+baton site --out docs && node scripts/build_report_pdf.js && baton site --out docs
+```
+
+This writes `report/Baton_final_report.pdf`, and the second site build copies it to `docs/` so the site can link to it. Each company's final recommendation (call, reasons with cited facts, actions, checks and hindsight) lives in `cases/context.json`. It is the analysts' reading of the scores and never feeds the engine. The handover score on the site averages the scored dimensions other than size, with founder control, promoter reliance, churn and founder voice reversed, on a 0 to 100 scale.
+
 Extraction from a filing:
 
 ```bash
@@ -57,6 +65,8 @@ For Gemini, copy `.env.example` to `.env` and paste the key there. The file is g
 Confidence is High with two or more independent source groups, at least one fact and no contest. It is Medium with one fact, or with two agreeing non-fact sources from different groups. Everything else is Low, and employee voice alone is always Low. A contest caps confidence at Medium. Evidence 3 to 5 years old drops one level, evidence older than 5 years is context only, and anything after the cutoff is excluded.
 
 ## Limits
+
+- The site, the report and the recommendations are AI-generated analysis from a student course project. They are not investment advice and have not been audited. Use them with caution and only after your own review of the sources.
 
 - The development cases were coded knowing their outcomes, so they check consistency. Only the validation set, coded blind after the codebook is frozen, says anything about prediction, and with about ten firms it is a pilot.
 - Disclosure quality varies across firms and years. BRSR exists only from FY2022 and earnings-call transcripts are mandatory only from 2022, so older cases have more blind spots.
